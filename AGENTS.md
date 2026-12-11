@@ -1,6 +1,6 @@
 # Project Overview
 
-TOEIC interactive learning platform built from local Hacker 3 PDF and MP3 resources in `Hacker 3/`.
+TOEIC interactive learning platform built from local Hacker 3 (`Hacker 3/`) and ETS TOEIC 2026 (`ETS_2026/`) PDF and MP3 resources.
 
 ## Environment and Tooling
 
@@ -15,26 +15,38 @@ TOEIC interactive learning platform built from local Hacker 3 PDF and MP3 resour
 - Listening Tests 04-05 anomaly: pages 40-60 total 21 pages instead of 26:
   - Test 04 (`pp. 40-48`, 9 pages) originally omitted source pages for Listening Part 1 Q1-Q2, Part 3 Q65-Q70, and Part 4 Q71-Q82. Those missing items and graphics (`part1_q01.jpg`, `part1_q02.jpg`, `part3_q65-67.jpg`, `part3_q68-70.jpg`) have been simulated from `extracted/test-04/script.md` and aligned with official answers in `Hacker 3/Hacker 3 Key/AK-Listening-Test04.jpg` (marked `"simulated": true` in `extracted/test-04/test.json`).
   - Test 05 (`pp. 49-60`, 12 pages) is missing only its cover page.
+- `ETS_2026/ETS 2026 BẢN FULL/`: three pure-scan PDFs (`0` embedded OCR text; 4 full-width horizontal JPEG strips `/Im0`..`/Im3` per page at ~2430 px width):
+  - `LISTENING/LISTENING ETS 2026.pdf` (144 pages): 14 pages per test (`pp. 1-14` .. `127-140`), plus Listening Answer Keys on `pp. 142-144`.
+  - `READING/READING ETS 2026.pdf` (304 pages): 30 pages per test (`pp. 1-30` .. `271-300`), plus Reading Answer Keys on `pp. 302-304`.
+  - `LISTENING/TRANSCRIPT.pdf` (296 pages): `p. 1` cover, `pp. 2-4` keys, `p. 5` title, followed by Tests 01-10 (`6-34`, `35-64`, `65-93`, `94-122`, `123-151`, `152-180`, `181-209`, `210-238`, `239-267`, `268-296`).
+  - `LISTENING/Audio/`: 540 per-question/group MP3 files (`E26-T01-01.mp3`..`E26-T10-98-100.mp3`, 54 tracks per test).
 
 ## Architecture and Conventions
 
-- `src/toeic/extract_images.py`: extracts Listening Part 1 photos and Part 3/4 boxed graphics into `extracted/test-XX/images/` along with `manifest.json`.
+- `src/toeic/extract_images.py`: extracts Hacker 3 Listening Part 1 photos and Part 3/4 boxed graphics into `extracted/test-XX/images/` along with `manifest.json`.
   - Part 1 uses row/column ink-density segmentation.
   - Part 3 and Part 4 detect outermost rectangular bordered graphics (with a column-band fallback) and map them to question groups via `"Look at the graphic"` occurrences in the OCR text layer.
-- `src/toeic/prepare_tests.py`: deterministically slices `source_listening.pdf`, `source_reading.pdf`, `ocr_listening.txt`, `ocr_reading.txt`, `pages/`, and `images/` for all 10 tests (`extracted/test-01/` through `extracted/test-10/`).
+- `src/toeic/prepare_tests.py`: deterministically slices `source_listening.pdf`, `source_reading.pdf`, `ocr_listening.txt`, `ocr_reading.txt`, `pages/`, and `images/` for all 10 Hacker 3 tests (`extracted/test-01/` through `extracted/test-10/`).
+- `src/toeic/prepare_ets2026.py`: stitches the 4-strip scanned pages in `ETS_2026/` (`--test N` or `--all`, plus `--images-only`), crops `key_listening.jpg` / `key_reading.jpg`, renders downscaled page JPEGs into `extracted/ets-2026/test-XX/pages/`, and crops the 11 Listening images per test (`6` Part 1 photos + `5` Part 3/4 graphics) into `extracted/ets-2026/test-XX/images/` with `manifest.json`.
+- `src/toeic/win_ocr.py`: local Windows WinRT OCR (`Windows.Media.Ocr.OcrEngine`) fallback parser for Part 7 double-passage slices when needed.
+- `src/toeic/assemble_ets2026.py`: assembles `extracted/ets-2026/test-XX/parts/*.json` with the 54 deterministic `audio_tracks`, validates against `validate_test`, and rebuilds `extracted/index.json` (`--update-index`) across both books.
 - `src/toeic/inject_scripts.py`: parses `extracted/test-XX/script.md` (54 Listening scripts per test across Part 1-4) and injects `"script"` fields into `extracted/test-XX/test.json`.
 - `src/toeic/simulate_test4.py`: generates Test 04's simulated Part 1 photos, Part 3 graphics, and Q1-Q2 / Q65-Q82 prompts/options from `extracted/test-04/script.md` and updates `manifest.json` and `extracted/index.json`.
-- `src/toeic/validate_test.py`: validates the unified 200-question JSON contract (`--test N` or `--all`) across `listening` (`part1`..`part4`), `reading` (`part5`..`part7`), Listening `"script"` coverage (54/54), per-question `"explanation"` coverage (200/200), option completeness, answer validity (`A`-`D` / `A`-`C`), and image file existence.
+- `src/toeic/validate_test.py`: validates the unified 200-question JSON contract (`--test N` or `--all`, with `--root`) across `listening` (`part1`..`part4`), `reading` (`part5`..`part7`), single `audio_file` or 54-item `audio_tracks`, Listening `"script"` coverage (54/54), per-question `"explanation"` coverage (200/200), option completeness, answer validity (`A`-`D` / `A`-`C`), and image/audio file existence.
 - `src/toeic/trim_audio.py`: losslessly strips the 18.0-second (`689`-frame, `287,974`-byte) Korean intro/jingle immediately following the ID3v2 tag across `Hacker 3/AUDIO/TEST 1.mp3` through `TEST 10.mp3` (idempotent via intro prefix hash check).
-- `extracted/index.json`: catalog of all 10 tests (`json_path`, `audio_file`, `question_count`, `image_count`, `complete`, `missing_notes`).
-- `extracted/test-XX/test.json`: self-contained 200-question dataset per test with unified Listening + Reading structure, spoken `script` blocks, short per-question `explanation` strings, and relative image paths (`images/...`).
+- `extracted/index.json`: multi-book catalog (`books` + 20 `tests` across `hackers-3` and `ets-2026`, with `id`, `book`, `base_dir`, `json_path`, `audio_file` or `audio_tracks_count`, `question_count`, `image_count`, `complete`, `missing_notes`).
+- `extracted/test-XX/test.json` and `extracted/ets-2026/test-XX/test.json`: self-contained 200-question dataset per test with unified Listening + Reading structure, spoken `script` blocks, short per-question `explanation` strings, and relative image paths (`images/...`).
 
 ## Static Web Application and Deployment
 
-- `index.html`, `styles.css`, `app.js`: pure static responsive web application (minimal white UI, zero build step) served from the repository root.
-  - Loads `extracted/index.json` and per-test `extracted/test-XX/test.json`, images, and `Hacker 3/AUDIO/TEST X.mp3`.
-  - Implements official ETS TOEIC timing (`45:00` Listening + `75:00` Reading) and scaled scoring (`5-495` per section, `10-990` total).
-  - Includes a global/per-item Listening Script toggle (`<input type="checkbox" switch>`) displaying only the corresponding question/group script from `script.md`, optional Blind Listening mode, and a per-question bottom `Show Explanation` toggle across Parts 1-7.
+- `index.html`, `styles.css`, `app.js`, `sync.js`: pure static responsive multi-book web application (minimal white UI, zero build step) served from the repository root.
+  - Loads `extracted/index.json` and per-test `test.json`, images via `base_dir`, and either `Hacker 3/AUDIO/TEST X.mp3` (single track) or ETS 2026's 54 `audio_tracks` (with Prev/Next track controls, auto-advance on track end, and per-item `Play Audio` buttons in Parts 1-4).
+  - Provides Overview book filter tabs (`All Books`, `Hackers TOEIC 3`, `ETS TOEIC 2026`) and grouped test selector.
+  - Implements TOEIC timing (`50:00` Listening + `75:00` Reading) and scaled scoring (`5-495` per section, `10-990` total).
+  - Pins the left Reading passage and Listening graphic pane (`position: sticky` on desktop `>= 768px`) alongside long question lists in Parts 3, 4, 6, and 7.
+  - Includes a global/per-item Listening Script toggle (`<input type="checkbox" switch>`) displaying only the corresponding question/group script, optional Blind Listening mode, and a per-question bottom `Show Explanation` toggle across Parts 1-7.
   - Supports right-click answer cross-out and mobile right-edge `[x]` strike button (process of elimination) per option across all parts.
-  - Persists progress in `localStorage` (`toeic_active_test`, `toeic_attempt_test_XX`, `toeic_scripts_test_XX`, `toeic_history`) with JSON export/import.
-- `.github/workflows/deploy.yml`: GitHub Actions workflow assembling `_site/` (`index.html`, `styles.css`, `app.js`, `extracted/index.json`, `extracted/test-*/test.json`, `extracted/test-*/images/`, `Hacker 3/AUDIO/*.mp3`) and deploying to GitHub Pages.
+  - Persists progress in `localStorage` (`toeic_active_test`, `toeic_attempt_test_XX` for Hackers 3, `toeic_attempt_ets-2026_test_XX` for ETS 2026, corresponding `toeic_scripts_*` keys, and `toeic_history`) with JSON export/import.
+  - Optional cross-device sync via `sync.js` using Firebase Auth (Google sign-in) and Cloud Firestore (`toeic-d2cba`, region `asia-southeast1`) loaded via modular Google CDN ES imports. Stores per-user documents at `users/{uid}/progress/{key}` (`{ value, updatedAt }`), merges cloud and local state on sign-in (newest timestamp wins; `toeic_history` deduplicated and merged), debounces interactive saves (2 s), flushes immediately on submit/reset/clear/import/pagehide, and keeps 1 s timer and 1.5 s audio ticks local-only until pause or flush.
+- `firebase.json`, `.firebaserc`, `firestore.rules`, `firestore.indexes.json`: Firebase CLI configuration and per-user Firestore Security Rules restricting access to `users/{uid}/progress/toeic_*` for the authenticated `uid`.
+- `.github/workflows/deploy.yml`: GitHub Actions workflow assembling `_site/` (`index.html`, `styles.css`, `app.js`, `sync.js`, both `extracted/test-*` + `Hacker 3/AUDIO/` and `extracted/ets-2026/test-*` + `ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/`) and deploying to GitHub Pages.

@@ -6,14 +6,26 @@ dist/
 wheels/
 *.egg-info
 
-# Virtual environments
+# Virtual environments and local packages
 .venv
+node_modules/
 
 # Scratch and heavy raw source PDFs/intermediate caches (excluded from static runtime)
 draft.txt
+zipfile.zip
 Hacker 3/*.pdf
 Hacker 3/Hacker 3 Key/
+ETS_2026/**/*.pdf
+ETS_2026/**/*.zip
 extracted/test-*/source_listening.pdf
 extracted/test-*/source_reading.pdf
 extracted/test-*/ocr_*.txt
 extracted/test-*/pages/
+extracted/ets-2026/test-*/pages/
+extracted/ets-2026/test-*/parts/
+
+# Secrets - never commit
+.env
+*.env.local
+*-firebase-adminsdk-*.json
+service-account*.json

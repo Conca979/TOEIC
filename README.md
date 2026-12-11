@@ -1,22 +1,25 @@
-# Hackers TOEIC 3 Interactive Web Platform
+# TOEIC Practice Interactive Web Platform
 
-Static, responsive web application for practicing all 10 full-length Hackers TOEIC 3 tests with official section timers, ETS scaled scoring (`10-990`), Listening script toggles, and `localStorage` persistence.
+Static, responsive web application for practicing 20 full-length TOEIC tests across Hackers TOEIC 3 (10 tests) and ETS TOEIC 2026 (10 tests) with official section timers, ETS scaled scoring (`10-990`), Listening script toggles, and `localStorage` persistence.
 
 ## Features
 
-- 10 independent TOEIC test datasets (`extracted/test-01/test.json` through `extracted/test-10/test.json`) covering 2,000 questions across Listening (Parts 1-4) and Reading (Parts 5-7).
-- Official timed mode (`45:00` Listening + `75:00` Reading) and untimed practice mode.
+- 20 independent TOEIC test datasets (`extracted/test-01/test.json` through `extracted/test-10/test.json` for Hackers TOEIC 3, and `extracted/ets-2026/test-01/test.json` through `extracted/ets-2026/test-10/test.json` for ETS TOEIC 2026) covering 4,000 questions across Listening (Parts 1-4) and Reading (Parts 5-7).
+- Timed mode (`50:00` Listening + `75:00` Reading) and untimed practice mode, with a sticky desktop reading/graphic pane alongside long question lists.
 - Standard raw-to-scaled scoring (`5-495` per section, `10-990` total) with per-part accuracy breakdown and Review Mode.
-- Global and per-item Listening Script toggles with editable personal transcript notes and optional Blind Listening mode.
-- Automatic `localStorage` persistence for answers, flags, timers, audio position, transcript notes, and attempt history, plus JSON export/import.
+- Single-track audio player for Hackers TOEIC 3 and 54-track per-item/group audio player (with Prev/Next track controls, auto-advance, and per-card `Play Audio` buttons) for ETS TOEIC 2026.
+- Global and per-item Listening Script toggles, per-question explanations, optional Blind Listening mode, and right-click/mobile option cross-out.
+- Automatic `localStorage` persistence for answers, flags, timers, audio position, transcript notes, and attempt history, plus JSON export/import and optional cross-device cloud sync via Firebase Auth (Google sign-in) and Cloud Firestore.
 
 ## Project Layout
 
-- `index.html`, `styles.css`, `app.js`: zero-build static web application.
-- `extracted/index.json`: catalog of all 10 tests.
-- `extracted/test-XX/test.json` and `extracted/test-XX/images/`: per-test questions, passages, answer keys, and cropped Listening visuals.
-- `Hacker 3/AUDIO/TEST 1.mp3` ... `TEST 10.mp3`: full-length Listening audio tracks.
-- `src/toeic/`: Python extraction and validation utilities (`extract_images.py`, `prepare_tests.py`, `validate_test.py`).
+- `index.html`, `styles.css`, `app.js`, `sync.js`: zero-build static web application and optional Firebase Auth/Firestore sync module.
+- `firebase.json`, `.firebaserc`, `firestore.rules`, `firestore.indexes.json`: Firebase CLI configuration and per-user Firestore Security Rules.
+- `extracted/index.json`: multi-book catalog covering all 20 tests.
+- `extracted/test-XX/` and `extracted/ets-2026/test-XX/`: per-test `test.json` and `images/` (cropped Listening visuals).
+- `Hacker 3/AUDIO/TEST 1.mp3` ... `TEST 10.mp3`: full-length Listening audio tracks for Hackers TOEIC 3.
+- `ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/`: 540 per-question/group MP3 tracks for ETS TOEIC 2026.
+- `src/toeic/`: Python extraction, OCR fallback, assembly, and validation utilities (`extract_images.py`, `prepare_tests.py`, `prepare_ets2026.py`, `assemble_ets2026.py`, `win_ocr.py`, `validate_test.py`).
 - `.github/workflows/deploy.yml`: GitHub Actions workflow for deploying `_site/` to GitHub Pages.
 
 ## Local Development
@@ -31,8 +34,9 @@ Then open `http://127.0.0.1:8123/` in your browser.
 
 ## Validation
 
-Run the dataset schema validator across all 10 tests:
+Run the dataset schema validator across both books:
 
 ```sh
 uv run python -m toeic.validate_test --all
+uv run python -m toeic.validate_test --all --root extracted/ets-2026
 ```
