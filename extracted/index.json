@@ -1,8 +1,21 @@
 {
+  "books": [
+    {
+      "id": "hackers-3",
+      "title": "Hackers TOEIC 3"
+    },
+    {
+      "id": "ets-2026",
+      "title": "ETS TOEIC 2026"
+    }
+  ],
   "tests": [
     {
+      "id": "hackers-3-test-01",
+      "book": "hackers-3",
       "test_id": 1,
       "title": "Hackers TOEIC 3 - Test 01",
+      "base_dir": "extracted/test-01",
       "json_path": "test-01/test.json",
       "audio_file": "Hacker 3/AUDIO/TEST 1.mp3",
       "question_count": 200,
@@ -11,8 +24,11 @@
       "missing_notes": []
     },
     {
+      "id": "hackers-3-test-02",
+      "book": "hackers-3",
       "test_id": 2,
       "title": "Hackers TOEIC 3 - Test 02",
+      "base_dir": "extracted/test-02",
       "json_path": "test-02/test.json",
       "audio_file": "Hacker 3/AUDIO/TEST 2.mp3",
       "question_count": 200,
@@ -21,8 +37,11 @@
       "missing_notes": []
     },
     {
+      "id": "hackers-3-test-03",
+      "book": "hackers-3",
       "test_id": 3,
       "title": "Hackers TOEIC 3 - Test 03",
+      "base_dir": "extracted/test-03",
       "json_path": "test-03/test.json",
       "audio_file": "Hacker 3/AUDIO/TEST 3.mp3",
       "question_count": 200,
@@ -31,8 +50,11 @@
       "missing_notes": []
     },
     {
+      "id": "hackers-3-test-04",
+      "book": "hackers-3",
       "test_id": 4,
       "title": "Hackers TOEIC 3 - Test 04",
+      "base_dir": "extracted/test-04",
       "json_path": "test-04/test.json",
       "audio_file": "Hacker 3/AUDIO/TEST 4.mp3",
       "question_count": 200,
@@ -43,8 +65,11 @@
       ]
     },
     {
+      "id": "hackers-3-test-05",
+      "book": "hackers-3",
       "test_id": 5,
       "title": "Hackers TOEIC 3 - Test 05",
+      "base_dir": "extracted/test-05",
       "json_path": "test-05/test.json",
       "audio_file": "Hacker 3/AUDIO/TEST 5.mp3",
       "question_count": 200,
@@ -53,8 +78,11 @@
       "missing_notes": []
     },
     {
+      "id": "hackers-3-test-06",
+      "book": "hackers-3",
       "test_id": 6,
       "title": "Hackers TOEIC 3 - Test 06",
+      "base_dir": "extracted/test-06",
       "json_path": "test-06/test.json",
       "audio_file": "Hacker 3/AUDIO/TEST 6.mp3",
       "question_count": 200,
@@ -63,8 +91,11 @@
       "missing_notes": []
     },
     {
+      "id": "hackers-3-test-07",
+      "book": "hackers-3",
       "test_id": 7,
       "title": "Hackers TOEIC 3 - Test 07",
+      "base_dir": "extracted/test-07",
       "json_path": "test-07/test.json",
       "audio_file": "Hacker 3/AUDIO/TEST 7.mp3",
       "question_count": 200,
@@ -73,8 +104,11 @@
       "missing_notes": []
     },
     {
+      "id": "hackers-3-test-08",
+      "book": "hackers-3",
       "test_id": 8,
       "title": "Hackers TOEIC 3 - Test 08",
+      "base_dir": "extracted/test-08",
       "json_path": "test-08/test.json",
       "audio_file": "Hacker 3/AUDIO/TEST 8.mp3",
       "question_count": 200,
@@ -83,8 +117,11 @@
       "missing_notes": []
     },
     {
+      "id": "hackers-3-test-09",
+      "book": "hackers-3",
       "test_id": 9,
       "title": "Hackers TOEIC 3 - Test 09",
+      "base_dir": "extracted/test-09",
       "json_path": "test-09/test.json",
       "audio_file": "Hacker 3/AUDIO/TEST 9.mp3",
       "question_count": 200,
@@ -93,10 +130,143 @@
       "missing_notes": []
     },
     {
+      "id": "hackers-3-test-10",
+      "book": "hackers-3",
       "test_id": 10,
       "title": "Hackers TOEIC 3 - Test 10",
+      "base_dir": "extracted/test-10",
       "json_path": "test-10/test.json",
       "audio_file": "Hacker 3/AUDIO/TEST 10.mp3",
+      "question_count": 200,
+      "image_count": 11,
+      "complete": true,
+      "missing_notes": []
+    },
+    {
+      "id": "ets-2026-test-01",
+      "book": "ets-2026",
+      "test_id": 1,
+      "title": "ETS TOEIC 2026 - Test 01",
+      "base_dir": "extracted/ets-2026/test-01",
+      "json_path": "ets-2026/test-01/test.json",
+      "audio_tracks_count": 54,
+      "question_count": 200,
+      "image_count": 11,
+      "complete": true,
+      "missing_notes": []
+    },
+    {
+      "id": "ets-2026-test-02",
+      "book": "ets-2026",
+      "test_id": 2,
+      "title": "ETS TOEIC 2026 - Test 02",
+      "base_dir": "extracted/ets-2026/test-02",
+      "json_path": "ets-2026/test-02/test.json",
+      "audio_tracks_count": 54,
+      "question_count": 200,
+      "image_count": 11,
+      "complete": true,
+      "missing_notes": []
+    },
+    {
+      "id": "ets-2026-test-03",
+      "book": "ets-2026",
+      "test_id": 3,
+      "title": "ETS TOEIC 2026 - Test 03",
+      "base_dir": "extracted/ets-2026/test-03",
+      "json_path": "ets-2026/test-03/test.json",
+      "audio_tracks_count": 54,
+      "question_count": 200,
+      "image_count": 11,
+      "complete": true,
+      "missing_notes": []
+    },
+    {
+      "id": "ets-2026-test-04",
+      "book": "ets-2026",
+      "test_id": 4,
+      "title": "ETS TOEIC 2026 - Test 04",
+      "base_dir": "extracted/ets-2026/test-04",
+      "json_path": "ets-2026/test-04/test.json",
+      "audio_tracks_count": 54,
+      "question_count": 200,
+      "image_count": 11,
+      "complete": true,
+      "missing_notes": []
+    },
+    {
+      "id": "ets-2026-test-05",
+      "book": "ets-2026",
+      "test_id": 5,
+      "title": "ETS TOEIC 2026 - Test 05",
+      "base_dir": "extracted/ets-2026/test-05",
+      "json_path": "ets-2026/test-05/test.json",
+      "audio_tracks_count": 54,
+      "question_count": 200,
+      "image_count": 11,
+      "complete": true,
+      "missing_notes": []
+    },
+    {
+      "id": "ets-2026-test-06",
+      "book": "ets-2026",
+      "test_id": 6,
+      "title": "ETS TOEIC 2026 - Test 06",
+      "base_dir": "extracted/ets-2026/test-06",
+      "json_path": "ets-2026/test-06/test.json",
+      "audio_tracks_count": 54,
+      "question_count": 200,
+      "image_count": 11,
+      "complete": true,
+      "missing_notes": []
+    },
+    {
+      "id": "ets-2026-test-07",
+      "book": "ets-2026",
+      "test_id": 7,
+      "title": "ETS TOEIC 2026 - Test 07",
+      "base_dir": "extracted/ets-2026/test-07",
+      "json_path": "ets-2026/test-07/test.json",
+      "audio_tracks_count": 54,
+      "question_count": 200,
+      "image_count": 11,
+      "complete": true,
+      "missing_notes": []
+    },
+    {
+      "id": "ets-2026-test-08",
+      "book": "ets-2026",
+      "test_id": 8,
+      "title": "ETS TOEIC 2026 - Test 08",
+      "base_dir": "extracted/ets-2026/test-08",
+      "json_path": "ets-2026/test-08/test.json",
+      "audio_tracks_count": 54,
+      "question_count": 200,
+      "image_count": 11,
+      "complete": true,
+      "missing_notes": []
+    },
+    {
+      "id": "ets-2026-test-09",
+      "book": "ets-2026",
+      "test_id": 9,
+      "title": "ETS TOEIC 2026 - Test 09",
+      "base_dir": "extracted/ets-2026/test-09",
+      "json_path": "ets-2026/test-09/test.json",
+      "audio_tracks_count": 54,
+      "question_count": 200,
+      "image_count": 11,
+      "complete": true,
+      "missing_notes": []
+    },
+    {
+      "id": "ets-2026-test-10",
+      "book": "ets-2026",
+      "test_id": 10,
+      "title": "ETS TOEIC 2026 - Test 10",
+      "base_dir": "extracted/ets-2026/test-10",
+      "json_path": "ets-2026/test-10/test.json",
+      "audio_tracks_count": 54,
       "question_count": 200,
       "image_count": 11,
       "complete": true,

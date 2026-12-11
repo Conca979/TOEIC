@@ -1,0 +1,3156 @@
+{
+  "id": "ets-2026-test-01",
+  "book": "ets-2026",
+  "test_id": 1,
+  "title": "ETS TOEIC 2026 - Test 01",
+  "audio_tracks": [
+    {
+      "key": "q1",
+      "label": "Q1",
+      "part": 1,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-01.mp3"
+    },
+    {
+      "key": "q2",
+      "label": "Q2",
+      "part": 1,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-02.mp3"
+    },
+    {
+      "key": "q3",
+      "label": "Q3",
+      "part": 1,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-03.mp3"
+    },
+    {
+      "key": "q4",
+      "label": "Q4",
+      "part": 1,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-04.mp3"
+    },
+    {
+      "key": "q5",
+      "label": "Q5",
+      "part": 1,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-05.mp3"
+    },
+    {
+      "key": "q6",
+      "label": "Q6",
+      "part": 1,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-06.mp3"
+    },
+    {
+      "key": "q7",
+      "label": "Q7",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-07.mp3"
+    },
+    {
+      "key": "q8",
+      "label": "Q8",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-08.mp3"
+    },
+    {
+      "key": "q9",
+      "label": "Q9",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-09.mp3"
+    },
+    {
+      "key": "q10",
+      "label": "Q10",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-10.mp3"
+    },
+    {
+      "key": "q11",
+      "label": "Q11",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-11.mp3"
+    },
+    {
+      "key": "q12",
+      "label": "Q12",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-12.mp3"
+    },
+    {
+      "key": "q13",
+      "label": "Q13",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-13.mp3"
+    },
+    {
+      "key": "q14",
+      "label": "Q14",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-14.mp3"
+    },
+    {
+      "key": "q15",
+      "label": "Q15",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-15.mp3"
+    },
+    {
+      "key": "q16",
+      "label": "Q16",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-16.mp3"
+    },
+    {
+      "key": "q17",
+      "label": "Q17",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-17.mp3"
+    },
+    {
+      "key": "q18",
+      "label": "Q18",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-18.mp3"
+    },
+    {
+      "key": "q19",
+      "label": "Q19",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-19.mp3"
+    },
+    {
+      "key": "q20",
+      "label": "Q20",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-20.mp3"
+    },
+    {
+      "key": "q21",
+      "label": "Q21",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-21.mp3"
+    },
+    {
+      "key": "q22",
+      "label": "Q22",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-22.mp3"
+    },
+    {
+      "key": "q23",
+      "label": "Q23",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-23.mp3"
+    },
+    {
+      "key": "q24",
+      "label": "Q24",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-24.mp3"
+    },
+    {
+      "key": "q25",
+      "label": "Q25",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-25.mp3"
+    },
+    {
+      "key": "q26",
+      "label": "Q26",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-26.mp3"
+    },
+    {
+      "key": "q27",
+      "label": "Q27",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-27.mp3"
+    },
+    {
+      "key": "q28",
+      "label": "Q28",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-28.mp3"
+    },
+    {
+      "key": "q29",
+      "label": "Q29",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-29.mp3"
+    },
+    {
+      "key": "q30",
+      "label": "Q30",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-30.mp3"
+    },
+    {
+      "key": "q31",
+      "label": "Q31",
+      "part": 2,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-31.mp3"
+    },
+    {
+      "key": "q32-34",
+      "label": "Q32-34",
+      "part": 3,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-32-34.mp3"
+    },
+    {
+      "key": "q35-37",
+      "label": "Q35-37",
+      "part": 3,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-35-37.mp3"
+    },
+    {
+      "key": "q38-40",
+      "label": "Q38-40",
+      "part": 3,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-38-40.mp3"
+    },
+    {
+      "key": "q41-43",
+      "label": "Q41-43",
+      "part": 3,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-41-43.mp3"
+    },
+    {
+      "key": "q44-46",
+      "label": "Q44-46",
+      "part": 3,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-44-46.mp3"
+    },
+    {
+      "key": "q47-49",
+      "label": "Q47-49",
+      "part": 3,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-47-49.mp3"
+    },
+    {
+      "key": "q50-52",
+      "label": "Q50-52",
+      "part": 3,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-50-52.mp3"
+    },
+    {
+      "key": "q53-55",
+      "label": "Q53-55",
+      "part": 3,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-53-55.mp3"
+    },
+    {
+      "key": "q56-58",
+      "label": "Q56-58",
+      "part": 3,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-56-58.mp3"
+    },
+    {
+      "key": "q59-61",
+      "label": "Q59-61",
+      "part": 3,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-59-61.mp3"
+    },
+    {
+      "key": "q62-64",
+      "label": "Q62-64",
+      "part": 3,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-62-64.mp3"
+    },
+    {
+      "key": "q65-67",
+      "label": "Q65-67",
+      "part": 3,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-65-67.mp3"
+    },
+    {
+      "key": "q68-70",
+      "label": "Q68-70",
+      "part": 3,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-68-70.mp3"
+    },
+    {
+      "key": "q71-73",
+      "label": "Q71-73",
+      "part": 4,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-71-73.mp3"
+    },
+    {
+      "key": "q74-76",
+      "label": "Q74-76",
+      "part": 4,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-74-76.mp3"
+    },
+    {
+      "key": "q77-79",
+      "label": "Q77-79",
+      "part": 4,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-77-79.mp3"
+    },
+    {
+      "key": "q80-82",
+      "label": "Q80-82",
+      "part": 4,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-80-82.mp3"
+    },
+    {
+      "key": "q83-85",
+      "label": "Q83-85",
+      "part": 4,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-83-85.mp3"
+    },
+    {
+      "key": "q86-88",
+      "label": "Q86-88",
+      "part": 4,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-86-88.mp3"
+    },
+    {
+      "key": "q89-91",
+      "label": "Q89-91",
+      "part": 4,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-89-91.mp3"
+    },
+    {
+      "key": "q92-94",
+      "label": "Q92-94",
+      "part": 4,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-92-94.mp3"
+    },
+    {
+      "key": "q95-97",
+      "label": "Q95-97",
+      "part": 4,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-95-97.mp3"
+    },
+    {
+      "key": "q98-100",
+      "label": "Q98-100",
+      "part": 4,
+      "src": "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/E26-T01-98-100.mp3"
+    }
+  ],
+  "missing_notes": [],
+  "listening": {
+    "part1": [
+      {
+        "number": 1,
+        "image": "images/part1_q01.jpg",
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)",
+          "D": "(D)"
+        },
+        "answer": "B",
+        "script": "(A) The woman is carrying a tray of food.\n(B) The woman is wearing a jacket.\n(C) The woman is tying up her hair.\n(D) The woman is removing her hat.",
+        "explanation": "The photo shows a woman wearing a quilted jacket while placing items into a cabinet. She is not carrying a tray of food, tying up her hair, or removing a hat."
+      },
+      {
+        "number": 2,
+        "image": "images/part1_q02.jpg",
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)",
+          "D": "(D)"
+        },
+        "answer": "D",
+        "script": "(A) Some people are standing next to a filing cabinet.\n(B) Some people are searching through a desk.\n(C) Some people are watching a presentation.\n(D) Some people are looking at a book.",
+        "explanation": "In the photo, a standing woman and a seated man at a round table are both looking down at an open book or binder. They are not beside a filing cabinet, searching a desk, or watching a presentation."
+      },
+      {
+        "number": 3,
+        "image": "images/part1_q03.jpg",
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)",
+          "D": "(D)"
+        },
+        "answer": "C",
+        "script": "(A) A woman is holding a phone up to her ear.\n(B) A woman is pouring a beverage into a glass.\n(C) Some light fixtures are hanging from the ceiling.\n(D) Some tiles are being installed in a hallway.",
+        "explanation": "Several spherical pendant light fixtures can be seen hanging from the ceiling of the restaurant. The woman in the foreground is tapping a phone in her hand rather than holding it to her ear or pouring a drink, and no tiles are being installed."
+      },
+      {
+        "number": 4,
+        "image": "images/part1_q04.jpg",
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)",
+          "D": "(D)"
+        },
+        "answer": "A",
+        "script": "(A) A wooden crate is filled with vegetables.\n(B) One of the men is putting vegetables into a shopping bag.\n(C) A backpack has been set on the ground.\n(D) One of the men is reaching into a bucket.",
+        "explanation": "Slanted wooden crates on the market stand are filled with produce such as tomatoes and onions. Neither man is putting vegetables into a bag or reaching into a bucket, and the man on the right is wearing the backpack."
+      },
+      {
+        "number": 5,
+        "image": "images/part1_q05.jpg",
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)",
+          "D": "(D)"
+        },
+        "answer": "A",
+        "script": "(A) Painting supplies have been laid out on the floor.\n(B) He's laying a brush down on a windowsill.\n(C) He's lifting a can of paint by its handle.\n(D) Cans of paint have been placed on a step stool.",
+        "explanation": "Paint cans, a tray, a brush, and a step stool are laid out on a protective plastic sheet on the floor. The man is holding the paint can lid and kneeling by the cans on the floor, not placing them on the step stool or putting a brush on the windowsill."
+      },
+      {
+        "number": 6,
+        "image": "images/part1_q06.jpg",
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)",
+          "D": "(D)"
+        },
+        "answer": "C",
+        "script": "(A) A path is covered with fallen branches.\n(B) A tree is lying across a grassy area.\n(C) Some water has pooled on a path.\n(D) Some cyclists are riding through a field.",
+        "explanation": "The paved path curving through the grassy field has a large puddle of water pooled along its surface. There are no fallen branches on the path, no fallen tree across the grass, and no cyclists in sight."
+      }
+    ],
+    "part2": [
+      {
+        "number": 7,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "B",
+        "script": "Where is the conference being held?\n(A) A three-day vacation.\n(B) At the Riverview Hotel.\n(C) In the supply cabinet.",
+        "explanation": "\"At the Riverview Hotel.\" directly answers the \"Where\" question with a suitable venue for a conference, whereas (A) gives a duration and (C) names an inappropriate storage location."
+      },
+      {
+        "number": 8,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "C",
+        "script": "When does the warehouse manager arrive?\n(A) Sure, no problem.\n(B) About twelve shipping boxes.\n(C) Not until this afternoon.",
+        "explanation": "\"Not until this afternoon.\" directly answers the \"When\" question about the manager's arrival time, while (A) is an inappropriate agreement and (B) gives a quantity."
+      },
+      {
+        "number": 9,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "B",
+        "script": "There's a nice park nearby, right?\n(A) Did you order paper for the copier?\n(B) Yes—it's next to Greendale Lake.\n(C) They're in the parking garage.",
+        "explanation": "\"Yes—it's next to Greendale Lake.\" confirms the tag question about a nearby park and specifies its location, while (C) uses a sound-alike trap (\"parking\") and (A) is unrelated."
+      },
+      {
+        "number": 10,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "A",
+        "script": "Who sent the meeting minutes to the accounting department?\n(A) Our office assistant.\n(B) They have a savings account.\n(C) Cash and credit cards.",
+        "explanation": "\"Our office assistant.\" answers the \"Who\" question by identifying the person who sent the minutes, whereas (B) and (C) are word-association distractors related to \"accounting.\""
+      },
+      {
+        "number": 11,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "B",
+        "script": "I'd like to know what you think of our new finance analyst.\n(A) I've prepared the decorations for tomorrow.\n(B) He seems very competent.\n(C) It's finally stopped raining.",
+        "explanation": "The speaker asks for an opinion about the new finance analyst, and \"He seems very competent.\" provides a relevant evaluation."
+      },
+      {
+        "number": 12,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "B",
+        "script": "Let's go on the company retreat.\n(A) Oh, did he?\n(B) Yes, that's a good idea.\n(C) He tried to solve that problem.",
+        "explanation": "\"Yes, that's a good idea.\" directly agrees with the suggestion \"Let's go on the company retreat.\", whereas (A) and (C) refer to an unmentioned \"he.\""
+      },
+      {
+        "number": 13,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "C",
+        "script": "What time can I pick up my glasses?\n(A) No, it's not very heavy.\n(B) About twenty meters.\n(C) We close at six o'clock.",
+        "explanation": "\"We close at six o'clock.\" indirectly answers \"What time\" by telling the speaker the deadline for picking up the glasses before closing."
+      },
+      {
+        "number": 14,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "C",
+        "script": "The sales team knows how to use the tracking software, don't they?\n(A) It's on the lower shelf.\n(B) A twelve-thirty departure.\n(C) I haven't seen them using it yet.",
+        "explanation": "\"I haven't seen them using it yet.\" gives an indirect response indicating uncertainty about whether the sales team knows how to use the software."
+      },
+      {
+        "number": 15,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "A",
+        "script": "Are you going to the hardware store on Mill Street?\n(A) That store hasn't opened yet.\n(B) The blue package you sent me.\n(C) Some nails and a hammer.",
+        "explanation": "\"That store hasn't opened yet.\" indirectly implies the speaker is not going to that hardware store right now, while (C) relies on word association with \"hardware store.\""
+      },
+      {
+        "number": 16,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "B",
+        "script": "Would you be able to write the introduction for the workshop?\n(A) That was a great book.\n(B) OK, I'd be happy to.\n(C) He doesn't have any more.",
+        "explanation": "\"OK, I'd be happy to.\" directly accepts the polite request to write the workshop introduction."
+      },
+      {
+        "number": 17,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "B",
+        "script": "I picked up some flowers for Tunji's retirement party.\n(A) No, pick any day.\n(B) That was thoughtful.\n(C) A delivery driver.",
+        "explanation": "\"That was thoughtful.\" is a natural appreciative reply to the statement about buying flowers for a colleague's retirement party, whereas (A) is a distractor repeating \"pick.\""
+      },
+      {
+        "number": 18,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "A",
+        "script": "Which meeting room did you tell the interns to go to?\n(A) The Jefferson Room.\n(B) The meeting was fun, thanks.\n(C) Yes, it's a conference call.",
+        "explanation": "\"The Jefferson Room.\" directly answers the \"Which meeting room\" question by naming a specific room."
+      },
+      {
+        "number": 19,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "B",
+        "script": "Is your dental appointment next Tuesday?\n(A) You can borrow mine.\n(B) I'll have to check my calendar.\n(C) Yes, it was a good meeting.",
+        "explanation": "\"I'll have to check my calendar.\" appropriately responds to the yes/no question by saying the speaker needs to verify the date first."
+      },
+      {
+        "number": 20,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "C",
+        "script": "Why aren't there any brochures in the lobby?\n(A) No, I haven't received my confirmation e-mail yet.\n(B) My winter coat.\n(C) Because someone just took the last one.",
+        "explanation": "\"Because someone just took the last one.\" directly explains the reason in response to the \"Why\" question."
+      },
+      {
+        "number": 21,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "A",
+        "script": "What's the process for submitting my expense report?\n(A) You send it to the finance department.\n(B) The end of the day.\n(C) That's correct.",
+        "explanation": "\"You send it to the finance department.\" answers \"What's the process\" by explaining how to submit the expense report."
+      },
+      {
+        "number": 22,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "C",
+        "script": "Do you sell your products online or in stores?\n(A) About twenty percent off.\n(B) A product demonstration.\n(C) Only online.",
+        "explanation": "\"Only online.\" directly chooses one of the two options offered in the alternative question (\"online or in stores\")."
+      },
+      {
+        "number": 23,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "A",
+        "script": "How often do you charge this device?\n(A) Whenever the light turns red.\n(B) A wireless one.\n(C) At the hardware store.",
+        "explanation": "\"Whenever the light turns red.\" answers the \"How often\" question by stating the condition that prompts recharging."
+      },
+      {
+        "number": 24,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "A",
+        "script": "The tickets to Friday night's concert cost ten dollars each.\n(A) Actually, they're fifteen.\n(B) No, I can't play the guitar.\n(C) It's in aisle five.",
+        "explanation": "\"Actually, they're fifteen.\" directly responds to the price statement by correcting the ticket cost from ten dollars to fifteen."
+      },
+      {
+        "number": 25,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "A",
+        "script": "Can't you update the database today?\n(A) I did it yesterday.\n(B) That's an interesting movie.\n(C) No, just me.",
+        "explanation": "\"I did it yesterday.\" answers the negative question by explaining that the database update was already completed the previous day."
+      },
+      {
+        "number": 26,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "B",
+        "script": "How are we going to fit the extra supplies in that closet?\n(A) I've already read them.\n(B) Natalie's in charge of supplies.\n(C) It's the door at the end of the hallway.",
+        "explanation": "\"Natalie's in charge of supplies.\" responds to the \"How\" question by pointing out who is responsible for handling the supplies."
+      },
+      {
+        "number": 27,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "B",
+        "script": "Have all the new windows been installed?\n(A) Sure, I'll close the blinds.\n(B) The construction crew is almost finished.\n(C) This isn't the tallest ladder available.",
+        "explanation": "\"The construction crew is almost finished.\" indirectly answers whether all the windows have been installed by giving the current progress."
+      },
+      {
+        "number": 28,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "A",
+        "script": "Would you rather go to lunch now or at noon?\n(A) I'm taking a client to lunch.\n(B) On the corner of Fourth and Main.\n(C) The daily special is soup and a sandwich.",
+        "explanation": "\"I'm taking a client to lunch.\" declines both time options indirectly by explaining a separate lunch plan with a client."
+      },
+      {
+        "number": 29,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "C",
+        "script": "You're taking the training in the afternoon, aren't you?\n(A) The new head of the accounting department.\n(B) No, I take my coffee black.\n(C) Well, it depends on my schedule.",
+        "explanation": "\"Well, it depends on my schedule.\" appropriately answers the tag question by saying attendance in the afternoon is not yet certain."
+      },
+      {
+        "number": 30,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "C",
+        "script": "Shouldn't Ms. Ishida look over the financial projections?\n(A) I just got this monitor.\n(B) To the south entrance.\n(C) I'm meeting with her at ten.",
+        "explanation": "\"I'm meeting with her at ten.\" addresses the question indirectly by indicating an upcoming meeting with Ms. Ishida when they can review the projections."
+      },
+      {
+        "number": 31,
+        "options": {
+          "A": "(A)",
+          "B": "(B)",
+          "C": "(C)"
+        },
+        "answer": "C",
+        "script": "When are you going to choose a new project manager?\n(A) The projector's not working correctly.\n(B) Next to the front entrance.\n(C) I'm really busy this week.",
+        "explanation": "\"I'm really busy this week.\" indirectly answers the \"When\" question by indicating that the decision will have to wait until after this week."
+      }
+    ],
+    "part3": [
+      {
+        "group_id": "q32-34",
+        "image": null,
+        "questions": [
+          {
+            "number": 32,
+            "question": "What type of food product does the speakers' company sell?",
+            "options": {
+              "A": "Candy",
+              "B": "Cheese",
+              "C": "Bread",
+              "D": "Pasta"
+            },
+            "answer": "B",
+            "explanation": "The woman mentions \"our new spicy cheddar cheese,\" and the man agrees it will be a great addition to the company's line of cheeses."
+          },
+          {
+            "number": 33,
+            "question": "What does the man suggest?",
+            "options": {
+              "A": "Lowering prices",
+              "B": "Hiring more workers",
+              "C": "Publishing a recipe",
+              "D": "Offering additional options"
+            },
+            "answer": "D",
+            "explanation": "After hearing that focus group participants want to use the cheese in recipes, the man suggests considering selling a shredded version that would melt easily when cooked."
+          },
+          {
+            "number": 34,
+            "question": "What does the woman say she will do?",
+            "options": {
+              "A": "Send a schedule update",
+              "B": "Contact a production manager",
+              "C": "Visit the company headquarters",
+              "D": "Plan an advertising campaign"
+            },
+            "answer": "B",
+            "explanation": "At the end of the conversation, the woman says she will get in touch with the production manager with that request."
+          }
+        ],
+        "script": "Woman: Hey, Oliver. Did you see the focus group results for our new spicy cheddar cheese? Everyone really liked it.\nMan: Yes. It should be a great addition to our company's line of cheeses.\nWoman: Several people mentioned that they'd like to use it in recipes—to add to sauces, for example.\nMan: So maybe we should consider selling a shredded version that would melt easily when cooked.\nWoman: I'm sure we could do that. I'll get in touch with the production manager with that request."
+      },
+      {
+        "group_id": "q35-37",
+        "image": null,
+        "questions": [
+          {
+            "number": 35,
+            "question": "Why is the man calling?",
+            "options": {
+              "A": "To sign up for lessons",
+              "B": "To enter a competition",
+              "C": "To buy tickets to an event",
+              "D": "To ask about branded merchandise"
+            },
+            "answer": "C",
+            "explanation": "The man states at the beginning of the call that he is calling to book three tickets for this Thursday's tennis match."
+          },
+          {
+            "number": 36,
+            "question": "What did Ife Rotimi do last month?",
+            "options": {
+              "A": "She won a regional tournament.",
+              "B": "She gave a television interview.",
+              "C": "She started an institute.",
+              "D": "She hired a new coach."
+            },
+            "answer": "A",
+            "explanation": "The man remarks that tickets are selling quickly because Ife Rotimi won the regional championship tournament last month."
+          },
+          {
+            "number": 37,
+            "question": "What does the woman say is required?",
+            "options": {
+              "A": "A parking permit",
+              "B": "A photo ID",
+              "C": "Contact information",
+              "D": "Advance payment"
+            },
+            "answer": "D",
+            "explanation": "The woman tells the man that advance payment is required to hold the remaining group of three seats together."
+          }
+        ],
+        "script": "Man: Hi. I'm calling to book three tickets for this Thursday's tennis match. Are there any seats left?\nWoman: Just a few! Tickets for Thursday's match have been selling quickly.\nMan: I'm not surprised! After all, Ife Rotimi won the regional championship tournament last month. Everyone wants to see her play after her incredible performance. What seats are available?\nWoman: Well, there's only one group of three seats together. Advance payment is required to hold them."
+      },
+      {
+        "group_id": "q38-40",
+        "image": null,
+        "questions": [
+          {
+            "number": 38,
+            "question": "What event are the speakers planning?",
+            "options": {
+              "A": "A fund-raising dinner",
+              "B": "An art gallery opening",
+              "C": "An awards ceremony",
+              "D": "A children's book fair"
+            },
+            "answer": "A",
+            "explanation": "The woman thanks Klaus for agreeing to help her organize the library's annual fund-raising dinner."
+          },
+          {
+            "number": 39,
+            "question": "What task does the woman ask the man to help with?",
+            "options": {
+              "A": "Arranging a shuttle service",
+              "B": "Choosing a catering firm",
+              "C": "Preparing a speech",
+              "D": "Sending out invitations"
+            },
+            "answer": "D",
+            "explanation": "When the man asks which task to start with, the woman replies that she could use some help sending out the invitations."
+          },
+          {
+            "number": 40,
+            "question": "What does the woman say she will do?",
+            "options": {
+              "A": "E-mail a list",
+              "B": "Speak with a colleague",
+              "C": "Provide a password",
+              "D": "Post a job opening"
+            },
+            "answer": "A",
+            "explanation": "When the man asks if a list of attendees is available, the woman says it is in her computer files and promises to e-mail it to him."
+          }
+        ],
+        "script": "Woman: Thanks for agreeing to help me organize the library's annual fund-raising dinner, Klaus. We hope the event brings in enough money to expand our children's book section.\nMan: What task would you like me to start with?\nWoman: Well, I could use some help sending out the invitations.\nMan: OK, I can take care of that. Is there a list of attendees available?\nWoman: It's in my computer files. I'll e-mail it to you."
+      },
+      {
+        "group_id": "q41-43",
+        "image": null,
+        "questions": [
+          {
+            "number": 41,
+            "question": "What event are the speakers preparing for?",
+            "options": {
+              "A": "A new-employee orientation",
+              "B": "A grand opening",
+              "C": "A community festival",
+              "D": "A trade show"
+            },
+            "answer": "C",
+            "explanation": "The woman tells Brian and Matteo that she found some great pens to give away at the community festival to promote their business."
+          },
+          {
+            "number": 42,
+            "question": "What is mentioned about some pens?",
+            "options": {
+              "A": "They are available in multiple colors.",
+              "B": "They use permanent ink.",
+              "C": "They are preferred by book authors.",
+              "D": "They are made from paper."
+            },
+            "answer": "D",
+            "explanation": "The woman mentions that the pens are biodegradable because they are made from paper."
+          },
+          {
+            "number": 43,
+            "question": "What does the woman offer to do?",
+            "options": {
+              "A": "Reserve a booth",
+              "B": "Place an order",
+              "C": "Organize a focus group",
+              "D": "Revise a budget"
+            },
+            "answer": "B",
+            "explanation": "At the end of the discussion, the woman says she will go ahead and order several cases of the pens."
+          }
+        ],
+        "script": "Woman: Hey, Brian and Matteo. I found some great pens to give away at the community festival to promote our business.\nMan 1: Great. Can we put our cleaning service logo on them?\nWoman: Yes, for no extra charge. And they're biodegradable. They're made from paper.\nMan 2: So when we hand them out, we can mention that.\nMan 1: As well as talk about the organic cleaning supplies our company uses.\nWoman: OK. I'll go ahead and order several cases."
+      },
+      {
+        "group_id": "q44-46",
+        "image": null,
+        "questions": [
+          {
+            "number": 44,
+            "question": "Where does the woman work?",
+            "options": {
+              "A": "At a delivery service",
+              "B": "At an electronics store",
+              "C": "At a recycling facility",
+              "D": "At a real estate agency"
+            },
+            "answer": "C",
+            "explanation": "The woman answers the phone by saying, \"Jamestown Recycling Facility. How can I help you?\""
+          },
+          {
+            "number": 45,
+            "question": "What does the man want to dispose of?",
+            "options": {
+              "A": "Yard waste",
+              "B": "Used furniture",
+              "C": "Electronics",
+              "D": "Books"
+            },
+            "answer": "C",
+            "explanation": "The man explains that he has some electronics, such as televisions and computers, that he would like to get rid of before moving."
+          },
+          {
+            "number": 46,
+            "question": "What does the woman say can be found on a Web site?",
+            "options": {
+              "A": "A list of companies",
+              "B": "Hours of operation",
+              "C": "A permit application",
+              "D": "Directions to a site"
+            },
+            "answer": "A",
+            "explanation": "After saying they do not offer a pickup service, the woman notes that their Web site lists a number of companies that can remove and dispose of the items."
+          }
+        ],
+        "script": "Woman: Jamestown Recycling Facility. How can I help you?\nMan: Hi. I'm preparing to move soon, and I have some electronics, such as televisions and computers, that I'd like to get rid of before I put my house on the market. My friend mentioned you might take them.\nWoman: Yes, that's right. We'll take all electronics.\nMan: Great. I just have one question. Do you provide a pickup service?\nWoman: No, unfortunately you'll have to bring everything here yourself. However, on our Web site we list a number of companies that can remove and dispose of the items for you."
+      },
+      {
+        "group_id": "q47-49",
+        "image": null,
+        "questions": [
+          {
+            "number": 47,
+            "question": "How do the speakers know each other?",
+            "options": {
+              "A": "They took a class together.",
+              "B": "They used to work for the same company.",
+              "C": "They grew up in the same neighborhood.",
+              "D": "They met on a train."
+            },
+            "answer": "A",
+            "explanation": "The man greets Zaina by saying he has not seen her since they took a class for business owners together last year."
+          },
+          {
+            "number": 48,
+            "question": "What type of business does the man most likely own?",
+            "options": {
+              "A": "A fitness center",
+              "B": "A real estate agency",
+              "C": "A culinary school",
+              "D": "A bakery"
+            },
+            "answer": "D",
+            "explanation": "The woman says she stopped in for a cookie or a piece of cake and compliments the delicious baked goods sold at the man's shop."
+          },
+          {
+            "number": 49,
+            "question": "What advantage does the woman point out about a rental space?",
+            "options": {
+              "A": "Its price",
+              "B": "Its size",
+              "C": "Its location",
+              "D": "Its design"
+            },
+            "answer": "C",
+            "explanation": "Referring to the vacant Sunnyvale Restaurant building, the woman points out that it is very close to the local university and would attract many walk-in customers."
+          }
+        ],
+        "script": "Man: Zaina! What a surprise! I haven't seen you since we took that class for business owners together last year. How are you?\nWoman: Great, thanks. I was just in the neighborhood and thought I'd stop in for a cookie or a piece of cake. You have so many delicious baked goods here.\nMan: Thank you! It's been a good year for business. I'm even considering opening a second location.\nWoman: Really? Well, I noticed that Sunnyvale Restaurant went out of business, and the building's up for lease. It's very close to the local university. You'd probably get a lot of walk-in customers."
+      },
+      {
+        "group_id": "q50-52",
+        "image": null,
+        "questions": [
+          {
+            "number": 50,
+            "question": "Who most likely are the speakers?",
+            "options": {
+              "A": "Film actors",
+              "B": "Museum directors",
+              "C": "Video game developers",
+              "D": "Investigative journalists"
+            },
+            "answer": "C",
+            "explanation": "The woman says their new video game is nearly ready to be released, and the man discusses testing the third stage of the game for bugs."
+          },
+          {
+            "number": 51,
+            "question": "What did the man recently do?",
+            "options": {
+              "A": "He secured some funding.",
+              "B": "He tested a product.",
+              "C": "He read a script.",
+              "D": "He conducted an interview."
+            },
+            "answer": "B",
+            "explanation": "The man tells the woman that he just finished testing the game that morning and found a character movement issue."
+          },
+          {
+            "number": 52,
+            "question": "What does the woman suggest?",
+            "options": {
+              "A": "Consulting a colleague",
+              "B": "Planning an event",
+              "C": "Negotiating a contract",
+              "D": "Giving a client an update"
+            },
+            "answer": "A",
+            "explanation": "The woman mentions that Pauline encountered a similar problem in a game she tested and suggests that the man ask her about it."
+          }
+        ],
+        "script": "Woman: Hi, Koji. I think our new video game is nearly ready to be released. Are you aware of any improvements that need to be made before then?\nMan: Actually, I just finished testing the game this morning. I found a problem in the third stage of the game. There were a few times when my character couldn't move.\nWoman: Oh, that's strange!\nMan: I double-checked the problem using a different controller. The same issue came up.\nWoman: Oh. I think Pauline had a similar problem with a game she tested. Maybe you should ask her about it."
+      },
+      {
+        "group_id": "q53-55",
+        "image": null,
+        "questions": [
+          {
+            "number": 53,
+            "question": "Who most likely is the man?",
+            "options": {
+              "A": "A delivery driver",
+              "B": "A security guard",
+              "C": "A maintenance worker",
+              "D": "A customer service representative"
+            },
+            "answer": "C",
+            "explanation": "The man answers the phone for the maintenance office at Hillview Apartment Complex and offers to come inspect the thermostat."
+          },
+          {
+            "number": 54,
+            "question": "What problem does the woman describe?",
+            "options": {
+              "A": "A device is malfunctioning.",
+              "B": "A key is missing.",
+              "C": "A parking area is unavailable.",
+              "D": "A package was not received."
+            },
+            "answer": "A",
+            "explanation": "The woman says the new thermostat in her apartment isn't working because it keeps shutting off and turning on randomly."
+          },
+          {
+            "number": 55,
+            "question": "What does the woman mean when she says, \"it's supposed to be below freezing tonight\"?",
+            "options": {
+              "A": "She is surprised by the weather forecast.",
+              "B": "She wants a service to be completed sooner.",
+              "C": "She will move some items indoors.",
+              "D": "She would prefer to park near her apartment."
+            },
+            "answer": "B",
+            "explanation": "When the man says he can look at the thermostat tomorrow morning, the woman mentions the freezing temperatures tonight to indicate she needs the repair sooner."
+          }
+        ],
+        "script": "Man: You've reached the maintenance office at Hillview Apartment Complex.\nWoman: Hi. This is Palavi Sen from unit 35B. I'm calling because the new thermostat in my apartment isn't working. It keeps shutting off and turning on randomly, so my apartment is getting cold.\nMan: When did this issue start?\nWoman: A few hours ago. The thermostat was just installed yesterday.\nMan: OK. I can come and take a look at it tomorrow morning.\nWoman: But it's supposed to be below freezing tonight!"
+      },
+      {
+        "group_id": "q56-58",
+        "image": null,
+        "questions": [
+          {
+            "number": 56,
+            "question": "Why do the men want to speak to the woman?",
+            "options": {
+              "A": "To review a building design",
+              "B": "To discuss a loan",
+              "C": "To develop an advertising plan",
+              "D": "To purchase some supplies"
+            },
+            "answer": "B",
+            "explanation": "After the woman welcomes them to Jasper Bank, Man 1 thanks her for meeting with them to discuss a loan for their business."
+          },
+          {
+            "number": 57,
+            "question": "What type of business do the men own?",
+            "options": {
+              "A": "A sports equipment store",
+              "B": "A winter apparel store",
+              "C": "An automobile dealership",
+              "D": "A hotel chain"
+            },
+            "answer": "A",
+            "explanation": "Man 2 explains that while they originally opened as a snowmobile repair shop, they later began renting out snowmobiles and other sports equipment."
+          },
+          {
+            "number": 58,
+            "question": "According to the men, what has changed recently?",
+            "options": {
+              "A": "Roads have become more accessible.",
+              "B": "Costs have decreased.",
+              "C": "Tourism has increased.",
+              "D": "Weather patterns have shifted."
+            },
+            "answer": "C",
+            "explanation": "Man 1 states that winter tourism has increased recently, which is why they want to expand their space and carry more inventory."
+          }
+        ],
+        "script": "Woman: Good morning! Welcome to Jasper Bank.\nMan 1: Thanks for meeting with us to discuss a loan for our business.\nWoman: Why don't you tell me more about your business? I understand it's a repair shop?\nMan 2: Well, ten years ago, we opened as a snowmobile repair shop, but after a few years, we also started renting out snowmobiles and other sports equipment.\nMan 1: Yes, and because winter tourism has increased recently, we'd like to expand our space so that we can carry more inventory."
+      },
+      {
+        "group_id": "q59-61",
+        "image": null,
+        "questions": [
+          {
+            "number": 59,
+            "question": "What does the man want to do?",
+            "options": {
+              "A": "Provide training opportunities",
+              "B": "Upgrade machinery",
+              "C": "Hire additional employees",
+              "D": "Reorganize the factory layout"
+            },
+            "answer": "A",
+            "explanation": "The man says factory workers want to upgrade their skills and proposes implementing a peer-training program where learners shadow experienced employees."
+          },
+          {
+            "number": 60,
+            "question": "What is the woman concerned about?",
+            "options": {
+              "A": "Increasing expenses",
+              "B": "Introducing errors",
+              "C": "Reducing productivity",
+              "D": "Causing confusion"
+            },
+            "answer": "C",
+            "explanation": "The woman is concerned that long-time employees will have to slow down their work to explain what they are doing, reducing productivity."
+          },
+          {
+            "number": 61,
+            "question": "What does the man mean when he says, \"High-quality video can be recorded and edited with a smartphone\"?",
+            "options": {
+              "A": "A new policy should be established.",
+              "B": "An idea is easy to implement.",
+              "C": "Data security is a concern.",
+              "D": "Some information should be verified."
+            },
+            "answer": "B",
+            "explanation": "By pointing out that a smartphone can record and edit high-quality video, the man shows that his proposal to videotape experienced workers is easy to implement."
+          }
+        ],
+        "script": "Man: Many of our factory workers have expressed interest in upgrading their skills. I'd like to implement a peer-training program, where learners shadow more-experienced employees and observe how they do their jobs.\nWoman: I'm afraid that might become a burden for our long-time employees. They'll have to slow down their work to explain what they're doing.\nMan: What if we videotaped experienced employees doing specific tasks? High-quality video can be recorded and edited with a smartphone.\nWoman: I like that idea. It would allow us to capture our workers' expertise without slowing down the production line."
+      },
+      {
+        "group_id": "q62-64",
+        "image": "images/part3_q62-64.jpg",
+        "questions": [
+          {
+            "number": 62,
+            "question": "Where is the woman?",
+            "options": {
+              "A": "At a restaurant",
+              "B": "At a travel agency",
+              "C": "At an airport",
+              "D": "At a warehouse"
+            },
+            "answer": "C",
+            "explanation": "At the start of the conversation, the woman tells Suresh, \"I'm at the airport waiting for my flight.\""
+          },
+          {
+            "number": 63,
+            "question": "Look at the graphic. When does the woman prefer to meet with an investor?",
+            "options": {
+              "A": "On Monday",
+              "B": "On Tuesday",
+              "C": "On Wednesday",
+              "D": "On Thursday"
+            },
+            "answer": "C",
+            "explanation": "The woman says she wants to meet right after her meeting with the Chicago staff, which the schedule graphic shows is on Wednesday at 8:00 A.M."
+          },
+          {
+            "number": 64,
+            "question": "What good news does the man share?",
+            "options": {
+              "A": "A colleague received a promotion.",
+              "B": "A conference proposal was accepted.",
+              "C": "An airline ticket has been upgraded.",
+              "D": "A company won an award."
+            },
+            "answer": "D",
+            "explanation": "The man asks the woman if she saw the morning announcement that their company won an award for its contributions to the community."
+          }
+        ],
+        "script": "Woman: Hi, Suresh. I'm at the airport waiting for my flight. I want to meet with a potential investor while I'm in Chicago. Her name's Marta Gomez. I can send you her contact information.\nMan: OK. Which day would you prefer to meet with her?\nWoman: How about right after my meeting with the Chicago staff?\nMan: OK. By the way, did you see that our company won an award for our contributions to the community? It was just announced this morning."
+      },
+      {
+        "group_id": "q65-67",
+        "image": "images/part3_q65-67.jpg",
+        "questions": [
+          {
+            "number": 65,
+            "question": "Where do the speakers work?",
+            "options": {
+              "A": "At an amusement park",
+              "B": "At an art museum",
+              "C": "At a concert hall",
+              "D": "At a botanical garden"
+            },
+            "answer": "D",
+            "explanation": "The man says they keep getting calls from people who want to visit the botanical garden but cannot find parking information on their Web site."
+          },
+          {
+            "number": 66,
+            "question": "Look at the graphic. Which page on the Web site does the man want to change?",
+            "options": {
+              "A": "Page 1",
+              "B": "Page 2",
+              "C": "Page 3",
+              "D": "Page 4"
+            },
+            "answer": "A",
+            "explanation": "The man proposes moving the parking information from the \"About Us\" page, which is listed as Page 1 in the Web Site Outline graphic."
+          },
+          {
+            "number": 67,
+            "question": "Why does the woman say she cannot complete a task until Monday?",
+            "options": {
+              "A": "She requires approval from a manager.",
+              "B": "She is attending a workshop.",
+              "C": "Some software is being updated.",
+              "D": "Some clients will be arriving soon."
+            },
+            "answer": "C",
+            "explanation": "The woman explains that making the Web site change will have to wait until Monday because they are in the middle of updating their software."
+          }
+        ],
+        "script": "Man: Marion, we keep getting calls from people who want to visit the botanical garden but can't find parking information. Isn't it on our Web site?\nWoman: It is, but you have to click on the \"About Us\" page and scroll to the bottom of that page. Maybe people don't see it.\nMan: Oh, I think we should move that information from the \"About Us\" page and make a separate page for directions and parking information. That way, people can find it more easily.\nWoman: I'd be happy to make that change. But we're in the middle of updating our software, so it'll have to wait until Monday."
+      },
+      {
+        "group_id": "q68-70",
+        "image": "images/part3_q68-70.jpg",
+        "questions": [
+          {
+            "number": 68,
+            "question": "What news does the man share?",
+            "options": {
+              "A": "A station road will be closed for repair.",
+              "B": "A project has been approved.",
+              "C": "A parking area has been expanded.",
+              "D": "An office will relocate."
+            },
+            "answer": "B",
+            "explanation": "The man announces that their department has finally received the go-ahead for its project to install bicycle racks at the downtown train station."
+          },
+          {
+            "number": 69,
+            "question": "Look at the graphic. Where do the speakers decide to install some bicycle racks?",
+            "options": {
+              "A": "Near the covered parking area",
+              "B": "Near the long-term parking area",
+              "C": "Near the short-term parking area",
+              "D": "Near the overflow parking area"
+            },
+            "answer": "A",
+            "explanation": "The speakers agree to place the bicycle racks as close to the platform as possible, and the station map shows the covered parking area directly adjacent to the platform."
+          },
+          {
+            "number": 70,
+            "question": "Why does the woman say she will contact some companies?",
+            "options": {
+              "A": "To arrange a loan",
+              "B": "To apply for a permit",
+              "C": "To ask for estimates",
+              "D": "To create a proposal"
+            },
+            "answer": "C",
+            "explanation": "At the end of the conversation, the woman says she will contact some companies for estimates."
+          }
+        ],
+        "script": "Man: Good news! We have finally received the go-ahead for our department's project to install bicycle racks at the train station downtown.\nWoman: At last! So, now we need to decide where to place the racks. How about by the station entrance?\nMan: Hmm. If we asked riders, I bet they'd say that the most convenient spot is as close to the platform as possible.\nWoman: Let's do that. I'll contact some companies for estimates."
+      }
+    ],
+    "part4": [
+      {
+        "group_id": "q71-73",
+        "image": null,
+        "questions": [
+          {
+            "number": 71,
+            "question": "What type of products does the business repair?",
+            "options": {
+              "A": "Computers",
+              "B": "Vehicles",
+              "C": "Light fixtures",
+              "D": "Kitchen appliances"
+            },
+            "answer": "B",
+            "explanation": "The speaker states that Select Repair Service specializes in \"all makes and models of automobiles\" and keeps vehicles running in top condition."
+          },
+          {
+            "number": 72,
+            "question": "What special benefit does the speaker mention?",
+            "options": {
+              "A": "Free pickup",
+              "B": "Online scheduling",
+              "C": "Extended warranties",
+              "D": "A membership loyalty program"
+            },
+            "answer": "C",
+            "explanation": "The speaker mentions that as an added benefit, the company offers \"extended warranties on all vehicles we service,\" giving customers three extra years of coverage."
+          },
+          {
+            "number": 73,
+            "question": "Why will a business close on Friday?",
+            "options": {
+              "A": "For an inventory count",
+              "B": "For employee training",
+              "C": "For a company celebration",
+              "D": "For equipment installation"
+            },
+            "answer": "A",
+            "explanation": "The speaker notes that Select Repair Service will close on Friday, June 30, so staff can \"complete our quarterly inventory of supplies.\""
+          }
+        ],
+        "script": "Woman: You've reached Select Repair Service. We specialize in all makes and models of automobiles. Our factory-trained specialists will keep your vehicle running in top condition. As an added benefit, we offer extended warranties on all vehicles we service. You can enjoy three extra years of worry-free driving. Please note that Select Repair Service will be closing on Friday, June 30, so we can complete our quarterly inventory of supplies. Thank you for your patience. A representative will be with you shortly."
+      },
+      {
+        "group_id": "q74-76",
+        "image": null,
+        "questions": [
+          {
+            "number": 74,
+            "question": "Who most likely is the speaker?",
+            "options": {
+              "A": "A facilities manager",
+              "B": "A human resources representative",
+              "C": "A security officer",
+              "D": "A corporate executive"
+            },
+            "answer": "B",
+            "explanation": "The speaker welcomes new employees, introduces himself as facilitating all orientation sessions, and guides them through setting up their employee accounts."
+          },
+          {
+            "number": 75,
+            "question": "According to the speaker, what will the listeners find in a binder?",
+            "options": {
+              "A": "A map of the building",
+              "B": "An employment contract",
+              "C": "An identification badge",
+              "D": "Log-in credentials"
+            },
+            "answer": "D",
+            "explanation": "The speaker directs listeners to the first page of their training binder to find their username and temporary password, then log in using those credentials."
+          },
+          {
+            "number": 76,
+            "question": "What does the speaker say about department files?",
+            "options": {
+              "A": "They are only accessible from company computers.",
+              "B": "They must be password protected.",
+              "C": "They must follow a specific naming convention.",
+              "D": "They must be archived annually."
+            },
+            "answer": "A",
+            "explanation": "After explaining how employees gain access to their department's files, the speaker notes that they \"can only access them from your company computer.\""
+          }
+        ],
+        "script": "Man: Welcome, new employees! My name is Diego, and I facilitate all orientation sessions. Before we start today, you will need to set up your employee account. If you look at the first page of your training binder, you'll see your username and a temporary password. Please open the laptops you were given this morning and log in using those credentials. You will then be prompted to create your own password. Once that's complete, you'll have access to all your department's files. Please note that you can only access them from your company computer."
+      },
+      {
+        "group_id": "q77-79",
+        "image": null,
+        "questions": [
+          {
+            "number": 77,
+            "question": "Where does the speaker work?",
+            "options": {
+              "A": "At a laundry facility",
+              "B": "At an amusement park",
+              "C": "At a sports stadium",
+              "D": "At a fitness center"
+            },
+            "answer": "B",
+            "explanation": "The speaker introduces herself as Heather Ross calling from Denville Amusement Park and refers to how popular the game is with park guests."
+          },
+          {
+            "number": 78,
+            "question": "What does the speaker say about an item she ordered a month ago?",
+            "options": {
+              "A": "It arrived later than expected.",
+              "B": "It was damaged during delivery.",
+              "C": "She needs help assembling it.",
+              "D": "She is pleased with it."
+            },
+            "answer": "D",
+            "explanation": "The speaker says she is \"really happy with my purchase\" because the Space Defenders video-game machine has been extremely popular with guests."
+          },
+          {
+            "number": 79,
+            "question": "What does the speaker ask the listener to confirm?",
+            "options": {
+              "A": "Whether a new product will be available soon",
+              "B": "When a replacement part will be shipped",
+              "C": "How long a warranty lasts",
+              "D": "Who to contact about future orders"
+            },
+            "answer": "A",
+            "explanation": "The speaker mentions hearing that the company may be releasing a new game soon and asks the listener to call back and let her know if that is true."
+          }
+        ],
+        "script": "Woman: Hello. This is Heather Ross calling from Denville Amusement Park. About a month ago, I ordered one of your new video-game machines, Space Defenders. I'm really happy with my purchase, since the game has been incredibly popular with our park guests! I'm considering buying some additional machines in the near future. I heard you may be releasing a new game soon. Could you call me back and let me know if that's true? Thanks!"
+      },
+      {
+        "group_id": "q80-82",
+        "image": null,
+        "questions": [
+          {
+            "number": 80,
+            "question": "What type of product does the speaker's company make?",
+            "options": {
+              "A": "Furniture",
+              "B": "Luggage",
+              "C": "Bedding",
+              "D": "Clothing"
+            },
+            "answer": "D",
+            "explanation": "The speaker opens the board meeting by discussing a decline in \"our clothing sales\" and later proposes manufacturing some clothing locally."
+          },
+          {
+            "number": 81,
+            "question": "What does the speaker recommend doing?",
+            "options": {
+              "A": "Manufacturing some products locally",
+              "B": "Offering free shipping",
+              "C": "Participating in a trade show",
+              "D": "Developing a new product line"
+            },
+            "answer": "A",
+            "explanation": "To address slow delivery times from overseas factories, the speaker says, \"I'm recommending that we start manufacturing some clothing locally.\""
+          },
+          {
+            "number": 82,
+            "question": "What will happen at the next meeting?",
+            "options": {
+              "A": "A vote will take place.",
+              "B": "A consultant will give a presentation.",
+              "C": "Some contracts will be updated.",
+              "D": "Safety procedures will be reviewed."
+            },
+            "answer": "B",
+            "explanation": "The speaker says she hired a consultant to compile a list of potential facility locations and that he will attend the next board meeting \"to explain the pros and cons of each.\""
+          }
+        ],
+        "script": "Woman: The first agenda item for our board meeting is the annual sales report. We're all disappointed by the drop in our clothing sales. The decline is mostly due to distribution issues. Because our factories are all overseas, it takes too long for orders to reach customers. So I'm recommending that we start manufacturing some clothing locally. We'll be looking for a location to build a manufacturing facility. I hired a consultant to put together a list of locations we could use. He'll be at our next board meeting to explain the pros and cons of each."
+      },
+      {
+        "group_id": "q83-85",
+        "image": null,
+        "questions": [
+          {
+            "number": 83,
+            "question": "What is the announcement mainly about?",
+            "options": {
+              "A": "A promotional event",
+              "B": "A vacation package",
+              "C": "A building renovation",
+              "D": "A travel delay"
+            },
+            "answer": "D",
+            "explanation": "The announcement informs passengers that all trains to Midway Station are delayed due to track repairs and provides expected repair times and alternative transport."
+          },
+          {
+            "number": 84,
+            "question": "Why does the speaker say, \"A bus will be departing for that destination in fifteen minutes\"?",
+            "options": {
+              "A": "To suggest an alternative arrangement",
+              "B": "To explain an extended wait time",
+              "C": "To recommend changing the travel date",
+              "D": "To inform customers about a new destination"
+            },
+            "answer": "A",
+            "explanation": "After noting that many commuters need to get to Midway as soon as possible despite the rail delay, the speaker offers the bus as an alternative way to travel there."
+          },
+          {
+            "number": 85,
+            "question": "What does the speaker remind the listeners about?",
+            "options": {
+              "A": "How to download a mobile application",
+              "B": "Where a waiting area is located",
+              "C": "How to reserve tickets",
+              "D": "Where to buy food"
+            },
+            "answer": "D",
+            "explanation": "The speaker closes with a reminder that the station café opens at 8 A.M. and that there are food kiosks on platform one."
+          }
+        ],
+        "script": "Man: Attention, passengers. All trains to Midway Station are delayed for track repairs. Repair crews are working on a stretch of track just south of the town of Wheedon. They expect to complete the repair within the hour. We apologize for the delay. We understand that many commuters need to get to Midway as soon as possible. A bus will be departing for that destination in fifteen minutes. Also, a reminder that the station café opens at eight A.M., and there are food kiosks on platform one."
+      },
+      {
+        "group_id": "q86-88",
+        "image": null,
+        "questions": [
+          {
+            "number": 86,
+            "question": "Where does the speaker most likely work?",
+            "options": {
+              "A": "At a graphic design company",
+              "B": "At a law firm",
+              "C": "At a photography studio",
+              "D": "At a museum"
+            },
+            "answer": "A",
+            "explanation": "The speaker is calling about the work her design team is doing to update the listener's company logo and describes two design options."
+          },
+          {
+            "number": 87,
+            "question": "What did the listener receive by e-mail?",
+            "options": {
+              "A": "A newsletter",
+              "B": "Some images",
+              "C": "An invoice",
+              "D": "Some contracts"
+            },
+            "answer": "B",
+            "explanation": "The speaker says she just e-mailed two versions of the updated logo design for review, describing the second one as \"The second image.\""
+          },
+          {
+            "number": 88,
+            "question": "Why is the speaker unavailable next week?",
+            "options": {
+              "A": "She will be working at another branch.",
+              "B": "She will be with other clients.",
+              "C": "She will be on vacation.",
+              "D": "She will be at an industry conference."
+            },
+            "answer": "C",
+            "explanation": "The speaker states, \"I'll be on vacation all next week,\" and tells the listener her assistant can schedule a meeting for when she returns."
+          }
+        ],
+        "script": "Woman: I'm calling about the work my design team's doing to update your company logo. I've just e-mailed two versions for you to review. The first is a modern design with bold colors and simple lettering. The second image reflects the history of your brand and its logo. It's less trendy, but it doesn't depart much from the original, which you may prefer. Take your time to think about which one you'd like to choose. I'll be on vacation all next week, but if you call the office, my assistant will set up a meeting for when I get back."
+      },
+      {
+        "group_id": "q89-91",
+        "image": null,
+        "questions": [
+          {
+            "number": 89,
+            "question": "Who most likely are the listeners?",
+            "options": {
+              "A": "Investors",
+              "B": "Government officials",
+              "C": "Engineers",
+              "D": "Journalists"
+            },
+            "answer": "D",
+            "explanation": "The speaker notes that members of the press asked about installing fuel-efficient engines and says she scheduled \"this press conference to officially respond to your inquiries.\""
+          },
+          {
+            "number": 90,
+            "question": "What does the speaker mean when she says, \"All of ours are at least ten years old\"?",
+            "options": {
+              "A": "An event needs to be relocated.",
+              "B": "An upgrade is not feasible.",
+              "C": "A project team has a lot of experience.",
+              "D": "Some company policies are outdated."
+            },
+            "answer": "B",
+            "explanation": "After stating that a consulting firm found the upgrade economical only for trains less than five years old, noting that all of the agency's trains are at least ten years old means the upgrade is not viable."
+          },
+          {
+            "number": 91,
+            "question": "According to the speaker, what can be requested by e-mail?",
+            "options": {
+              "A": "Some presentation slides",
+              "B": "Some product samples",
+              "C": "A report summary",
+              "D": "A discounted ticket"
+            },
+            "answer": "C",
+            "explanation": "The speaker tells listeners who want more details to e-mail the media relations department \"to receive a summary of the findings.\""
+          }
+        ],
+        "script": "Woman: After the transportation agency released the draft of our improvement plan last week, members of the press asked if we're considering installing more fuel-efficient engines in our trains. I've scheduled this press conference to officially respond to your inquiries. Eighteen months ago, we hired a firm to determine if this upgrade would be feasible for our trains. It reported that the upgrade would be economical only for relatively new trains—that is, those less than five years old. All of ours are at least ten years old. I hope this addresses your questions. If you're interested in more details, e-mail our media relations department to receive a summary of the findings."
+      },
+      {
+        "group_id": "q92-94",
+        "image": null,
+        "questions": [
+          {
+            "number": 92,
+            "question": "What does the speaker want to do?",
+            "options": {
+              "A": "Increase online sales",
+              "B": "Upgrade a payment system",
+              "C": "Create a new product line",
+              "D": "Add store locations"
+            },
+            "answer": "B",
+            "explanation": "The speaker wants to explore using \"a more modernized payment system in our cosmetics stores\" so sales associates can take customer payments on tablets."
+          },
+          {
+            "number": 93,
+            "question": "According to the speaker, what is the customers' main complaint?",
+            "options": {
+              "A": "Long lines",
+              "B": "High prices",
+              "C": "Unavailable items",
+              "D": "Unfriendly staff"
+            },
+            "answer": "A",
+            "explanation": "The speaker states directly that \"The main complaint about shopping at our stores is waiting in long lines to pay.\""
+          },
+          {
+            "number": 94,
+            "question": "Why does the speaker say, \"that's our busiest location\"?",
+            "options": {
+              "A": "To request some feedback",
+              "B": "To compliment some staff",
+              "C": "To express frustration",
+              "D": "To justify a choice"
+            },
+            "answer": "D",
+            "explanation": "After saying he decided to run the trial at the Center City Mall store, the speaker adds that it is by far the busiest location to justify selecting it for the test."
+          }
+        ],
+        "script": "Man: As regional sales manager, I want to explore the use of a more modernized payment system in our cosmetics stores. This system would allow any sales associate to take customer payments from a tablet anywhere in the store. Why should we do this? The main complaint about shopping at our stores is waiting in long lines to pay. A lot of our stores could benefit from this, but I've decided to conduct a trial run at our store in the Center City Mall. By far, that's our busiest location."
+      },
+      {
+        "group_id": "q95-97",
+        "image": "images/part4_q95-97.jpg",
+        "questions": [
+          {
+            "number": 95,
+            "question": "According to the speaker, what is special about the Reston Office Tower?",
+            "options": {
+              "A": "It features an indoor garden.",
+              "B": "It exhibits work from local artists.",
+              "C": "It runs on solar power.",
+              "D": "It has won many awards."
+            },
+            "answer": "A",
+            "explanation": "The speaker states that the building's \"most extraordinary feature\" is its beautiful garden located inside the lobby."
+          },
+          {
+            "number": 96,
+            "question": "Look at the graphic. Which floors will be occupied in January?",
+            "options": {
+              "A": "Floors 1–5",
+              "B": "Floors 6–10",
+              "C": "Floors 11–14",
+              "D": "Floors 15–17"
+            },
+            "answer": "C",
+            "explanation": "The speaker mentions that the CEO of Barnum Financial Services and his team will move in in January, and the graphic lists Barnum Financial Services on floors 11–14."
+          },
+          {
+            "number": 97,
+            "question": "What does the speaker say is available on a Web site?",
+            "options": {
+              "A": "Some photographs",
+              "B": "An event schedule",
+              "C": "A floor layout",
+              "D": "A recorded interview"
+            },
+            "answer": "D",
+            "explanation": "The speaker concludes by noting that \"A recording of the full interview with the CEO is available on our Web site.\""
+          }
+        ],
+        "script": "Woman: In local news, the downtown Reston Office Tower is completed. The most extraordinary feature of the building is its beautiful garden, located in the lobby. Reston's management office has confirmed the tenant list for the building. And we interviewed the CEO of Barnum Financial Services about its new offices. He said he and his team are excited to move in in January. A recording of the full interview with the CEO is available on our Web site."
+      },
+      {
+        "group_id": "q98-100",
+        "image": "images/part4_q98-100.jpg",
+        "questions": [
+          {
+            "number": 98,
+            "question": "Who most likely are the listeners?",
+            "options": {
+              "A": "Safety engineers",
+              "B": "Laboratory technicians",
+              "C": "Legal consultants",
+              "D": "Business investors"
+            },
+            "answer": "D",
+            "explanation": "The speaker opens by thanking the listeners \"for attending this meeting for prospective investors.\""
+          },
+          {
+            "number": 99,
+            "question": "Look at the graphic. Where will a new mine be built?",
+            "options": {
+              "A": "At site 1",
+              "B": "At site 2",
+              "C": "At site 3",
+              "D": "At site 4"
+            },
+            "answer": "C",
+            "explanation": "The speaker says the new mine will be built at the site with 390 grams of silver per ton of ore because it has a larger deposit, which corresponds to Site 3 in the graphic."
+          },
+          {
+            "number": 100,
+            "question": "What does the speaker say is the next step?",
+            "options": {
+              "A": "Applying for permits",
+              "B": "Installing equipment",
+              "C": "Hiring additional staff",
+              "D": "Updating a manual"
+            },
+            "answer": "A",
+            "explanation": "At the end of the talk, the speaker states, \"Our next step is to apply for the necessary permits,\" starting the following week."
+          }
+        ],
+        "script": "Man: Good morning, and thank you for attending this meeting for prospective investors. ZZ Mining has been planning to expand our operations by opening an additional silver mine. Let me show you the laboratory analysis of our exploratory drilling. On the screen, you can see information about the ore extracted from different sites. The highest-grade site had 410 grams of silver per ton of ore. However, the site with 390 grams per ton has a larger deposit, so that's where we'll build the new mine. Our next step is to apply for the necessary permits. We'll do that next week."
+      }
+    ]
+  },
+  "reading": {
+    "part5": [
+      {
+        "number": 101,
+        "question": "The lecture will take place at 6:00 P.M., ------- which attendees may ask questions.",
+        "options": {
+          "A": "across",
+          "B": "after",
+          "C": "inside",
+          "D": "among"
+        },
+        "answer": "B",
+        "explanation": "The preposition \"after\" is required before \"which\" to indicate that attendees may ask questions following the 6:00 P.M. lecture."
+      },
+      {
+        "number": 102,
+        "question": "The ------- antique shop in Pepper Valley will close down next month.",
+        "options": {
+          "A": "last",
+          "B": "lasts",
+          "C": "lasted",
+          "D": "lasting"
+        },
+        "answer": "A",
+        "explanation": "The adjective \"last\" modifies the noun phrase \"antique shop\" to mean the only remaining one in Pepper Valley."
+      },
+      {
+        "number": 103,
+        "question": "Merryville residents will receive an online status ------- about the ongoing bridge construction project.",
+        "options": {
+          "A": "update",
+          "B": "change",
+          "C": "payment",
+          "D": "request"
+        },
+        "answer": "A",
+        "explanation": "The noun \"update\" collocates with \"status\" to refer to current information about the ongoing bridge construction project."
+      },
+      {
+        "number": 104,
+        "question": "As a result of ------- many years leading media organizations, Ms. Ayo was selected for the Dowel Journalism Prize.",
+        "options": {
+          "A": "she",
+          "B": "her",
+          "C": "hers",
+          "D": "herself"
+        },
+        "answer": "B",
+        "explanation": "The possessive determiner \"her\" is needed before the noun phrase \"many years leading media organizations.\""
+      },
+      {
+        "number": 105,
+        "question": "To stop the ------- of computer viruses, do not open suspicious e-mails.",
+        "options": {
+          "A": "break",
+          "B": "spread",
+          "C": "balance",
+          "D": "surface"
+        },
+        "answer": "B",
+        "explanation": "The noun \"spread\" fits the context of preventing computer viruses from multiplying when suspicious e-mails are opened."
+      },
+      {
+        "number": 106,
+        "question": "The hiring manager ------- considered each applicant's résumé and qualifications.",
+        "options": {
+          "A": "caring",
+          "B": "careful",
+          "C": "carefully",
+          "D": "carefulness"
+        },
+        "answer": "C",
+        "explanation": "The adverb \"carefully\" is needed to modify the verb \"considered.\""
+      },
+      {
+        "number": 107,
+        "question": "In October, Mr. Sakamoto will leave for New Zealand ------- will oversee the opening of the new Auckland branch.",
+        "options": {
+          "A": "because",
+          "B": "in addition",
+          "C": "and",
+          "D": "prior to"
+        },
+        "answer": "C",
+        "explanation": "The coordinating conjunction \"and\" connects the two verb phrases sharing the subject \"Mr. Sakamoto\" (\"will leave...\" and \"will oversee...\")."
+      },
+      {
+        "number": 108,
+        "question": "Tarateer Pharmaceuticals is varying its product ------- to include over-the-counter medications.",
+        "options": {
+          "A": "to line",
+          "B": "lining",
+          "C": "lined",
+          "D": "line"
+        },
+        "answer": "D",
+        "explanation": "The noun \"line\" completes the compound noun \"product line,\" referring to the range of medications offered by the company."
+      },
+      {
+        "number": 109,
+        "question": "Dynart, Inc., continuously ------- new ways to reduce its use of plastics.",
+        "options": {
+          "A": "seeks",
+          "B": "seeker",
+          "C": "to seek",
+          "D": "seeking"
+        },
+        "answer": "A",
+        "explanation": "The singular present-tense verb \"seeks\" agrees with the singular subject \"Dynart, Inc.\" to express an ongoing action."
+      },
+      {
+        "number": 110,
+        "question": "The cash registers at Pirkle Books automatically ------- the remaining inventory of books available.",
+        "options": {
+          "A": "calculate",
+          "B": "calculator",
+          "C": "calculating",
+          "D": "calculation"
+        },
+        "answer": "A",
+        "explanation": "The plural verb \"calculate\" agrees with the plural subject \"cash registers\" and takes \"the remaining inventory\" as its object."
+      },
+      {
+        "number": 111,
+        "question": "The product team is designing mapping software that can ------- locate underground minerals.",
+        "options": {
+          "A": "infinitely",
+          "B": "sincerely",
+          "C": "precisely",
+          "D": "greatly"
+        },
+        "answer": "C",
+        "explanation": "The adverb \"precisely\" logically modifies \"locate\" to describe how accurately the mapping software finds underground minerals."
+      },
+      {
+        "number": 112,
+        "question": "According to CEO Mayu Yamada, it would not be ------- responsible to expand the warehouse at this time.",
+        "options": {
+          "A": "finance",
+          "B": "financials",
+          "C": "financially",
+          "D": "financing"
+        },
+        "answer": "C",
+        "explanation": "The adverb \"financially\" is required to modify the adjective \"responsible.\""
+      },
+      {
+        "number": 113,
+        "question": "Analysts cannot say with any ------- what the regional demand for electric trucks will be.",
+        "options": {
+          "A": "certainty",
+          "B": "justice",
+          "C": "excellence",
+          "D": "denial"
+        },
+        "answer": "A",
+        "explanation": "The noun \"certainty\" completes the phrase \"say with any certainty\" regarding predicting future demand for electric trucks."
+      },
+      {
+        "number": 114,
+        "question": "As part of its marketing campaign, Elegancia Dishware is ------- soliciting feedback from customers.",
+        "options": {
+          "A": "lightly",
+          "B": "loyally",
+          "C": "actively",
+          "D": "cleanly"
+        },
+        "answer": "C",
+        "explanation": "The adverb \"actively\" collocates with \"soliciting feedback\" to indicate an intentional, ongoing effort in the marketing campaign."
+      },
+      {
+        "number": 115,
+        "question": "Rain gardens are intended to ------- water to prevent flooding of local roads.",
+        "options": {
+          "A": "engage",
+          "B": "undergo",
+          "C": "absorb",
+          "D": "overwhelm"
+        },
+        "answer": "C",
+        "explanation": "The verb \"absorb\" fits the context because rain gardens soak up water in order to prevent flooding on local roads."
+      },
+      {
+        "number": 116,
+        "question": "Theta Industries' training program aims to increase the ------- of its manufacturing systems.",
+        "options": {
+          "A": "producer",
+          "B": "produced",
+          "C": "productive",
+          "D": "productivity"
+        },
+        "answer": "D",
+        "explanation": "The noun \"productivity\" is needed after \"the\" and before the prepositional phrase \"of its manufacturing systems.\""
+      },
+      {
+        "number": 117,
+        "question": "The board of directors has voted to award Mr. Mitrakos a bonus for his role ------- obtaining the international contract.",
+        "options": {
+          "A": "in",
+          "B": "at",
+          "C": "except",
+          "D": "apart"
+        },
+        "answer": "A",
+        "explanation": "The preposition \"in\" properly follows the noun \"role\" before the gerund phrase \"obtaining the international contract.\""
+      },
+      {
+        "number": 118,
+        "question": "The finance director gave his approval ------- the project can move forward.",
+        "options": {
+          "A": "along",
+          "B": "furthermore",
+          "C": "cautiously",
+          "D": "so that"
+        },
+        "answer": "D",
+        "explanation": "The subordinating conjunction \"so that\" introduces a clause of purpose explaining why the finance director gave approval."
+      },
+      {
+        "number": 119,
+        "question": "The newspaper article describes ways job seekers can ------- for having little workplace experience.",
+        "options": {
+          "A": "reply",
+          "B": "capture",
+          "C": "compensate",
+          "D": "accumulate"
+        },
+        "answer": "C",
+        "explanation": "The verb \"compensate\" pairs with \"for\" to mean making up for having little workplace experience."
+      },
+      {
+        "number": 120,
+        "question": "Mr. Ellis and Ms. Barnes were both highly qualified, but ------- got the job.",
+        "options": {
+          "A": "myself",
+          "B": "neither",
+          "C": "anybody",
+          "D": "whoever"
+        },
+        "answer": "B",
+        "explanation": "The pronoun \"neither\" refers to the two candidates (Mr. Ellis and Ms. Barnes) and completes the contrast introduced by \"but.\""
+      },
+      {
+        "number": 121,
+        "question": "Ennis Photography purchased all new lighting equipment ------- the high cost.",
+        "options": {
+          "A": "even though",
+          "B": "however",
+          "C": "until",
+          "D": "despite"
+        },
+        "answer": "D",
+        "explanation": "The preposition \"despite\" is required before the noun phrase \"the high cost\" to express contrast."
+      },
+      {
+        "number": 122,
+        "question": "Marburton residents who wish to ------- a home should contact the award-winning team at Kwan Real Estate.",
+        "options": {
+          "A": "seller",
+          "B": "sold",
+          "C": "sell",
+          "D": "selling"
+        },
+        "answer": "C",
+        "explanation": "The base verb \"sell\" is required after the infinitive marker \"to\" in \"wish to sell.\""
+      },
+      {
+        "number": 123,
+        "question": "Maswa Bistro began a ------- agreement with local farmers to purchase a set amount of produce each week.",
+        "options": {
+          "A": "disruptive",
+          "B": "cooperative",
+          "C": "grateful",
+          "D": "concerned"
+        },
+        "answer": "B",
+        "explanation": "The adjective \"cooperative\" describes an arrangement in which the bistro and local farmers work together for mutual benefit."
+      },
+      {
+        "number": 124,
+        "question": "The City of Doyle's new downtown parking ------- have been met with opposition by residents and visitors.",
+        "options": {
+          "A": "restricts",
+          "B": "restricted",
+          "C": "restrictions",
+          "D": "restricting"
+        },
+        "answer": "C",
+        "explanation": "The plural noun \"restrictions\" serves as the subject of the plural verb \"have been met.\""
+      },
+      {
+        "number": 125,
+        "question": "The plumbing position requires extensive training, even for those who studied ------- in technical school.",
+        "options": {
+          "A": "diligently",
+          "B": "scientifically",
+          "C": "objectively",
+          "D": "decidedly"
+        },
+        "answer": "A",
+        "explanation": "The adverb \"diligently\" fits the context of studying hard in technical school."
+      },
+      {
+        "number": 126,
+        "question": "With its fixed price -------, Omega Cellular guarantees no phone bill increases for three years.",
+        "options": {
+          "A": "assurance",
+          "B": "assuredly",
+          "C": "assuring",
+          "D": "assures"
+        },
+        "answer": "A",
+        "explanation": "The noun \"assurance\" completes the noun phrase \"its fixed price assurance\" after the preposition \"With.\""
+      },
+      {
+        "number": 127,
+        "question": "As chief analytics officer, Mr. Ko has worked at Lochston Ltd. with great ------- for more than twenty years.",
+        "options": {
+          "A": "deduction",
+          "B": "duplication",
+          "C": "declaration",
+          "D": "dedication"
+        },
+        "answer": "D",
+        "explanation": "The noun \"dedication\" accurately describes Mr. Ko's strong commitment over his twenty-plus years at Lochston Ltd."
+      },
+      {
+        "number": 128,
+        "question": "Milltown Hospital's cafeteria serves lunch seven days a week ------- only on weekdays.",
+        "options": {
+          "A": "up to",
+          "B": "as though",
+          "C": "each time",
+          "D": "rather than"
+        },
+        "answer": "D",
+        "explanation": "The phrase \"rather than\" contrasts serving lunch \"seven days a week\" with \"only on weekdays.\""
+      },
+      {
+        "number": 129,
+        "question": "The store's entire inventory of lumber comes from a nearby ------- supplier.",
+        "options": {
+          "A": "financial",
+          "B": "promotional",
+          "C": "chemical",
+          "D": "commercial"
+        },
+        "answer": "D",
+        "explanation": "The adjective \"commercial\" describes a business supplier providing lumber inventory to the store."
+      },
+      {
+        "number": 130,
+        "question": "For a $95 ------- fee, our mechanics will determine what repairs are needed.",
+        "options": {
+          "A": "diagnosed",
+          "B": "diagnostic",
+          "C": "diagnosable",
+          "D": "diagnose"
+        },
+        "answer": "B",
+        "explanation": "The adjective \"diagnostic\" modifies \"fee\" to indicate a charge for determining what repairs are needed."
+      }
+    ],
+    "part6": [
+      {
+        "group_id": "q131-134",
+        "directions": "Questions 131-134 refer to the following flyer.",
+        "passage": "Look to Riessler Landscaping for your Garden Needs\n\nRiessler Landscaping has everything you need to create your dream garden. We will listen to your ideas and offer suggestions that match your gardening desires. [131]. The nursery here at Riessler Landscaping includes plants of many varieties and sizes that burst with eye-catching colors year-round. You are guaranteed to find something that will add [132] to your garden. We are [133] equipped to construct small ponds or other water features. And as our name suggests, we can take on more ambitious landscaping projects—whatever you need! With more than 40 years in the landscape-design business, [134] expertise is unmatched.",
+        "questions": [
+          {
+            "number": 131,
+            "question": "[131]",
+            "options": {
+              "A": "Staff members have written articles for the local newspaper.",
+              "B": "Installing lights can enhance the effect of a well-designed garden.",
+              "C": "Local competitors cannot beat the prices we charge.",
+              "D": "Riessler Landscaping's goal is to make your vision a reality."
+            },
+            "answer": "D",
+            "explanation": "Choice (D) naturally follows the opening sentences about creating a customer's \"dream garden\" and matching their \"gardening desires.\""
+          },
+          {
+            "number": 132,
+            "question": "[132]",
+            "options": {
+              "A": "years",
+              "B": "space",
+              "C": "beauty",
+              "D": "moisture"
+            },
+            "answer": "C",
+            "explanation": "The preceding sentence describes plants that \"burst with eye-catching colors year-round,\" supporting the idea of adding \"beauty\" to a garden."
+          },
+          {
+            "number": 133,
+            "question": "[133]",
+            "options": {
+              "A": "also",
+              "B": "rarely",
+              "C": "somehow",
+              "D": "nevertheless"
+            },
+            "answer": "A",
+            "explanation": "The adverb \"also\" connects the nursery's plant selection to the company's additional capability to construct ponds and water features."
+          },
+          {
+            "number": 134,
+            "question": "[134]",
+            "options": {
+              "A": "its",
+              "B": "our",
+              "C": "others",
+              "D": "their"
+            },
+            "answer": "B",
+            "explanation": "The possessive determiner \"our\" maintains consistency with the first-person plural pronouns (\"We\", \"our name\", \"we\") used throughout the flyer."
+          }
+        ]
+      },
+      {
+        "group_id": "q135-138",
+        "directions": "Questions 135-138 refer to the following letter.",
+        "passage": "10 January\n\nCindy Mulligan\n88 Manchester Road\nHARROGATE\nHG82 2MJ\n\nDear Ms. Mulligan,\n\nWe are delighted to celebrate your 30th anniversary with Brandrix Distribution Centre. [135]. Your dedication, loyalty, and hard work have contributed greatly to our success over the years. We appreciate your commitment to excellence. Over the years, you [136] great initiative, creativity, and leadership.\n\nYou will [137] be receiving a commemorative plaque by post. We hope this token of our gratitude reminds you how much you mean to us.\n\nCongratulations on reaching this [138]. Thank you for being part of our Brandrix family.\n\nSincerely,\n\nLance Powar, Vice President of Human Resources\nBrandrix Distribution Centre",
+        "questions": [
+          {
+            "number": 135,
+            "question": "[135]",
+            "options": {
+              "A": "We especially value our long-term customers.",
+              "B": "Please join our holiday celebration.",
+              "C": "Our annual report will be released soon.",
+              "D": "You have been a valuable member of our team."
+            },
+            "answer": "D",
+            "explanation": "Choice (D) connects celebrating Ms. Mulligan's 30th anniversary with the following sentence praising her contributions to the company's success."
+          },
+          {
+            "number": 136,
+            "question": "[136]",
+            "options": {
+              "A": "will show",
+              "B": "must show",
+              "C": "have shown",
+              "D": "are showing"
+            },
+            "answer": "C",
+            "explanation": "The present perfect \"have shown\" pairs with \"Over the years\" to describe initiative, creativity, and leadership demonstrated up to the present."
+          },
+          {
+            "number": 137,
+            "question": "[137]",
+            "options": {
+              "A": "then",
+              "B": "soon",
+              "C": "instead",
+              "D": "likewise"
+            },
+            "answer": "B",
+            "explanation": "The adverb \"soon\" indicates that the commemorative plaque will be delivered by post in the near future."
+          },
+          {
+            "number": 138,
+            "question": "[138]",
+            "options": {
+              "A": "milestone",
+              "B": "consensus",
+              "C": "destination",
+              "D": "understanding"
+            },
+            "answer": "A",
+            "explanation": "The noun \"milestone\" refers back to Ms. Mulligan's 30th anniversary with Brandrix Distribution Centre."
+          }
+        ]
+      },
+      {
+        "group_id": "q139-142",
+        "directions": "Questions 139-142 refer to the following e-mail.",
+        "passage": "To: Kay Berman <kberman@xmail.com>\nFrom: Ali Chaleby <achaleby@ralenciadesign.com>\nDate: August 21\nSubject: Plans for living room\nAttachment: Samples\n\nDear Ms. Berman,\n\nMy design team is in the process of [139] the plans for your living room. Based on our last conversation, I have chosen different paints for the walls and borders. Please review the attached file and decide whether you like those new [140]. If not, it is not too late to make a change. [141]. Your review will help us refine the design before we start.\n\nPlease let [142] know if you have any questions. I look forward to hearing from you.\n\nKind regards,\n\nAli Chaleby, Ralencia Design",
+        "questions": [
+          {
+            "number": 139,
+            "question": "[139]",
+            "options": {
+              "A": "finalizing",
+              "B": "finalize",
+              "C": "finalized",
+              "D": "finalizes"
+            },
+            "answer": "A",
+            "explanation": "The gerund \"finalizing\" is required after the preposition \"of\" in the expression \"in the process of.\""
+          },
+          {
+            "number": 140,
+            "question": "[140]",
+            "options": {
+              "A": "organizations",
+              "B": "schedules",
+              "C": "colors",
+              "D": "times"
+            },
+            "answer": "C",
+            "explanation": "The noun \"colors\" refers back to the \"different paints for the walls and borders\" mentioned in the preceding sentence."
+          },
+          {
+            "number": 141,
+            "question": "[141]",
+            "options": {
+              "A": "I have already begun drawing up plans for your kitchen.",
+              "B": "We are not planning to begin work for another two weeks.",
+              "C": "Your living room is particularly spacious and airy.",
+              "D": "We have not yet received your current payment."
+            },
+            "answer": "B",
+            "explanation": "Choice (B) explains why it is \"not too late to make a change\" and sets up the next sentence about refining the design \"before we start.\""
+          },
+          {
+            "number": 142,
+            "question": "[142]",
+            "options": {
+              "A": "them",
+              "B": "ours",
+              "C": "his",
+              "D": "me"
+            },
+            "answer": "D",
+            "explanation": "The object pronoun \"me\" matches the first-person singular sender (\"I have chosen\", \"I look forward\") in \"Please let me know.\""
+          }
+        ]
+      },
+      {
+        "group_id": "q143-146",
+        "directions": "Questions 143-146 refer to the following e-mail.",
+        "passage": "To: Marsha Zalen <mzalen@mansfield.com>\nFrom: Kaymar PCP <info@kaymarpcp.com>\nDate: September 8\nSubject: Your recent office visit\n\nDear Ms. Zalen,\n\nThank you for your recent visit to Kaymar Primary Care Practice. We hope you found our services [143], and we welcome suggestions for improvement.\n\nWe have posted a [144] of your consultation on our portal. Please take a moment to go through it and let us know if you have any questions.\n\nAs a reminder, you can log in to the portal for various activities. [145], you can make appointments and payments, view your medical history, review lab results, and request medication refills. [146]. Rest assured that your personal information is safe and secure.\n\nWe thank you for your business and look forward to serving you again.\n\nKaymar Primary Care Practice",
+        "questions": [
+          {
+            "number": 143,
+            "question": "[143]",
+            "options": {
+              "A": "satisfied",
+              "B": "satisfaction",
+              "C": "satisfactory",
+              "D": "satisfactorily"
+            },
+            "answer": "C",
+            "explanation": "The adjective \"satisfactory\" functions as an object complement modifying \"our services\" after the verb \"found.\""
+          },
+          {
+            "number": 144,
+            "question": "[144]",
+            "options": {
+              "A": "photo",
+              "B": "lecture",
+              "C": "summary",
+              "D": "schedule"
+            },
+            "answer": "C",
+            "explanation": "The noun \"summary\" logically refers to a recap of a medical consultation posted on the clinic's portal for the patient to review."
+          },
+          {
+            "number": 145,
+            "question": "[145]",
+            "options": {
+              "A": "To repeat",
+              "B": "For instance",
+              "C": "Otherwise",
+              "D": "Consequently"
+            },
+            "answer": "B",
+            "explanation": "The transitional phrase \"For instance\" introduces specific examples of the \"various activities\" available on the portal."
+          },
+          {
+            "number": 146,
+            "question": "[146]",
+            "options": {
+              "A": "We hope you will use this resource to manage your health-care needs.",
+              "B": "The staff will close the office early on Friday afternoons.",
+              "C": "Please be sure to come to our office fifteen minutes in advance.",
+              "D": "We apologize for any confusion about your appointment time."
+            },
+            "answer": "A",
+            "explanation": "Choice (A) wraps up the paragraph describing the portal's features by encouraging Ms. Zalen to use \"this resource\" before reassuring her about security."
+          }
+        ]
+      }
+    ],
+    "part7": [
+      {
+        "group_id": "q147-148",
+        "directions": "Questions 147-148 refer to the following notice.",
+        "passages": [
+          {
+            "type": "notice",
+            "title": "",
+            "content": "Dear High View Apartments Resident,\n\nRiverside Paving Company is coming to High View Apartments on May 3 and 4 to resurface the parking area. All vehicles must be removed by 8 A.M. on May 3 for the work to commence. Residents may use the parking area again starting on May 5 at 8 A.M. We realize that trying to find another place to park is inconvenient, but it is necessary for the job to be completed in the two days scheduled. Note that all parking spaces will be widened, and some spaces could be moved during the work. You will receive an e-mail if your parking space is moved more than 20 meters from your previous one.\n\nThank you for your cooperation,\nJudith Alvarez, Property Manager"
+          }
+        ],
+        "questions": [
+          {
+            "number": 147,
+            "question": "What is the purpose of the notice?",
+            "options": {
+              "A": "To invite residents to a meeting on May 3",
+              "B": "To request feedback about parking facilities",
+              "C": "To inform residents of an upcoming project",
+              "D": "To announce an increase in parking fees"
+            },
+            "answer": "C",
+            "explanation": "The notice informs residents that Riverside Paving Company will come on May 3 and 4 to resurface the parking area and explains when vehicles must be moved."
+          },
+          {
+            "number": 148,
+            "question": "What is suggested about High View Apartments?",
+            "options": {
+              "A": "It charges residents a monthly maintenance fee.",
+              "B": "It recently hired a new property manager.",
+              "C": "It has the parking area repaved every year.",
+              "D": "It assigns tenants specific parking spots."
+            },
+            "answer": "D",
+            "explanation": "The notice states that residents will receive an e-mail if \"your parking space is moved more than 20 meters from your previous one,\" indicating tenants have assigned spots."
+          }
+        ]
+      },
+      {
+        "group_id": "q149-150",
+        "directions": "Questions 149-150 refer to the following text-message chain.",
+        "passages": [
+          {
+            "type": "text-message chain",
+            "title": "",
+            "content": "**Carol Barger (10:45 A.M.)**\nHello, Ms. Seang.\n\n**Leakhena Seang (10:55 A.M.)**\nGood morning!\n\n**Carol Barger (11:15 A.M.)**\nWe have fifteen participants enrolled in your mosaic workshop tomorrow. That is five more than last summer. Your workshops get more popular every year! Do you have enough materials on hand for that many participants?\n\n**Leakhena Seang (11:23 A.M.)**\nI have plenty to go around. We'll be creating mosaic designs using bits of sea glass I collected on my vacation last summer. They are pieces of brown, green, and blue bottles that have washed up on the beach. The sand has smoothed all the sharp edges, so they're perfectly safe for everyone to use.\n\n**Carol Barger (11:30 A.M.)**\nSounds good. See you tomorrow at breakfast."
+          }
+        ],
+        "questions": [
+          {
+            "number": 149,
+            "question": "What most likely is Ms. Seang's job?",
+            "options": {
+              "A": "Glassmaker",
+              "B": "Art instructor",
+              "C": "Beach lifeguard",
+              "D": "Program administrator"
+            },
+            "answer": "B",
+            "explanation": "Ms. Barger refers to \"your mosaic workshop tomorrow\" and Ms. Seang describes how they will create mosaic designs using sea glass."
+          },
+          {
+            "number": 150,
+            "question": "At 11:23 A.M., what does Ms. Seang imply when she writes, \"I have plenty to go around\"?",
+            "options": {
+              "A": "She intends to create an extra-large mosaic.",
+              "B": "She has been collecting sea glass for many years.",
+              "C": "She can share her sea glass with all the workshop participants.",
+              "D": "She does not think she will use much of her sea glass."
+            },
+            "answer": "C",
+            "explanation": "In response to Ms. Barger asking whether she has enough materials for fifteen participants, Ms. Seang confirms she has enough sea glass for everyone."
+          }
+        ]
+      },
+      {
+        "group_id": "q151-152",
+        "directions": "Questions 151-152 refer to the following e-mail.",
+        "passages": [
+          {
+            "type": "e-mail",
+            "title": "",
+            "content": "**To:** Sales Team\n**From:** Laura Correa\n**Date:** 5 October\n**Subject:** Updates\n\nDear Team,\n\nAs announced in the Brighter Sails September newsletter, our performance has been consistently strong this year. This is an accomplishment we can all be proud of. Please take a moment to congratulate each other. We will continue to dream up new and exciting plans for the future!\n\nIn other news, Jasen Norton will transfer to our Kingston headquarters next month. We are sad to lose Mr. Norton, but we gratefully acknowledge his excellent work and wish him continued success in his new role.\n\nThere will be a farewell luncheon for Mr. Norton on 28 October at 1:00 P.M. in the second-floor conference room. Bring your good cheer and perhaps a story to share. The company will supply lunch, a cake, and decorations. Let me know by 12 October whether you will be able to attend.\n\nSincerely,\n\nLaura Correa, Sales Manager\nBrighter Sails Ltd."
+          }
+        ],
+        "questions": [
+          {
+            "number": 151,
+            "question": "What is mentioned about Mr. Norton?",
+            "options": {
+              "A": "He will be attending a sales conference.",
+              "B": "He sent Ms. Correa an office supply request.",
+              "C": "He wrote an article in the September newsletter.",
+              "D": "He will be moving to another company location."
+            },
+            "answer": "D",
+            "explanation": "The second paragraph states that \"Jasen Norton will transfer to our Kingston headquarters next month.\""
+          },
+          {
+            "number": 152,
+            "question": "What does Ms. Correa ask members of the sales team to do?",
+            "options": {
+              "A": "Send her stories for a newsletter",
+              "B": "Give her names of potential new hires",
+              "C": "Inform her of plans to attend an event",
+              "D": "Help her decorate the office"
+            },
+            "answer": "C",
+            "explanation": "Ms. Correa concludes the third paragraph by writing, \"Let me know by 12 October whether you will be able to attend\" the farewell luncheon."
+          }
+        ]
+      },
+      {
+        "group_id": "q153-154",
+        "directions": "Questions 153-154 refer to the following article.",
+        "passages": [
+          {
+            "type": "article",
+            "title": "Refurbished Theater Gives Town a Boost",
+            "content": "BEACHVILLE (February 24)—Beachville residents and tourists have a good reason to celebrate. The 40-year-old Crown Coastal Theater is scheduled to reopen in June. Many were saddened when the former theater owners decided to close the venue over a year ago, citing the cost of needed renovations. Fortunately, the theater has new owners who have spent the last year updating the interior and the projection system.\n\nChristine Lafferty said that she and her childhood friend Morgan Flanagan spent plenty of time at the theater while growing up. \"Going to the movies is the thing to do on a rainy day in a seaside town. We were sorry to see it close.\" The friends, who also own the popular Blue Bay Bistro, decided to buy the theater and make the necessary repairs to keep it a thriving business. For more information about the theater and its upcoming events, visit www.crowncoastaltheater.com."
+          }
+        ],
+        "questions": [
+          {
+            "number": 153,
+            "question": "What is the purpose of the article?",
+            "options": {
+              "A": "To report on beach conditions",
+              "B": "To announce a business reopening",
+              "C": "To promote a movie premiere",
+              "D": "To advertise a new restaurant"
+            },
+            "answer": "B",
+            "explanation": "The article reports that the renovated Crown Coastal Theater is scheduled to reopen in June under new ownership."
+          },
+          {
+            "number": 154,
+            "question": "Who is Ms. Flanagan?",
+            "options": {
+              "A": "A town council member",
+              "B": "An event coordinator",
+              "C": "Ms. Lafferty's business partner",
+              "D": "The writer of the article"
+            },
+            "answer": "C",
+            "explanation": "The second paragraph states that Christine Lafferty and her friend Morgan Flanagan co-own Blue Bay Bistro and bought the Crown Coastal Theater together."
+          }
+        ]
+      },
+      {
+        "group_id": "q155-157",
+        "directions": "Questions 155-157 refer to the following e-mail.",
+        "passages": [
+          {
+            "type": "e-mail",
+            "title": "",
+            "content": "**To:** Randi Longfellow <rlongfellow@sapphiremail.com.au>\n**From:** Deon Welman <deonwelman@skyviewscopes.com.au>\n**Date:** 27 March\n**Subject:** Makatasi model METX-33948\n\nDear Ms. Longfellow,\n\nThank you for ordering the Makatasi ETX-Triple Refracting Telescope, model METX-33948. Unfortunately, the item you requested is on back order. — [1] —. If you would prefer not to wait, we have a similar telescope made by another manufacturer, Belter Telescopes. Like the Makatasi model you ordered, the Belter BTR-1483 has a 120 mm aperture and a retractable lens hood. — [2] —. In addition, all Belter telescopes include a padded carrying case. The Belter BTR-1483 costs $200 less than the Makatasi METX-33948.\n\nIf you wish to revise your order, simply reply to this e-mail within 48 hours or go to our Web site to chat with a representative at http://www.skyviewscopes.com.au. We will then change your order, refund $200 to your credit card, and ship your new telescope overnight at no extra charge. — [3] —. Otherwise, we will notify you when the Makatasi model METX-33948 is back in stock and provide delivery information at that point. — [4] —.\n\nBest regards,\n\nDeon Welman\nSales Representative, Skyview Scopes"
+          }
+        ],
+        "questions": [
+          {
+            "number": 155,
+            "question": "What is the purpose of the e-mail?",
+            "options": {
+              "A": "To request payment",
+              "B": "To provide operating instructions",
+              "C": "To advertise a new product",
+              "D": "To offer a substitute item"
+            },
+            "answer": "D",
+            "explanation": "Because the ordered Makatasi telescope is on back order, the sales representative offers the Belter BTR-1483 as a similar alternative."
+          },
+          {
+            "number": 156,
+            "question": "What is mentioned about the Belter BTR-1483 telescope?",
+            "options": {
+              "A": "It can only be ordered online.",
+              "B": "It will ship directly from the manufacturer.",
+              "C": "It includes a protective case.",
+              "D": "It is the most expensive telescope of its type."
+            },
+            "answer": "C",
+            "explanation": "The e-mail states that \"all Belter telescopes include a padded carrying case.\""
+          },
+          {
+            "number": 157,
+            "question": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\n\"You can see a full list of specifications on our Web site.\"",
+            "options": {
+              "A": "[1]",
+              "B": "[2]",
+              "C": "[3]",
+              "D": "[4]"
+            },
+            "answer": "B",
+            "explanation": "Position [2] immediately follows the sentence describing technical specifications of the Belter BTR-1483 (120 mm aperture and retractable lens hood), making it the natural place to direct the reader to a full list of specifications."
+          }
+        ]
+      },
+      {
+        "group_id": "q158-160",
+        "directions": "Questions 158-160 refer to the following e-mail.",
+        "passages": [
+          {
+            "type": "e-mail",
+            "title": "",
+            "content": "**To:** Sun-Hi Myo <shmyo@sunmail.co.nz>\n**From:** Jan Delpit <jdelpit@hamerkoptech.co.nz>\n**Date:** 8 March\n**Subject:** RE: Inquiry about job opening\n\nHello,\n\nThank you for your e-mail. I am currently on holiday and will return to the office on 15 March. I will respond to your message as soon as possible after I return.\n\nIf you require general assistance during my absence or have questions about the open position in our sales department, please contact my assistant Sita Viswan at 04 555 0193 or sviswan@hamerkoptech.co.nz. For questions about specific Hamerkoptech software products, contact the customer service department at customerservice@hamerkoptech.co.nz.\n\nAdditionally, I am happy to announce that our new graphic design software program will be released on 2 April. You can read more about the program at Hamerkoptech's newly redesigned Web site, www.hamerkoptech.co.nz. There, you may also sign up to receive our weekly newsletter by following the instructions on the home page.\n\nSincerely,\n\nJan Delpit"
+          }
+        ],
+        "questions": [
+          {
+            "number": 158,
+            "question": "What is one purpose of the e-mail?",
+            "options": {
+              "A": "To explain how to use a software program",
+              "B": "To request Ms. Myo's assistance with a project",
+              "C": "To introduce a new staff member",
+              "D": "To indicate that Mr. Delpit is out of the office"
+            },
+            "answer": "D",
+            "explanation": "In the opening paragraph, Jan Delpit writes, \"I am currently on holiday and will return to the office on 15 March.\""
+          },
+          {
+            "number": 159,
+            "question": "What will happen on April 2?",
+            "options": {
+              "A": "A job opening will be filled.",
+              "B": "A product will be launched.",
+              "C": "A client meeting will take place.",
+              "D": "A Web site redesign will begin."
+            },
+            "answer": "B",
+            "explanation": "The third paragraph announces that \"our new graphic design software program will be released on 2 April.\""
+          },
+          {
+            "number": 160,
+            "question": "How can people subscribe to a newsletter?",
+            "options": {
+              "A": "By calling Ms. Viswan",
+              "B": "By replying to Mr. Delpit's e-mail",
+              "C": "By visiting Hamerkoptech's Web site",
+              "D": "By contacting the customer service department"
+            },
+            "answer": "C",
+            "explanation": "The e-mail directs readers to www.hamerkoptech.co.nz, noting that \"There, you may also sign up to receive our weekly newsletter by following the instructions on the home page.\""
+          }
+        ]
+      },
+      {
+        "group_id": "q161-163",
+        "directions": "Questions 161-163 refer to the following article.",
+        "passages": [
+          {
+            "type": "article",
+            "title": "Vimalo Brands Enters a New Era",
+            "content": "By Yvette Maurer\n\nVANCOUVER (2 August)—Vimalo Brands, the large consumer goods company that markets popular nutritional-support and personal-care products, including Powerburst breakfast drinks and Honeysoft soaps and lotions, will soon offer something new for its customers: frozen foods. \"Our new Nutridinna line is not just about convenience,\" CEO Danitza Martens said during a press conference earlier today. \"Frozen foods are not a new concept, but our method of flash-freezing fresh produce and meats ensures that our products retain their texture and flavour as well as their healthy vitamins and minerals. Now our customers can enjoy the convenience of frozen food without sacrificing quality.\"\n\nVimalo Brands has partnered with Vancouver-area farms to obtain produce and meat for the Nutridinna line. \"By keeping our operations local, we avoid shipping delays and can flash-freeze freshly harvested vegetables at their peak of ripeness,\" Martens said. \"Our customers benefit further, since our products can be kept in the freezer for up to six months.\" Nutridinna foods will be available in supermarkets beginning in November. Frozen fish and other seafood will be added early next year."
+          }
+        ],
+        "questions": [
+          {
+            "number": 161,
+            "question": "What is one purpose of the article?",
+            "options": {
+              "A": "To discuss a cooking technique",
+              "B": "To report on a corporate merger",
+              "C": "To announce a new product line",
+              "D": "To introduce a recently hired executive"
+            },
+            "answer": "C",
+            "explanation": "The article reports that Vimalo Brands will soon launch a new frozen-food line called Nutridinna."
+          },
+          {
+            "number": 162,
+            "question": "The word \"just\" in paragraph 1, line 8, is closest in meaning to",
+            "options": {
+              "A": "recently",
+              "B": "exactly",
+              "C": "slightly",
+              "D": "only"
+            },
+            "answer": "D",
+            "explanation": "In the sentence \"Our new Nutridinna line is not just about convenience,\" \"just\" means \"only.\""
+          },
+          {
+            "number": 163,
+            "question": "What does Ms. Martens suggest about flash-frozen food?",
+            "options": {
+              "A": "It is less expensive than fresh food.",
+              "B": "It is as nutritious as fresh food.",
+              "C": "It is as easy to ship as fresh food.",
+              "D": "It is less flavorful than fresh food."
+            },
+            "answer": "B",
+            "explanation": "Ms. Martens explains that flash-freezing fresh produce and meats ensures the products \"retain their texture and flavour as well as their healthy vitamins and minerals.\""
+          }
+        ]
+      },
+      {
+        "group_id": "q164-167",
+        "directions": "Questions 164-167 refer to the following advertisement.",
+        "passages": [
+          {
+            "type": "advertisement",
+            "title": "",
+            "content": "Are you ready to work hard as part of a team of like-minded individuals? Are you willing to put your education, your experience, and your imagination to great use? If so, then we have the job for you. Karning Creative Designs is expanding, and with our success comes your opportunity.\n\nKarning Creative Designs began ten years ago as a two-person operation set up in the home of our current CEO and founder Shirin Navani. Now located in a beautiful loft in downtown Hollinson, our firm currently employs 25 full-time staff members. At Karning, we design paper-based brochures, catalogs, ads, and posters for our clients. We are currently seeking qualified designers and artists who will shine in a fast-paced, collaborative environment.\n\n**The ideal candidate**\n- Holds a degree in design, advertising, or graphic art—although several years of direct experience may substitute for a degree\n- Demonstrates a strong ability to work closely with colleagues\n- Maintains a critical eye for detail and precision\n- Consistently meets deadlines and can flourish under pressure\n\nGraphic design or related experience is a plus but not strictly necessary.\n\nIf you are ready to join our team, we want to meet you! Contact Salvador Tomassin at 608-555-0144 for further details. All applications must be received by March 31."
+          }
+        ],
+        "questions": [
+          {
+            "number": 164,
+            "question": "According to the advertisement, who most likely is Ms. Navani?",
+            "options": {
+              "A": "A Karning Creative Designs client",
+              "B": "A business owner",
+              "C": "A photographer",
+              "D": "A real estate agent"
+            },
+            "answer": "B",
+            "explanation": "The second paragraph describes Shirin Navani as \"our current CEO and founder\" who started the company ten years ago."
+          },
+          {
+            "number": 165,
+            "question": "What is indicated about Karning Creative Designs?",
+            "options": {
+              "A": "Its primary focus is Web design.",
+              "B": "It initially employed two people.",
+              "C": "It was founded by Mr. Tomassin.",
+              "D": "Its staff are permitted to work from home."
+            },
+            "answer": "B",
+            "explanation": "The advertisement states that Karning Creative Designs \"began ten years ago as a two-person operation.\""
+          },
+          {
+            "number": 166,
+            "question": "What is required of job applicants?",
+            "options": {
+              "A": "Skill in working with others",
+              "B": "Previous design experience",
+              "C": "A willingness to work on weekends",
+              "D": "An ability to use certain software applications"
+            },
+            "answer": "A",
+            "explanation": "Under \"The ideal candidate,\" the second bullet requires that the applicant \"Demonstrates a strong ability to work closely with colleagues.\""
+          },
+          {
+            "number": 167,
+            "question": "What will happen on March 31?",
+            "options": {
+              "A": "A project will begin.",
+              "B": "A deadline will occur.",
+              "C": "A graphic designer will relocate.",
+              "D": "An application form will be made available."
+            },
+            "answer": "B",
+            "explanation": "The last sentence states, \"All applications must be received by March 31.\""
+          }
+        ]
+      },
+      {
+        "group_id": "q168-171",
+        "directions": "Questions 168-171 refer to the following article.",
+        "passages": [
+          {
+            "type": "article",
+            "title": "",
+            "content": "NEW HAVEN (June 1)—Marco's Italian Restaurant on Frontage Road will be reopening in late June. It closed three months ago after a water leak caused extensive damage to the kitchen. A significant amount of work needed to be done in the kitchen and dining areas. — [1] —. The restaurant will accommodate larger parties when it reopens.\n\nDuring the past three months, many of the restaurant's employees were able to work at Marco's Italian Market, which is located on the opposite side of the street. — [2] —. \"The leak happened right before the market's busy season started,\" said Tom Marco, who owns both businesses. \"We needed to add staff there temporarily, and I was happy to keep my restaurant crew employed.\" Most of those employees have now returned to work in the restaurant. — [3] —.\n\nMr. Marco has planned a grand reopening for June 25. Guests will enjoy live music and a new tasting menu. — [4] —. Reservations are required for the day of the celebration and can be made by calling 203-555-0124. \"We are excited to be able to prepare our traditional dishes and welcome the community back again,\" stated Mr. Marco."
+          }
+        ],
+        "questions": [
+          {
+            "number": 168,
+            "question": "What does the article mention about Marco's Italian Restaurant?",
+            "options": {
+              "A": "It is the oldest restaurant in New Haven.",
+              "B": "It is looking for a chef who can cook traditional dishes.",
+              "C": "It needed major renovations.",
+              "D": "It opened in a new location."
+            },
+            "answer": "C",
+            "explanation": "The first paragraph notes that after a water leak caused extensive damage, \"A significant amount of work needed to be done in the kitchen and dining areas.\""
+          },
+          {
+            "number": 169,
+            "question": "What is indicated about Marco's Italian Market?",
+            "options": {
+              "A": "It supplies ingredients to Marco's Italian Restaurant.",
+              "B": "It occasionally hires temporary workers.",
+              "C": "It is scheduled to close in three months.",
+              "D": "It is located next door to Marco's Italian Restaurant."
+            },
+            "answer": "B",
+            "explanation": "Mr. Marco mentions that right before the market's busy season started, \"We needed to add staff there temporarily.\""
+          },
+          {
+            "number": 170,
+            "question": "What will happen during the event on June 25?",
+            "options": {
+              "A": "The restaurant will reduce its menu prices.",
+              "B": "The restaurant will offer special menu items.",
+              "C": "Mr. Marco will celebrate his retirement.",
+              "D": "The New Haven business community will honor Mr. Marco."
+            },
+            "answer": "B",
+            "explanation": "The third paragraph states that at the June 25 grand reopening, \"Guests will enjoy live music and a new tasting menu.\""
+          },
+          {
+            "number": 171,
+            "question": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\n\"During repairs, some additional dining space was added.\"",
+            "options": {
+              "A": "[1]",
+              "B": "[2]",
+              "C": "[3]",
+              "D": "[4]"
+            },
+            "answer": "A",
+            "explanation": "Position [1] connects the statement about work done in the kitchen and dining areas with the following sentence stating that \"The restaurant will accommodate larger parties when it reopens.\""
+          }
+        ]
+      },
+      {
+        "group_id": "q172-175",
+        "directions": "Questions 172-175 refer to the following online chat discussion.",
+        "passages": [
+          {
+            "type": "online chat discussion",
+            "title": "",
+            "content": "**Marlys Barry (10:17 A.M.)**\nThis is Ms. Barry from the data analysis department. I have included my colleague, Ms. Choi. We're contacting you about your data request for the e-mail addresses of all account holders, sorted by age.\n\n**Alexander Kubelski (10:17 A.M.)**\nYes, how soon can you complete the request?\n\n**Marlys Barry (10:18 A.M.)**\nI have a question for you first. Do you really need the e-mail addresses of all account holders? That would be a huge file. Or do you need the e-mail addresses of account holders only within a certain age-group?\n\n**Alexander Kubelski (10:19 A.M.)**\nI see what you mean. I want to e-mail account holders aged 55 to 65 to invite them to meet with a retirement planning expert. Do I have to submit a new project request form?\n\n**Bora Choi (10:21 A.M.)**\nThat's not necessary, Mr. Kubelski. We can update your current request form for you. You do not want to lose your place in the queue.\n\n**Alexander Kubelski (10:21 A.M.)**\nGreat, thank you! Is it possible for you to get me that list right away?\n\n**Marlys Barry (10:22 A.M.)**\nThere are several projects ahead of yours.\n\n**Alexander Kubelski (10:23 A.M.)**\nI was hoping to send out the e-mail invitations tomorrow.\n\n**Marlys Barry (10:24 A.M.)**\nWe will get to it as soon as we can."
+          }
+        ],
+        "questions": [
+          {
+            "number": 172,
+            "question": "Why did Ms. Barry begin an online chat with Mr. Kubelski?",
+            "options": {
+              "A": "To refer him to a different department",
+              "B": "To decline an invitation",
+              "C": "To issue an apology",
+              "D": "To ask for clarification about a request"
+            },
+            "answer": "D",
+            "explanation": "At 10:18 A.M., Ms. Barry asks Mr. Kubelski whether he really needs all account holders' e-mail addresses or only those within a certain age-group."
+          },
+          {
+            "number": 173,
+            "question": "Who will receive an e-mail from Mr. Kubelski?",
+            "options": {
+              "A": "Account holders in one age-group",
+              "B": "Data analysis team members",
+              "C": "Financial planners",
+              "D": "All Mr. Kubelski's clients"
+            },
+            "answer": "A",
+            "explanation": "At 10:19 A.M., Mr. Kubelski states that he wants to e-mail \"account holders aged 55 to 65\" about meeting with a retirement planning expert."
+          },
+          {
+            "number": 174,
+            "question": "What does Ms. Choi offer to do?",
+            "options": {
+              "A": "Write an e-mail",
+              "B": "Make a change to a form",
+              "C": "Open an account",
+              "D": "Revise a policy"
+            },
+            "answer": "B",
+            "explanation": "At 10:21 A.M., Bora Choi tells Mr. Kubelski, \"We can update your current request form for you.\""
+          },
+          {
+            "number": 175,
+            "question": "At 10:22 A.M., what does Ms. Barry most likely mean when she writes, \"There are several projects ahead of yours\"?",
+            "options": {
+              "A": "Ms. Barry will move Mr. Kubelski's request to the end of the queue.",
+              "B": "Ms. Barry will not be able to send out the invitations for Mr. Kubelski.",
+              "C": "Mr. Kubelski's request will not be the first job Ms. Barry completes.",
+              "D": "Mr. Kubelski will need to assist with other projects first."
+            },
+            "answer": "C",
+            "explanation": "When Mr. Kubelski asks if he can get the list right away, Ms. Barry explains that other projects are ahead of his in the queue, meaning she must complete those before his request."
+          }
+        ]
+      },
+      {
+        "group_id": "q176-180",
+        "directions": "Questions 176-180 refer to the following article and e-mail.",
+        "passages": [
+          {
+            "type": "article",
+            "title": "Tips for designing a Web site for a food-truck business",
+            "content": "Owners of food trucks move from place to place, within and between cities, as they carry out their business, so they often rely on word of mouth or social media to attract customers. As a result, they may not build a Web site of their own. But in fact, by the very nature of their business, it is crucial that food truck owners have a fixed place for the public to learn about them, order from them, contact them, etc. Furthermore, market research shows that a Web site can help build a loyal customer base. So, here are some tips for developing a great Web site for your food truck.\n\nThe Home page should have bold graphics with your food truck's name. The text must prominently display key information, such as your truck's locations and operating hours. Online forms with fields to fill out, such as reservation requests for special events or services, give new visitors too much visual information. They are better incorporated as links or pop-up windows.\n\nThe Food Menu page needs attractive, high-definition images along with vivid and precise text that describes each menu item in detail. Remember that your photos should be big enough to look appealing on larger computer monitors.\n\nThe About Us page should include some text explaining your food truck's theme and concept, and some biographical data detailing your background in the food industry.\n\nThe News page can include text informing visitors about seasonal food items and upcoming promotions or special events such as food festivals."
+          },
+          {
+            "type": "e-mail",
+            "title": "",
+            "content": "**To:** Doug Abruzzo <dabruzzo@dzacreative.com>\n**From:** Ed Vale <evale@saffronmail.com>\n**Date:** March 29\n**Subject:** Feedback\n\nDear Mr. Abruzzo,\n\nThank you again for creating the prototype Web site for my food-truck business. I just wanted to reiterate that it has gotten positive feedback from customers who have tested it. I am so glad we followed the advice in that article you sent me about Web site design for food trucks!\n\nAs we discussed in our phone call yesterday, we will move forward with the prototype Web site and launch it as the official site on April 5. However, I still do not see the information I sent about our new promotion that will begin in mid-April, a free dessert with any sandwich purchase. Please be sure to add this important information before we launch the site.\n\nRegards,\n\nEd"
+          }
+        ],
+        "questions": [
+          {
+            "number": 176,
+            "question": "According to the article, what is one way that food truck owners traditionally attract customers?",
+            "options": {
+              "A": "By word of mouth",
+              "B": "From highway billboards",
+              "C": "Through newspaper advertisements",
+              "D": "From signs at food festivals"
+            },
+            "answer": "A",
+            "explanation": "The first paragraph of the article states that food truck owners \"often rely on word of mouth or social media to attract customers.\""
+          },
+          {
+            "number": 177,
+            "question": "According to the article, what information does not need to appear on the Home page?",
+            "options": {
+              "A": "Truck locations",
+              "B": "Hours of operation",
+              "C": "Company name",
+              "D": "Seasonal food items"
+            },
+            "answer": "D",
+            "explanation": "Paragraph 2 specifies that the Home page should display the food truck's name, locations, and operating hours, whereas paragraph 5 places seasonal food items on the News page."
+          },
+          {
+            "number": 178,
+            "question": "In what field does Mr. Abruzzo most likely work?",
+            "options": {
+              "A": "Market research",
+              "B": "Catering",
+              "C": "Web design",
+              "D": "Package delivery"
+            },
+            "answer": "C",
+            "explanation": "In the e-mail, Mr. Vale thanks Mr. Abruzzo for \"creating the prototype Web site\" for his food-truck business and asks him to add promotion details before launching it."
+          },
+          {
+            "number": 179,
+            "question": "In which section of the Web site will information most likely be added?",
+            "options": {
+              "A": "The Home page",
+              "B": "The Food Menu page",
+              "C": "The About Us page",
+              "D": "The News page"
+            },
+            "answer": "D",
+            "explanation": "Mr. Vale asks to add information about a \"new promotion that will begin in mid-April,\" and the article notes that the News page is used for \"upcoming promotions.\""
+          },
+          {
+            "number": 180,
+            "question": "According to the e-mail, when will the Web site launch?",
+            "options": {
+              "A": "On March 28",
+              "B": "On March 29",
+              "C": "On April 5",
+              "D": "On April 15"
+            },
+            "answer": "C",
+            "explanation": "The second paragraph of the e-mail states that they will move forward with the prototype and \"launch it as the official site on April 5.\""
+          }
+        ]
+      },
+      {
+        "group_id": "q181-185",
+        "directions": "Questions 181-185 refer to the following e-mail and press release.",
+        "passages": [
+          {
+            "type": "e-mail",
+            "title": "",
+            "content": "**To:** Manny Green <mgreen@rhba.com>\n**From:** John LaRose <jlarose@rilamore.edu>\n**Date:** May 18\n**Subject:** Drilling notice\n\nDear Mr. Green:\n\nAs a courtesy, I am writing to you at the Red Hills Business Association, asking you to help me get the word out to your membership. It was announced in last month's *Daily Gazette* that Rilamore University is moving forward with its Net Zero Initiative. Within three years, we expect to have geothermal wells installed and operational for the heating and cooling of our entire campus. Limiting the institution's reliance on fossil fuels has long been a goal, and the new system is a significant step toward achieving that goal.\n\nOver the next month, we will conduct test drilling in several campus locations. If all goes according to schedule, the crew will be drilling adjacent to the Red Hills Business District and Oak Street Apartments starting Wednesday, June 5. We want to tell business owners and residents near the campus to expect a higher-than-usual noise level during the two weeks we estimate it will take to complete the work. The work hours for the drilling crew are 10 A.M. to 3 P.M. each day, Monday through Friday.\n\nWe apologize in advance for the inconvenience this may cause to our neighbors. Any questions or concerns should be directed to me at 813-555-0123.\n\nJohn LaRose\nCommunity Liaison, Rilamore University Office of Communications"
+          },
+          {
+            "type": "press release",
+            "title": "FOR IMMEDIATE RELEASE",
+            "content": "**Contact:** Manny Green, mgreen@rhba.com\n\nRED HILLS (May 25)—The Red Hills Business Association is shifting the dates of its much-anticipated Lunch Hour Concert Series. Normally presented each Thursday in June, the four free concerts will instead take place each Thursday in July. The lineup of artists remains unchanged—the Jaystone Jazz Trio will open the series on July 4, followed on successive Thursdays by Joss and the Jaybirds, Ray Starform, and the Barklay Bass Quintet.\n\nAs usual, all three blocks of Oak Street will be closed to traffic, restaurants will serve lunch at outdoor tables, and local arts-and-crafts vendors will display their work on the lawn of the Cultural Center. It is a beautiful celebration in the heart of a popular Red Hills neighborhood. We hope to see you there!"
+          }
+        ],
+        "questions": [
+          {
+            "number": 181,
+            "question": "What is indicated about the Net Zero Initiative?",
+            "options": {
+              "A": "It is being funded by the Red Hills Business Association.",
+              "B": "It was inspired by similar initiatives in other cities.",
+              "C": "It will use geothermal energy to power a city.",
+              "D": "It will change the way an institution heats its buildings."
+            },
+            "answer": "D",
+            "explanation": "The e-mail explains that under Rilamore University's Net Zero Initiative, geothermal wells will be installed for \"the heating and cooling of our entire campus\" to reduce reliance on fossil fuels."
+          },
+          {
+            "number": 182,
+            "question": "In the e-mail, the word \"conduct\" in paragraph 2, line 1, is closest in meaning to",
+            "options": {
+              "A": "behave",
+              "B": "accompany",
+              "C": "transmit",
+              "D": "carry out"
+            },
+            "answer": "D",
+            "explanation": "In the phrase \"we will conduct test drilling in several campus locations,\" \"conduct\" means to perform or carry out."
+          },
+          {
+            "number": 183,
+            "question": "What can be concluded about the Red Hills Business District?",
+            "options": {
+              "A": "It is located near a university campus.",
+              "B": "It hosts an arts festival every July.",
+              "C": "It includes the Oak Street Apartments.",
+              "D": "It is home to the offices of the Daily Gazette."
+            },
+            "answer": "A",
+            "explanation": "The e-mail mentions drilling at campus locations \"adjacent to the Red Hills Business District\" and refers to \"business owners and residents near the campus.\""
+          },
+          {
+            "number": 184,
+            "question": "Why most likely did the Red Hills Business Association change the dates of its concert series?",
+            "options": {
+              "A": "To take advantage of a new power source",
+              "B": "To accommodate students' schedules",
+              "C": "To avoid noise from nearby construction",
+              "D": "To prevent a conflict with a similar event"
+            },
+            "answer": "C",
+            "explanation": "Test drilling near the Red Hills Business District and Oak Street was scheduled to cause \"a higher-than-usual noise level\" from 10 A.M. to 3 P.M. for two weeks starting June 5, overlapping the Lunch Hour Concert Series normally held in June."
+          },
+          {
+            "number": 185,
+            "question": "What is mentioned in the press release about the Cultural Center?",
+            "options": {
+              "A": "It will provide lunch for musicians.",
+              "B": "It will have artwork for sale on its property.",
+              "C": "It will offer arts-and-crafts workshops.",
+              "D": "It will provide the stage for performers."
+            },
+            "answer": "B",
+            "explanation": "The second paragraph of the press release states that \"local arts-and-crafts vendors will display their work on the lawn of the Cultural Center.\""
+          }
+        ]
+      },
+      {
+        "group_id": "q186-190",
+        "directions": "Questions 186-190 refer to the following advertisement, form, and review.",
+        "passages": [
+          {
+            "type": "advertisement",
+            "title": "Lawal Home Service: Serving Southern California for over 40 years",
+            "content": "Lawal Home Service provides roofing and solar solutions for Southern California residents in Inglewood and the surrounding areas. In addition to roof replacement, we offer a wide array of services, from attic insulation and gutter restoration to fixing leaks and installing solar panels.\n\nLawal Home Service prides itself on transparent communication and attention to detail. Our project supervisors are always on-site to answer client questions, provide updates, and ensure a safe and clean worksite. To request a free roofing diagnosis, visit www.lawalhomeservice.com or call our booking agent at 310-555-0108."
+          },
+          {
+            "type": "form",
+            "title": "Lawal Home Service Contact Form",
+            "content": "Trust the experts at Lawal Home Service to diagnose your roofing needs promptly and professionally. Please take a few minutes to complete the form with as much detail as possible. Remember, all roofs installed by Lawal have a 25-year warranty.\n\n| Name | Drew Gerson |\n| --- | --- |\n| Date | December 12 |\n| E-mail | dgerson95@onyxmail.com |\n| Phone | 310-555-0192 |\n| Address | 820 North Acacia Street, Inglewood, CA 90301 |\n| How may we help you? | During last week's windstorm, several roof shingles were torn loose and need replacing. I am considering replacing the entire roof as it is over 30 years old, and water has begun to drip through the section over the patio. I would appreciate talking to someone who could tell me my options and provide an estimate. |"
+          },
+          {
+            "type": "review",
+            "title": "Neighborhood Reviews: Lawal Home Service",
+            "content": "★★★★★\n\"I was very pleased with the thoroughness of their work.\"\n\nI left a description of my problem with Lawal Home Service, and one of the company's estimators came to inspect my roof the very next day. After I decided to replace the roof, the Lawal Home Service crew was able to get to work the following week. Diana Perez was on-site for the whole job as promised and answered all my questions. Work was started on December 19, and it was finished on December 20. Once the roofing was finished, the crew did a great job cleaning up. They used two magnetic devices resembling lawnmowers and swept over my entire lawn to find any dropped roofing nails. I had never seen anything like that! I was very pleased with the thoroughness of their work.\n\n— Drew Gerson, Inglewood, CA"
+          }
+        ],
+        "questions": [
+          {
+            "number": 186,
+            "question": "According to the advertisement, what is one type of work performed by Lawal Home Service?",
+            "options": {
+              "A": "Planting trees",
+              "B": "Repairing gutters",
+              "C": "Building home additions",
+              "D": "Replacing heating systems"
+            },
+            "answer": "B",
+            "explanation": "The advertisement lists \"gutter restoration\" among the wide array of services offered by Lawal Home Service."
+          },
+          {
+            "number": 187,
+            "question": "What does Mr. Gerson indicate on the form about his roof?",
+            "options": {
+              "A": "It has developed a leak.",
+              "B": "It was recently replaced.",
+              "C": "It was not expensive to install.",
+              "D": "It is under warranty for 30 years."
+            },
+            "answer": "A",
+            "explanation": "On the contact form, Mr. Gerson writes that \"water has begun to drip through the section over the patio.\""
+          },
+          {
+            "number": 188,
+            "question": "When did Lawal Home Service inspect Mr. Gerson's roof?",
+            "options": {
+              "A": "On December 12",
+              "B": "On December 13",
+              "C": "On December 19",
+              "D": "On December 20"
+            },
+            "answer": "B",
+            "explanation": "Mr. Gerson submitted the form on December 12, and his review states that an estimator came to inspect his roof \"the very next day,\" which was December 13."
+          },
+          {
+            "number": 189,
+            "question": "Who most likely is Ms. Perez?",
+            "options": {
+              "A": "A project supervisor",
+              "B": "A roofing estimator",
+              "C": "An interior decorator",
+              "D": "A booking agent"
+            },
+            "answer": "A",
+            "explanation": "The advertisement states that project supervisors are always on-site to answer client questions, and the review notes that Diana Perez \"was on-site for the whole job as promised and answered all my questions.\""
+          },
+          {
+            "number": 190,
+            "question": "According to the review, what surprised Mr. Gerson about the crew from Lawal Home Service?",
+            "options": {
+              "A": "The price they charged",
+              "B": "The warranty they offered",
+              "C": "The quality of their materials",
+              "D": "The tools they used for a job"
+            },
+            "answer": "D",
+            "explanation": "In the review, Mr. Gerson describes the crew using two magnetic devices resembling lawnmowers to sweep for dropped nails and remarks, \"I had never seen anything like that!\""
+          }
+        ]
+      },
+      {
+        "group_id": "q191-195",
+        "directions": "Questions 191-195 refer to the following e-mails and form.",
+        "passages": [
+          {
+            "type": "e-mail",
+            "title": "",
+            "content": "**To:** Omar Balaji <obalaji@darbourycompany.com>\n**From:** Juanita Pereira <jpereira@bunbunbooks.com>\n**Date:** May 10\n**Subject:** Notebook inquiry\n\nDear Mr. Balaji,\n\nWe are expanding our office supply section at Bun Bun Books and would like to offer a selection of blank notebooks with lined pages. We would like your help creating the following cover designs.\n\n| Cover Design Name | Central Image | Background Color |\n| --- | --- | --- |\n| Great Thoughts | Lightbulb, lightning bolt, and star icons | Blue |\n| World Suitcase | Suitcase with country name travel stickers | Black |\n| Lavender Bouquet | Large bunch of lavender on tall, pale green stems | Yellow |\n| Sail Away | Sun setting in the sky above a sailboat on a lake | White |\n\nWe need to have notebooks in stock in time for our annual sale starting August 1. After approving the sample covers, when would we need to place our order?\n\nThank you,\nJuanita Pereira"
+          },
+          {
+            "type": "e-mail",
+            "title": "",
+            "content": "**To:** Juanita Pereira <jpereira@bunbunbooks.com>\n**From:** Omar Balaji <obalaji@darbourycompany.com>\n**Date:** May 25\n**Subject:** Re: Notebook inquiry\n\nHello, Ms. Pereira,\n\nI have shipped some sample notebook covers for your inspection. Unfortunately, I was not able to include one of the designs for your approval because it needed a late-stage change to the background color. The sticker art did not show up well against the original black background. We are testing a light-beige color, and I will send the updated sample cover to you after it has been approved internally.\n\nI should have the last sample to you by the end of this week. As long as you send your approval of all covers by June 11, we will be able to ship your entire order of bound notebooks before July 20. You will have everything before your sale that begins on August 1. Please contact me if you have any questions.\n\nBest regards,\n\nOmar Balaji, Darboury Company"
+          },
+          {
+            "type": "form",
+            "title": "Darboury Company Order Form",
+            "content": "**Customer:** Bun Bun Books\n**Ship by:** July 15\n**Shipping method:** Standard\n**Requested delivery date:** July 20\n\n| Item code | Product Description | Cover Design | Amount |\n| --- | --- | --- | --- |\n| N3-GT | Standard-size spiral notebook | Great Thoughts | 200 |\n| N3-WS | Standard-size spiral notebook | World Suitcase | 200 |\n| H3-LB | Small hardbound journal notebook | Lavender Bouquet | 150 |\n| H3-SA | Small hardbound journal notebook | Sail Away | 150 |\n| D1 | Large metal display rack (holds standard-size spiral notebooks) | — | 1 |"
+          }
+        ],
+        "questions": [
+          {
+            "number": 191,
+            "question": "What is one service that Darboury Company most likely provides?",
+            "options": {
+              "A": "Travel booking",
+              "B": "Textbook publishing",
+              "C": "Flower delivery",
+              "D": "Graphic design"
+            },
+            "answer": "D",
+            "explanation": "Ms. Pereira asks Mr. Balaji of Darboury Company for help \"creating the following cover designs,\" and Mr. Balaji's reply discusses adjusting the sticker art and background color."
+          },
+          {
+            "number": 192,
+            "question": "What sample was delayed?",
+            "options": {
+              "A": "Great Thoughts",
+              "B": "World Suitcase",
+              "C": "Lavender Bouquet",
+              "D": "Sail Away"
+            },
+            "answer": "B",
+            "explanation": "Mr. Balaji writes that the omitted sample had \"sticker art\" that did not show up well against \"the original black background,\" which matches the \"World Suitcase\" design in Ms. Pereira's table."
+          },
+          {
+            "number": 193,
+            "question": "When is the deadline for Ms. Pereira to approve samples?",
+            "options": {
+              "A": "May 25",
+              "B": "June 11",
+              "C": "July 20",
+              "D": "August 1"
+            },
+            "answer": "B",
+            "explanation": "In the second e-mail, Mr. Balaji states that Ms. Pereira needs to send her approval of all covers \"by June 11\" for the order to ship before July 20."
+          },
+          {
+            "number": 194,
+            "question": "What does the form indicate about the Bun Bun Books order?",
+            "options": {
+              "A": "It will include a display stand.",
+              "B": "It will ship overnight.",
+              "C": "It will be paid upon delivery.",
+              "D": "It will arrive late."
+            },
+            "answer": "A",
+            "explanation": "The last line of the order form (item code D1) includes 1 \"Large metal display rack (holds standard-size spiral notebooks).\""
+          },
+          {
+            "number": 195,
+            "question": "What is the background color on the cover of item N3-GT?",
+            "options": {
+              "A": "Blue",
+              "B": "Black",
+              "C": "Yellow",
+              "D": "White"
+            },
+            "answer": "A",
+            "explanation": "The order form lists item N3-GT with the \"Great Thoughts\" cover design, which the table in the first e-mail specifies as having a \"Blue\" background color."
+          }
+        ]
+      },
+      {
+        "group_id": "q196-200",
+        "directions": "Questions 196-200 refer to the following e-mail, review, and notice.",
+        "passages": [
+          {
+            "type": "e-mail",
+            "title": "",
+            "content": "**To:** Managers\n**From:** Charlotte Black\n**Date:** August 16\n**Subject:** Employee of the month\n\nDear Managers,\n\nIt is time to vote for the Wilson Autos Employee of the Month for September. Here are the nominees.\n\n**Erica Boyd** has been with us for only a few months but has already shown great promise and is eager to learn new things.\n\n**Lauren Almahdi** is very proactive. If something needs to be done, she will point it out to a manager and volunteer to take care of it herself.\n\n**Nick Salehi** found a glitch in our computer system and stopped us from incorrectly ordering unnecessary inventory (thus saving us money).\n\n**Max Rhodes** has been especially helpful with training new hires. He is calm and patient and explains our procedures well.\n\nPlease respond to this e-mail by Friday with your vote. The winner must receive at least three votes. The winner will be posted at our front desk and on our Web site next Monday.\n\nThanks,\n\nCharlotte Black\nGeneral Manager, Wilson Autos"
+          },
+          {
+            "type": "review",
+            "title": "Wilson Autos (Westchester)",
+            "content": "https://www.westchesterreviews.com\n\n★★★★★\n\nMy wife and I just bought a new Excelera truck at the Wilson Autos Westchester location with the help of Erica Boyd. Even though she was new, she was very knowledgeable about all the trucks on the lot that we wanted to test drive. The few questions she was unable to answer were quickly addressed by her mentor, Max. We were very pleased with the customer service and even more delighted when the general manager agreed to sell us the Excelera for the same price that a competing dealership was advertising. I highly recommend Wilson Autos if you are in the market for a new vehicle!\n\n—Henry Riggs, August 22"
+          },
+          {
+            "type": "notice",
+            "title": "The employee of the month for September is ERICA BOYD!",
+            "content": "In her three months at Wilson Autos, Erica has picked up new skills quickly and is always trying to learn more. She has become very knowledgeable about our inventory and is able to share her knowledge with customers to complete sales. She has also been instrumental in encouraging satisfied customers to post comments on our social media pages. We received more great reviews in the past month than we did in the four previous months combined!\n\nErica has received a $50 gift card to Alonzo's Restaurant as a thank-you for her excellent work. Congratulations, Erica!"
+          }
+        ],
+        "questions": [
+          {
+            "number": 196,
+            "question": "What is the purpose of the e-mail?",
+            "options": {
+              "A": "To share a list of job candidates",
+              "B": "To ask for opinions from managers",
+              "C": "To summarize a managers' meeting",
+              "D": "To nominate a manager for an award"
+            },
+            "answer": "B",
+            "explanation": "Charlotte Black writes to the managers asking them to respond by Friday with their vote for the September Employee of the Month."
+          },
+          {
+            "number": 197,
+            "question": "According to the e-mail, who identified a technical problem?",
+            "options": {
+              "A": "Mr. Salehi",
+              "B": "Ms. Almahdi",
+              "C": "Mr. Rhodes",
+              "D": "Ms. Black"
+            },
+            "answer": "A",
+            "explanation": "The e-mail states that Nick Salehi found a glitch in the computer system and stopped the company from ordering unnecessary inventory."
+          },
+          {
+            "number": 198,
+            "question": "What can be concluded about Mr. Riggs?",
+            "options": {
+              "A": "His previous vehicle was an Excelera truck.",
+              "B": "He is a neighbor of Ms. Boyd's.",
+              "C": "He has purchased a vehicle from Wilson Autos in the past.",
+              "D": "He negotiated with Ms. Black for a lower price."
+            },
+            "answer": "D",
+            "explanation": "In his review, Mr. Riggs notes that the general manager (identified in the e-mail as Charlotte Black) agreed to match a competing dealership's advertised price for the Excelera."
+          },
+          {
+            "number": 199,
+            "question": "What is indicated in the notice about Ms. Boyd?",
+            "options": {
+              "A": "She eats regularly at Alonzo's Restaurant.",
+              "B": "She manages social media sites for Wilson Autos.",
+              "C": "She is responsible for an increase in customer feedback.",
+              "D": "She recently completed a sales training course."
+            },
+            "answer": "C",
+            "explanation": "The notice states that Ms. Boyd encouraged satisfied customers to post comments on social media, leading to more great reviews in the past month than in the four previous months combined."
+          },
+          {
+            "number": 200,
+            "question": "What is most likely true about Ms. Boyd?",
+            "options": {
+              "A": "She received votes from at least three managers.",
+              "B": "She was the top salesperson in August.",
+              "C": "She has years of experience in the auto industry.",
+              "D": "She was hired by Wilson Autos in April."
+            },
+            "answer": "A",
+            "explanation": "The e-mail states that the Employee of the Month winner must receive at least three votes, and the notice announces that Erica Boyd won for September."
+          }
+        ]
+      }
+    ]
+  }
+}
