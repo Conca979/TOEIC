@@ -8,6 +8,11 @@ from typing import Any
 
 VALID_4 = ("A", "B", "C", "D")
 VALID_3 = ("A", "B", "C")
+EXPECTED_AUDIO_KEYS = (
+    [f"q{i}" for i in range(1, 32)]
+    + [f"q{s}-{s + 2}" for s in range(32, 70, 3)]
+    + [f"q{s}-{s + 2}" for s in range(71, 100, 3)]
+)
 
 
 def _is_nonempty_str(val: Any) -> bool:
@@ -78,11 +83,41 @@ def validate_test(test_id: int, out_root: Path = Path("extracted")) -> list[str]
         errors.append(f"test_id must be {test_id}, got {data.get('test_id')!r}")
     if not _is_nonempty_str(data.get("title")):
         errors.append("title must be a non-empty string")
-    audio_file = data.get("audio_file")
-    if not _is_nonempty_str(audio_file):
-        errors.append("audio_file must be a non-empty string")
-    elif not _is_missing_marker(audio_file) and not Path(audio_file).is_file():
-        errors.append(f"audio_file does not exist: {audio_file}")
+    if "audio_tracks" in data:
+        tracks = data.get("audio_tracks")
+        if not isinstance(tracks, list) or len(tracks) != 54:
+            errors.append(
+                f"audio_tracks must have 54 items, got {len(tracks) if isinstance(tracks, list) else type(tracks).__name__}"
+            )
+        else:
+            seen_keys: list[str] = []
+            for idx, tr in enumerate(tracks):
+                ctx = f"audio_tracks[{idx}]"
+                if not isinstance(tr, dict):
+                    errors.append(f"{ctx}: must be an object")
+                    continue
+                k = tr.get("key")
+                if not _is_nonempty_str(k):
+                    errors.append(f"{ctx}: key must be a non-empty string")
+                else:
+                    seen_keys.append(k)
+                if not _is_nonempty_str(tr.get("label")):
+                    errors.append(f"{ctx}: label must be a non-empty string")
+                if tr.get("part") not in (1, 2, 3, 4):
+                    errors.append(f"{ctx}: part must be 1..4, got {tr.get('part')!r}")
+                src = tr.get("src")
+                if not _is_nonempty_str(src):
+                    errors.append(f"{ctx}: src must be a non-empty string")
+                elif not Path(src).is_file():
+                    errors.append(f"{ctx}: audio file does not exist: {src}")
+            if seen_keys and seen_keys != EXPECTED_AUDIO_KEYS:
+                errors.append("audio_tracks keys do not match expected q1..q31, q32-34..q98-100 order")
+    else:
+        audio_file = data.get("audio_file")
+        if not _is_nonempty_str(audio_file):
+            errors.append("audio_file (or audio_tracks) must be provided")
+        elif not _is_missing_marker(audio_file) and not Path(audio_file).is_file():
+            errors.append(f"audio_file does not exist: {audio_file}")
 
     if not isinstance(data.get("missing_notes"), list) or not all(
         isinstance(x, str) for x in data.get("missing_notes", [])

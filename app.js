@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const LISTENING_TOTAL_SEC = 45 * 60;
+  const LISTENING_TOTAL_SEC = 50 * 60;
   const READING_TOTAL_SEC = 75 * 60;
 
   // Standard ETS-style TOEIC raw-to-scaled conversion tables (0..100 correct -> 5..495 in 5-pt steps)
@@ -46,14 +46,22 @@
   const STORAGE = {
     active: 'toeic_active_test',
     history: 'toeic_history',
-    attempt: (id) => `toeic_attempt_test_${String(id).padStart(2, '0')}`,
-    scripts: (id) => `toeic_scripts_test_${String(id).padStart(2, '0')}`,
+    attempt: (meta) =>
+      meta.book === 'hackers-3'
+        ? `toeic_attempt_test_${String(meta.test_id).padStart(2, '0')}`
+        : `toeic_attempt_${meta.book}_test_${String(meta.test_id).padStart(2, '0')}`,
+    scripts: (meta) =>
+      meta.book === 'hackers-3'
+        ? `toeic_scripts_test_${String(meta.test_id).padStart(2, '0')}`
+        : `toeic_scripts_${meta.book}_test_${String(meta.test_id).padStart(2, '0')}`,
   };
 
   const state = {
+    books: [],
     index: [],
     testCache: new Map(),
-    activeTestId: null,
+    activeBook: 'all',
+    activeTestKey: null,
     activePart: 1,
     mode: 'official',
     showScript: false,
@@ -66,7 +74,9 @@
     openExplanations: new Set(),
     attempt: null,
     scripts: {},
+    audioTrackIndex: 0,
     lastAudioSave: 0,
+    attemptDirtyLocal: false,
   };
 
   const els = {
@@ -90,6 +100,7 @@
     partPills: Array.from(document.querySelectorAll('.pill-btn')),
     filterSelect: document.getElementById('filter-select'),
     overviewView: document.getElementById('overview-view'),
+    bookTabs: document.getElementById('book-tabs'),
     testGrid: document.getElementById('test-grid'),
     historyContainer: document.getElementById('history-container'),
     clearHistoryBtn: document.getElementById('clear-history-btn'),
@@ -120,9 +131,11 @@
     audioEl: document.getElementById('test-audio'),
     audioLabel: document.getElementById('audio-label'),
     audioTime: document.getElementById('audio-time'),
+    audioPrevBtn: document.getElementById('audio-prev-btn'),
     audioPlayBtn: document.getElementById('audio-play-btn'),
-    audioBackBtn: document.getElementById('audio-back-btn'),
     audioFwdBtn: document.getElementById('audio-fwd-btn'),
+    audioBackBtn: document.getElementById('audio-back-btn'),
+    audioNextBtn: document.getElementById('audio-next-btn'),
     audioSeek: document.getElementById('audio-seek'),
     audioRate: document.getElementById('audio-rate'),
   };
@@ -199,11 +212,15 @@
     }
   }
 
-  function writeJsonStorage(key, value) {
+  function writeJsonStorage(key, value, syncMode = 'debounced') {
+    const serialized = JSON.stringify(value);
     try {
-      localStorage.setItem(key, JSON.stringify(value));
+      localStorage.setItem(key, serialized);
     } catch {
       // Ignore quota errors gracefully
+    }
+    if (syncMode !== 'local' && window.toeicSync) {
+      window.toeicSync.pushKey(key, serialized, { immediate: syncMode === 'immediate' });
     }
   }
 
@@ -214,6 +231,7 @@
       flags: [],
       listeningSeconds: LISTENING_TOTAL_SEC,
       readingSeconds: READING_TOTAL_SEC,
+      audioTrackIndex: 0,
       audioTime: 0,
       submitted: false,
       scoreReport: null,
@@ -221,9 +239,39 @@
     };
   }
 
+  function getTestMeta(testKey) {
+    return state.index.find((m) => m.id === testKey) || null;
+  }
+
+  function normalizeTestKey(val) {
+    if (!val && val !== 0) return null;
+    const str = String(val);
+    if (getTestMeta(str)) return str;
+    if (/^\d+$/.test(str)) {
+      const legacyKey = `hackers-3-test-${str.padStart(2, '0')}`;
+      if (getTestMeta(legacyKey)) return legacyKey;
+    }
+    return null;
+  }
+
+  function getBookTitle(bookId) {
+    const found = state.books.find((b) => b.id === bookId);
+    if (found) return found.title;
+    return bookId === 'ets-2026' ? 'ETS TOEIC 2026' : 'Hackers TOEIC 3';
+  }
+
+  function getShortBookLabel(bookId) {
+    return bookId === 'ets-2026' ? 'ETS 2026' : 'Hackers 3';
+  }
+
+  function isMultiTrack(testData) {
+    return Boolean(testData && Array.isArray(testData.audio_tracks) && testData.audio_tracks.length > 0);
+  }
+
   function savePreferences() {
     writeJsonStorage(STORAGE.active, {
-      activeTestId: state.activeTestId,
+      activeBook: state.activeBook,
+      activeTestKey: state.activeTestKey,
       activePart: state.activePart,
       mode: state.mode,
       showScript: state.showScript,
@@ -231,23 +279,30 @@
     });
   }
 
-  function saveAttempt() {
-    if (!state.activeTestId || !state.attempt) return;
+  function saveAttempt(syncMode = 'debounced') {
+    if (!state.activeTestKey || !state.attempt) return;
+    const meta = getTestMeta(state.activeTestKey);
+    if (!meta) return;
     state.attempt.updatedAt = new Date().toISOString();
-    writeJsonStorage(STORAGE.attempt(state.activeTestId), state.attempt);
+    state.attemptDirtyLocal = syncMode === 'local';
+    writeJsonStorage(STORAGE.attempt(meta), state.attempt, syncMode);
   }
 
   function saveScripts() {
-    if (!state.activeTestId) return;
-    writeJsonStorage(STORAGE.scripts(state.activeTestId), state.scripts);
+    if (!state.activeTestKey) return;
+    const meta = getTestMeta(state.activeTestKey);
+    if (!meta) return;
+    writeJsonStorage(STORAGE.scripts(meta), state.scripts);
   }
 
-  function getTestDir(testId) {
-    return `extracted/test-${String(testId).padStart(2, '0')}`;
+  function getTestDir(testKey) {
+    const meta = getTestMeta(testKey);
+    if (meta && meta.base_dir) return meta.base_dir;
+    return `extracted/test-${String(testKey).padStart(2, '0')}`;
   }
 
-  function resolveImagePath(testId, relPath) {
-    return `${getTestDir(testId)}/${relPath}`;
+  function resolveImagePath(testKey, relPath) {
+    return `${getTestDir(testKey)}/${relPath}`;
   }
 
   function formatPassageContent(raw) {
@@ -338,7 +393,7 @@
     return items;
   }
 
-  function computeScoreReport(testData, attempt) {
+  function computeScoreReport(testData, attempt, meta) {
     const all = collectAllQuestions(testData);
     const partTotals = { 1: 6, 2: 25, 3: 39, 4: 30, 5: 30, 6: 16, 7: 54 };
     const partCorrect = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 };
@@ -364,6 +419,9 @@
     const readingUsed = Math.max(0, READING_TOTAL_SEC - attempt.readingSeconds);
 
     return {
+      testKey: meta.id,
+      book: meta.book,
+      bookTitle: getBookTitle(meta.book),
       testId: testData.test_id,
       title: testData.title,
       mode: state.mode,
@@ -383,12 +441,12 @@
     };
   }
 
-  async function loadTestData(testId) {
-    if (state.testCache.has(testId)) return state.testCache.get(testId);
-    const res = await fetch(`${getTestDir(testId)}/test.json`);
-    if (!res.ok) throw new Error(`Failed to load Test ${testId}`);
+  async function loadTestData(testKey) {
+    if (state.testCache.has(testKey)) return state.testCache.get(testKey);
+    const res = await fetch(`${getTestDir(testKey)}/test.json`);
+    if (!res.ok) throw new Error(`Failed to load ${testKey}`);
     const data = await res.json();
-    state.testCache.set(testId, data);
+    state.testCache.set(testKey, data);
     return data;
   }
 
@@ -420,7 +478,7 @@
   function startTimer() {
     stopTimer();
     updateTimerDisplay();
-    if (!state.activeTestId || !state.attempt || state.attempt.submitted || state.mode !== 'official') {
+    if (!state.activeTestKey || !state.attempt || state.attempt.submitted || state.mode !== 'official') {
       return;
     }
 
@@ -431,7 +489,7 @@
       if (section === 'listening') {
         if (state.attempt.listeningSeconds > 0) {
           state.attempt.listeningSeconds -= 1;
-          saveAttempt();
+          saveAttempt('local');
           updateTimerDisplay();
         }
         if (state.attempt.listeningSeconds <= 0) {
@@ -441,7 +499,7 @@
       } else {
         if (state.attempt.readingSeconds > 0) {
           state.attempt.readingSeconds -= 1;
-          saveAttempt();
+          saveAttempt('local');
           updateTimerDisplay();
         }
         if (state.attempt.readingSeconds <= 0) {
@@ -451,19 +509,75 @@
     }, 1000);
   }
 
-  function syncAudioForTest(testData) {
-    const src = encodeURI(testData.audio_file);
+  function updateAudioPlayButtons() {
+    const testData = state.activeTestKey ? state.testCache.get(state.activeTestKey) : null;
+    if (!isMultiTrack(testData)) return;
+    const activeTrack = testData.audio_tracks[state.audioTrackIndex];
+    const activeKey = activeTrack ? activeTrack.key : null;
+    const isPlaying = !els.audioEl.paused;
+    for (const btn of els.questionsContainer.querySelectorAll('[data-play-track]')) {
+      const isActive = btn.dataset.playTrack === activeKey;
+      btn.classList.toggle('is-playing', isActive && isPlaying);
+      btn.setAttribute('aria-pressed', String(isActive && isPlaying));
+      btn.textContent = isActive && isPlaying ? 'Pause Audio' : 'Play Audio';
+    }
+  }
+
+  function loadAudioTrack(idx, autoplay = false, resetTime = true) {
+    const testData = state.activeTestKey ? state.testCache.get(state.activeTestKey) : null;
+    if (!isMultiTrack(testData)) return;
+    const tracks = testData.audio_tracks;
+    const clamped = Math.max(0, Math.min(tracks.length - 1, idx));
+    const track = tracks[clamped];
+
+    state.audioTrackIndex = clamped;
+    if (state.attempt) {
+      state.attempt.audioTrackIndex = clamped;
+      if (resetTime) state.attempt.audioTime = 0;
+      saveAttempt();
+    }
+
+    const src = encodeURI(track.src);
     if (els.audioEl.getAttribute('src') !== src) {
       els.audioEl.setAttribute('src', src);
       els.audioEl.load();
+    } else if (resetTime) {
+      els.audioEl.currentTime = 0;
     }
-    els.audioLabel.textContent = `Test ${String(testData.test_id).padStart(2, '0')} Audio`;
+
+    els.audioLabel.textContent = `Test ${String(testData.test_id).padStart(2, '0')} · ${track.label} (${clamped + 1}/${tracks.length})`;
+    els.audioPrevBtn.hidden = false;
+    els.audioNextBtn.hidden = false;
+    els.audioPrevBtn.disabled = clamped <= 0;
+    els.audioNextBtn.disabled = clamped >= tracks.length - 1;
     els.audioPlayBtn.textContent = els.audioEl.paused ? 'Play' : 'Pause';
+    updateAudioPlayButtons();
+
+    if (autoplay) {
+      els.audioEl.play().catch(() => {});
+    }
+  }
+
+  function syncAudioForTest(testData, meta) {
+    if (isMultiTrack(testData)) {
+      const savedIdx = Number.isFinite(state.attempt?.audioTrackIndex) ? state.attempt.audioTrackIndex : 0;
+      loadAudioTrack(savedIdx, false, false);
+    } else {
+      els.audioPrevBtn.hidden = true;
+      els.audioNextBtn.hidden = true;
+      const src = encodeURI(testData.audio_file);
+      if (els.audioEl.getAttribute('src') !== src) {
+        els.audioEl.setAttribute('src', src);
+        els.audioEl.load();
+      }
+      els.audioLabel.textContent = `${getShortBookLabel(meta.book)} · Test ${String(testData.test_id).padStart(2, '0')} Audio`;
+      els.audioPlayBtn.textContent = els.audioEl.paused ? 'Play' : 'Pause';
+    }
     updateAudioBarVisibility();
   }
 
   function updateAudioBarVisibility() {
-    const show = Boolean(state.activeTestId) && PART_META[state.activePart].section === 'listening';
+    const show = Boolean(state.activeTestKey) && PART_META[state.activePart].section === 'listening';
     els.audioBar.hidden = !show;
   }
 
@@ -473,11 +587,11 @@
     els.sidebarProgress.textContent = `${count}/200`;
   }
 
-  function renderOverview() {
+  function renderOverview(persistPrefs = true) {
     stopTimer();
     els.audioEl.pause();
-    state.activeTestId = null;
-    savePreferences();
+    state.activeTestKey = null;
+    if (persistPrefs) savePreferences();
 
     els.testSelect.value = 'overview';
     els.testControls.hidden = true;
@@ -486,13 +600,25 @@
     els.testView.hidden = true;
     els.overviewView.hidden = false;
 
-    const history = readJsonStorage(STORAGE.history, []);
+    if (els.bookTabs) {
+      for (const btn of els.bookTabs.querySelectorAll('[data-book]')) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.book === state.activeBook));
+      }
+    }
 
-    els.testGrid.innerHTML = state.index
+    const history = readJsonStorage(STORAGE.history, []);
+    const visibleTests = state.index.filter(
+      (meta) => state.activeBook === 'all' || meta.book === state.activeBook
+    );
+
+    els.testGrid.innerHTML = visibleTests
       .map((meta) => {
-        const attempt = readJsonStorage(STORAGE.attempt(meta.test_id), null);
+        const attempt = readJsonStorage(STORAGE.attempt(meta), null);
         const answered = attempt ? Object.keys(attempt.answers || {}).length : 0;
-        const testHist = history.filter((h) => h.testId === meta.test_id);
+        const testHist = history.filter((h) => {
+          const hKey = h.testKey || `hackers-3-test-${String(h.testId).padStart(2, '0')}`;
+          return hKey === meta.id;
+        });
         const best = testHist.length ? Math.max(...testHist.map((h) => h.totalScaled)) : null;
         const last = testHist.length ? testHist[0].totalScaled : null;
 
@@ -502,6 +628,9 @@
           : hasSimNotes
             ? '<span class="badge badge-accent">Complete (Simulated)</span>'
             : '<span class="badge badge-success">Complete</span>';
+
+        const bookBadgeClass = meta.book === 'ets-2026' ? 'badge book-badge is-ets' : 'badge book-badge';
+        const bookBadge = `<span class="${bookBadgeClass}">${escapeHtml(getBookTitle(meta.book))}</span>`;
 
         const missingHtml = hasSimNotes
           ? `<div class="muted-text" style="font-size:0.78rem;">Includes simulated Q1-2, Q65-70, Q71-82 generated from script.md.</div>`
@@ -513,22 +642,29 @@
             ? 'Resume Test'
             : 'Start Test';
 
+        const audioMeta = meta.audio_tracks_count
+          ? `${meta.audio_tracks_count} tracks`
+          : `${meta.image_count} imgs`;
+
         return `
           <article class="test-card">
             <div class="test-card-head">
-              <h2>Test ${String(meta.test_id).padStart(2, '0')}</h2>
+              <div>
+                ${bookBadge}
+                <h2 style="margin-top:0.35rem;">Test ${String(meta.test_id).padStart(2, '0')}</h2>
+              </div>
               ${statusBadge}
             </div>
             <div class="test-card-meta">
               <div><span class="muted-text">Progress</span><strong>${answered} / 200</strong></div>
               <div><span class="muted-text">Best Score</span><strong>${best !== null ? `${best} / 990` : '--'}</strong></div>
               <div><span class="muted-text">Last Score</span><strong>${last !== null ? `${last} / 990` : '--'}</strong></div>
-              <div><span class="muted-text">Images</span><strong>${meta.image_count}</strong></div>
+              <div><span class="muted-text">${meta.audio_tracks_count ? 'Audio' : 'Images'}</span><strong>${audioMeta}</strong></div>
             </div>
             ${missingHtml}
             <div class="test-card-actions">
-              <button type="button" class="btn btn-primary btn-sm" data-open-test="${meta.test_id}">${primaryLabel}</button>
-              ${answered > 0 ? `<button type="button" class="btn btn-outline btn-sm" data-clear-test="${meta.test_id}">Reset</button>` : ''}
+              <button type="button" class="btn btn-primary btn-sm" data-open-test="${escapeHtml(meta.id)}">${primaryLabel}</button>
+              ${answered > 0 ? `<button type="button" class="btn btn-outline btn-sm" data-clear-test="${escapeHtml(meta.id)}">Reset</button>` : ''}
             </div>
           </article>
         `;
@@ -542,9 +678,10 @@
         .slice(0, 30)
         .map((h) => {
           const dt = new Date(h.submittedAt).toLocaleString();
+          const bookLabel = getShortBookLabel(h.book || 'hackers-3');
           return `
             <tr>
-              <td>Test ${String(h.testId).padStart(2, '0')}</td>
+              <td>${escapeHtml(bookLabel)} &middot; Test ${String(h.testId).padStart(2, '0')}</td>
               <td>${h.mode === 'official' ? 'Official Timed' : 'Practice'}</td>
               <td>${h.listeningScaled} (${h.listeningRaw}/100)</td>
               <td>${h.readingScaled} (${h.readingRaw}/100)</td>
@@ -575,8 +712,8 @@
   }
 
   function renderPalette() {
-    if (!state.activeTestId) return;
-    const testData = state.testCache.get(state.activeTestId);
+    if (!state.activeTestKey) return;
+    const testData = state.testCache.get(state.activeTestKey);
     if (!testData) return;
 
     const all = collectAllQuestions(testData);
@@ -720,8 +857,17 @@
     `;
   }
 
-  function renderQuestionHeader(qNum, promptHtml, scriptKey = null) {
+  function renderTrackButton(trackKey, testData) {
+    if (!trackKey || !isMultiTrack(testData)) return '';
+    const activeTrack = testData.audio_tracks[state.audioTrackIndex];
+    const isActive = activeTrack && activeTrack.key === trackKey;
+    const isPlaying = isActive && !els.audioEl.paused;
+    return `<button type="button" class="btn btn-outline btn-xs audio-track-btn${isPlaying ? ' is-playing' : ''}" data-play-track="${escapeHtml(trackKey)}" aria-pressed="${isPlaying}">${isPlaying ? 'Pause Audio' : 'Play Audio'}</button>`;
+  }
+
+  function renderQuestionHeader(qNum, promptHtml, scriptKey = null, trackKey = null, testData = null) {
     const isFlagged = (state.attempt.flags || []).includes(qNum);
+    const trackBtn = renderTrackButton(trackKey, testData);
     const scriptBtn = scriptKey
       ? `<button type="button" class="btn btn-outline btn-xs" data-toggle-script="${escapeHtml(scriptKey)}">${state.showScript || state.openScripts.has(scriptKey) ? 'Hide Script' : 'Show Script'}</button>`
       : '';
@@ -729,6 +875,7 @@
       <div class="q-head">
         <p class="q-prompt"><span class="q-num">${qNum}.</span> ${promptHtml}</p>
         <div class="q-actions">
+          ${trackBtn}
           ${scriptBtn}
           <button type="button" class="flag-btn ${isFlagged ? 'is-flagged' : ''}" data-flag="${qNum}">
             ${isFlagged ? 'Flagged' : 'Flag'}
@@ -739,7 +886,7 @@
   }
 
   function renderActivePart() {
-    const testData = state.testCache.get(state.activeTestId);
+    const testData = state.testCache.get(state.activeTestKey);
     if (!testData) return;
 
     const meta = PART_META[state.activePart];
@@ -792,13 +939,13 @@
           const key = `q${q.number}`;
           const imgHtml = isMissing(q.image)
             ? `<div class="missing-box">Photograph ${escapeHtml(q.image)} — official answer key preserved. Select an option to grade.</div>`
-            : `<img class="part1-image" src="${escapeHtml(resolveImagePath(testData.test_id, q.image))}" alt="Part 1 Question ${q.number}">`;
+            : `<img class="part1-image" src="${escapeHtml(resolveImagePath(state.activeTestKey, q.image))}" alt="Part 1 Question ${q.number}">`;
 
           const scriptHtml = renderScriptPanel(key, `Question ${q.number}`, q.script || q.transcript || '');
 
           return `
             <article class="question-card" id="question-${q.number}">
-              ${renderQuestionHeader(q.number, 'Listen to the four statements for this photograph.', key)}
+              ${renderQuestionHeader(q.number, 'Listen to the four statements for this photograph.', key, key, testData)}
               ${imgHtml}
               <div class="options-list">${renderOptionButtons(q, false)}</div>
               ${scriptHtml}
@@ -815,7 +962,7 @@
           const scriptHtml = renderScriptPanel(key, `Question ${q.number}`, q.script || q.transcript || '');
           return `
             <article class="question-card" id="question-${q.number}">
-              ${renderQuestionHeader(q.number, 'Listen to the question or statement and select the best response.', key)}
+              ${renderQuestionHeader(q.number, 'Listen to the question or statement and select the best response.', key, key, testData)}
               <div class="options-list">${renderOptionButtons(q, false)}</div>
               ${scriptHtml}
               ${renderExplanationBlock(q)}
@@ -837,7 +984,7 @@
           if (g.image) {
             leftPane = isMissing(g.image)
               ? `<div class="passage-pane"><div class="missing-box">Graphic ${escapeHtml(g.image)} — official answers preserved.</div></div>`
-              : `<div class="passage-pane"><div class="graphic-frame"><img src="${escapeHtml(resolveImagePath(testData.test_id, g.image))}" alt="Listening ${escapeHtml(g.group_id)} graphic"></div></div>`;
+              : `<div class="passage-pane"><div class="graphic-frame"><img src="${escapeHtml(resolveImagePath(state.activeTestKey, g.image))}" alt="Listening ${escapeHtml(g.group_id)} graphic"></div></div>`;
           }
 
           const qHtml = visibleQs
@@ -863,13 +1010,18 @@
             g.script || g.transcript || ''
           );
 
+          const groupTrackBtn = renderTrackButton(g.group_id, testData);
+
           return `
             <article class="group-card">
               <div class="group-directions">
                 <span>Questions ${escapeHtml(g.group_id.replace('q', ''))} ${g.simulated ? '<span class="badge badge-warn">Simulated from script</span>' : ''}</span>
-                <button type="button" class="btn btn-outline btn-xs" data-toggle-script="${escapeHtml(scriptKey)}">
-                  ${groupScriptVisible ? 'Hide Script' : 'Show Script'}
-                </button>
+                <div class="q-actions">
+                  ${groupTrackBtn}
+                  <button type="button" class="btn btn-outline btn-xs" data-toggle-script="${escapeHtml(scriptKey)}">
+                    ${groupScriptVisible ? 'Hide Script' : 'Show Script'}
+                  </button>
+                </div>
               </div>
               <div class="split-pane ${leftPane ? 'has-left' : ''}">
                 ${leftPane}
@@ -969,21 +1121,35 @@
     }
   }
 
-  async function openTest(testId, part = 1) {
+  async function openTest(testKey, part = 1) {
+    const resolvedKey = normalizeTestKey(testKey);
+    const meta = getTestMeta(resolvedKey);
+    if (!meta) {
+      renderOverview();
+      return;
+    }
     try {
-      const testData = await loadTestData(testId);
-      state.activeTestId = testId;
+      const testData = await loadTestData(resolvedKey);
+      state.activeTestKey = resolvedKey;
       state.activePart = part;
-      state.attempt = readJsonStorage(STORAGE.attempt(testId), defaultAttempt());
+      state.attempt = readJsonStorage(STORAGE.attempt(meta), defaultAttempt());
+      if (
+        state.attempt.listeningSeconds === 45 * 60 &&
+        !state.attempt.submitted &&
+        Object.keys(state.attempt.answers || {}).length === 0
+      ) {
+        state.attempt.listeningSeconds = LISTENING_TOTAL_SEC;
+      }
       state.attempt.eliminated = state.attempt.eliminated || {};
-      state.scripts = readJsonStorage(STORAGE.scripts(testId), {});
+      state.audioTrackIndex = Number.isFinite(state.attempt.audioTrackIndex) ? state.attempt.audioTrackIndex : 0;
+      state.scripts = readJsonStorage(STORAGE.scripts(meta), {});
       state.reviewMode = Boolean(state.attempt.submitted);
       state.timerPaused = false;
       state.openScripts.clear();
       state.openExplanations.clear();
       savePreferences();
 
-      els.testSelect.value = String(testId);
+      els.testSelect.value = resolvedKey;
       els.modeSelect.value = state.mode;
       els.scriptToggle.checked = state.showScript;
       els.blindToggle.checked = state.blindListening;
@@ -993,18 +1159,18 @@
       els.testControls.hidden = false;
       els.partNav.hidden = false;
 
-      syncAudioForTest(testData);
+      syncAudioForTest(testData, meta);
       updateAnsweredBadge();
       renderPalette();
       renderActivePart();
       startTimer();
     } catch (err) {
-      alert(`Could not load Test ${testId}: ${err.message}`);
+      alert(`Could not load ${meta.title || resolvedKey}: ${err.message}`);
     }
   }
 
   function switchPart(partNum, scrollQuestion = null) {
-    if (!state.activeTestId || partNum < 1 || partNum > 7) return;
+    if (!state.activeTestKey || partNum < 1 || partNum > 7) return;
     state.activePart = partNum;
     savePreferences();
     updateAudioBarVisibility();
@@ -1068,21 +1234,22 @@
   }
 
   function submitCurrentTest(autoSubmitted = false) {
-    if (!state.activeTestId || !state.attempt) return;
-    const testData = state.testCache.get(state.activeTestId);
-    if (!testData) return;
+    if (!state.activeTestKey || !state.attempt) return;
+    const testData = state.testCache.get(state.activeTestKey);
+    const meta = getTestMeta(state.activeTestKey);
+    if (!testData || !meta) return;
 
     stopTimer();
     els.audioEl.pause();
-    const report = computeScoreReport(testData, state.attempt);
+    const report = computeScoreReport(testData, state.attempt, meta);
     state.attempt.submitted = true;
     state.attempt.scoreReport = report;
     state.reviewMode = true;
-    saveAttempt();
+    saveAttempt('immediate');
 
     const history = readJsonStorage(STORAGE.history, []);
     history.unshift({ ...report, autoSubmitted });
-    writeJsonStorage(STORAGE.history, history.slice(0, 100));
+    writeJsonStorage(STORAGE.history, history.slice(0, 100), 'immediate');
 
     updateTimerDisplay();
     renderPalette();
@@ -1093,10 +1260,20 @@
   function bindEvents() {
     els.homeBtn.addEventListener('click', renderOverview);
 
+    if (els.bookTabs) {
+      els.bookTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-book]');
+        if (!btn) return;
+        state.activeBook = btn.dataset.book;
+        savePreferences();
+        renderOverview();
+      });
+    }
+
     els.testSelect.addEventListener('change', (e) => {
       const val = e.target.value;
       if (val === 'overview') renderOverview();
-      else openTest(Number(val), 1);
+      else openTest(val, 1);
     });
 
     els.modeSelect.addEventListener('change', (e) => {
@@ -1107,6 +1284,9 @@
 
     els.timerToggleBtn.addEventListener('click', () => {
       state.timerPaused = !state.timerPaused;
+      if (state.timerPaused && state.attemptDirtyLocal) {
+        saveAttempt('debounced');
+      }
       updateTimerDisplay();
     });
 
@@ -1204,6 +1384,25 @@
         return;
       }
 
+      const playTrackBtn = e.target.closest('[data-play-track]');
+      if (playTrackBtn) {
+        const testData = state.activeTestKey ? state.testCache.get(state.activeTestKey) : null;
+        if (isMultiTrack(testData)) {
+          const trackKey = playTrackBtn.dataset.playTrack;
+          const idx = testData.audio_tracks.findIndex((t) => t.key === trackKey);
+          if (idx >= 0) {
+            const track = testData.audio_tracks[idx];
+            if (state.audioTrackIndex === idx && els.audioEl.getAttribute('src') === encodeURI(track.src)) {
+              if (els.audioEl.paused) els.audioEl.play().catch(() => {});
+              else els.audioEl.pause();
+            } else {
+              loadAudioTrack(idx, true, true);
+            }
+          }
+        }
+        return;
+      }
+
       const scriptBtn = e.target.closest('[data-toggle-script]');
       if (scriptBtn) {
         const key = scriptBtn.dataset.toggleScript;
@@ -1261,13 +1460,17 @@
     els.resetDialog.addEventListener('close', () => {
       const choice = els.resetDialog.returnValue;
       els.resetDialog.returnValue = '';
-      if (choice === 'confirm' && state.activeTestId) {
+      if (choice === 'confirm' && state.activeTestKey) {
         state.attempt = defaultAttempt();
+        state.audioTrackIndex = 0;
         state.reviewMode = false;
         state.openExplanations.clear();
-        saveAttempt();
+        saveAttempt('immediate');
         els.audioEl.pause();
         els.audioEl.currentTime = 0;
+        const testData = state.testCache.get(state.activeTestKey);
+        const meta = getTestMeta(state.activeTestKey);
+        if (testData && meta) syncAudioForTest(testData, meta);
         updateAnsweredBadge();
         renderPalette();
         renderActivePart();
@@ -1278,19 +1481,24 @@
     els.testGrid.addEventListener('click', (e) => {
       const openBtn = e.target.closest('[data-open-test]');
       if (openBtn) {
-        openTest(Number(openBtn.dataset.openTest), 1);
+        openTest(openBtn.dataset.openTest, 1);
         return;
       }
       const clearBtn = e.target.closest('[data-clear-test]');
       if (clearBtn) {
-        const id = Number(clearBtn.dataset.clearTest);
-        localStorage.removeItem(STORAGE.attempt(id));
+        const meta = getTestMeta(clearBtn.dataset.clearTest);
+        if (meta) {
+          const key = STORAGE.attempt(meta);
+          localStorage.removeItem(key);
+          if (window.toeicSync) window.toeicSync.deleteKey(key);
+        }
         renderOverview();
       }
     });
 
     els.clearHistoryBtn.addEventListener('click', () => {
       localStorage.removeItem(STORAGE.history);
+      if (window.toeicSync) window.toeicSync.deleteKey(STORAGE.history);
       renderOverview();
     });
 
@@ -1320,6 +1528,7 @@
           for (const [k, v] of Object.entries(parsed.data)) {
             if (k.startsWith('toeic_') && typeof v === 'string') {
               localStorage.setItem(k, v);
+              if (window.toeicSync) window.toeicSync.pushKey(k, v, { immediate: true });
             }
           }
           renderOverview();
@@ -1332,6 +1541,14 @@
     });
 
     // Audio controls
+    els.audioPrevBtn.addEventListener('click', () => {
+      loadAudioTrack(state.audioTrackIndex - 1, !els.audioEl.paused, true);
+    });
+
+    els.audioNextBtn.addEventListener('click', () => {
+      loadAudioTrack(state.audioTrackIndex + 1, !els.audioEl.paused, true);
+    });
+
     els.audioPlayBtn.addEventListener('click', () => {
       if (els.audioEl.paused) {
         els.audioEl.play().catch(() => {});
@@ -1362,10 +1579,22 @@
 
     els.audioEl.addEventListener('play', () => {
       els.audioPlayBtn.textContent = 'Pause';
+      updateAudioPlayButtons();
     });
 
     els.audioEl.addEventListener('pause', () => {
       els.audioPlayBtn.textContent = 'Play';
+      updateAudioPlayButtons();
+      if (state.attemptDirtyLocal) {
+        saveAttempt('debounced');
+      }
+    });
+
+    els.audioEl.addEventListener('ended', () => {
+      const testData = state.activeTestKey ? state.testCache.get(state.activeTestKey) : null;
+      if (isMultiTrack(testData) && state.audioTrackIndex + 1 < testData.audio_tracks.length) {
+        loadAudioTrack(state.audioTrackIndex + 1, true, true);
+      }
     });
 
     els.audioEl.addEventListener('loadedmetadata', () => {
@@ -1386,7 +1615,7 @@
       if (state.attempt && now - state.lastAudioSave > 1500) {
         state.lastAudioSave = now;
         state.attempt.audioTime = cur;
-        saveAttempt();
+        saveAttempt('local');
       }
     });
   }
@@ -1397,31 +1626,98 @@
 
     const res = await fetch('extracted/index.json');
     const catalog = await res.json();
-    state.index = catalog.tests || [];
+    state.books = catalog.books || [
+      { id: 'hackers-3', title: 'Hackers TOEIC 3' },
+      { id: 'ets-2026', title: 'ETS TOEIC 2026' },
+    ];
+    state.index = (catalog.tests || []).map((t) => ({
+      ...t,
+      book: t.book || 'hackers-3',
+      id: t.id || `hackers-3-test-${String(t.test_id).padStart(2, '0')}`,
+      base_dir: t.base_dir || `extracted/test-${String(t.test_id).padStart(2, '0')}`,
+    }));
 
-    for (const t of state.index) {
-      const opt = document.createElement('option');
-      opt.value = String(t.test_id);
-      opt.textContent = `Test ${String(t.test_id).padStart(2, '0')}${t.complete ? '' : ' (Partial)'}`;
-      els.testSelect.appendChild(opt);
+    for (const book of state.books) {
+      const bookTests = state.index.filter((t) => t.book === book.id);
+      if (bookTests.length === 0) continue;
+      const group = document.createElement('optgroup');
+      group.label = book.title;
+      for (const t of bookTests) {
+        const opt = document.createElement('option');
+        opt.value = t.id;
+        opt.textContent = `Test ${String(t.test_id).padStart(2, '0')}${t.complete ? '' : ' (Partial)'}`;
+        group.appendChild(opt);
+      }
+      els.testSelect.appendChild(group);
     }
 
     const prefs = readJsonStorage(STORAGE.active, null);
     if (prefs) {
+      state.activeBook = prefs.activeBook || 'all';
       state.mode = prefs.mode || 'official';
       state.showScript = Boolean(prefs.showScript);
       state.blindListening = Boolean(prefs.blindListening);
       els.modeSelect.value = state.mode;
       els.scriptToggle.checked = state.showScript;
       els.blindToggle.checked = state.blindListening;
-      if (prefs.activeTestId) {
-        await openTest(prefs.activeTestId, prefs.activePart || 1);
+      const savedKey = normalizeTestKey(prefs.activeTestKey || prefs.activeTestId);
+      if (savedKey) {
+        await openTest(savedKey, prefs.activePart || 1);
+        catalogReady = true;
+        attachCloudSync();
         return;
       }
     }
 
-    renderOverview();
+    renderOverview(false);
+    catalogReady = true;
+    attachCloudSync();
   }
+
+  function refreshFromStorage() {
+    if (state.activeTestKey) {
+      const meta = getTestMeta(state.activeTestKey);
+      if (!meta) return;
+      state.attempt = readJsonStorage(STORAGE.attempt(meta), defaultAttempt());
+      state.attempt.eliminated = state.attempt.eliminated || {};
+      state.audioTrackIndex = Number.isFinite(state.attempt.audioTrackIndex) ? state.attempt.audioTrackIndex : 0;
+      state.scripts = readJsonStorage(STORAGE.scripts(meta), {});
+      state.reviewMode = Boolean(state.attempt.submitted);
+      state.attemptDirtyLocal = false;
+      updateAnsweredBadge();
+      updateTimerDisplay();
+      renderPalette();
+      renderActivePart();
+      return;
+    }
+    const prefs = readJsonStorage(STORAGE.active, null);
+    if (prefs && prefs.activeBook) {
+      state.activeBook = prefs.activeBook;
+    }
+    renderOverview(false);
+  }
+
+  let catalogReady = false;
+  let syncAttached = false;
+  function attachCloudSync() {
+    if (!catalogReady || syncAttached || !window.toeicSync) return;
+    syncAttached = true;
+    window.toeicSync.onHydrated(() => {
+      refreshFromStorage();
+    });
+    window.toeicSync.registerFlushSnapshot(() => {
+      if (!state.attemptDirtyLocal || !state.activeTestKey || !state.attempt) return null;
+      const meta = getTestMeta(state.activeTestKey);
+      if (!meta) return null;
+      state.attemptDirtyLocal = false;
+      return {
+        key: STORAGE.attempt(meta),
+        value: JSON.stringify(state.attempt),
+      };
+    });
+  }
+
+  window.addEventListener('toeic:sync-ready', attachCloudSync);
 
   init();
 })();

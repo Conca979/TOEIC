@@ -1,0 +1,18 @@
+rules_version = '2';
+
+// Each signed-in user may only read and write their own progress documents
+// under users/{uid}/progress/{key}. Everything else is denied.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/progress/{key} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && key.matches('toeic_[A-Za-z0-9_-]+')
+        && request.resource.data.keys().hasOnly(['value', 'updatedAt'])
+        && request.resource.data.value is string
+        && request.resource.data.value.size() <= 500000
+        && request.resource.data.updatedAt is number;
+    }
+  }
+}

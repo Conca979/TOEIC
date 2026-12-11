@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hackers TOEIC 3 — Interactive Practice & Official Scoring</title>
+  <title>TOEIC Practice &amp; Official Exam Simulator</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231769e0'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-size='18' font-weight='700' fill='%23fff'%3ET%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -11,7 +11,7 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-group">
-        <button type="button" id="home-btn" class="brand-btn">Hackers TOEIC 3</button>
+        <button type="button" id="home-btn" class="brand-btn">TOEIC Practice</button>
         <label class="sr-only" for="test-select">Select Test</label>
         <select id="test-select" class="select-control" aria-label="Select Test">
           <option value="overview">All Tests (Overview)</option>
@@ -22,13 +22,13 @@
         <div class="control-group">
           <label class="sr-only" for="mode-select">Exam Mode</label>
           <select id="mode-select" class="select-control" aria-label="Exam Mode">
-            <option value="official">Official Timed (45m L + 75m R)</option>
+            <option value="official">Official Timed (50m L + 75m R)</option>
             <option value="practice">Practice (Untimed)</option>
           </select>
 
           <div class="timer-pill" aria-live="off">
             <span id="timer-section" class="timer-section">Listening</span>
-            <span id="timer-display" class="timer-value">45:00</span>
+            <span id="timer-display" class="timer-value">50:00</span>
             <button type="button" id="timer-toggle-btn" class="btn btn-subtle btn-xs" hidden>Pause</button>
           </div>
         </div>
@@ -45,6 +45,16 @@
           <button type="button" id="submit-btn" class="btn btn-primary">Submit &amp; Score</button>
           <button type="button" id="reset-btn" class="btn btn-outline">Reset</button>
         </div>
+      </div>
+
+      <div id="auth-controls" class="auth-controls" hidden>
+        <button type="button" id="auth-signin-btn" class="btn btn-outline btn-sm">Sign in with Google</button>
+        <div id="auth-user-group" class="auth-user-group" hidden>
+          <span id="auth-user-name" class="auth-user-name"></span>
+          <span id="auth-sync-status" class="sync-status" aria-live="off"></span>
+          <button type="button" id="auth-signout-btn" class="btn btn-outline btn-sm">Sign out</button>
+        </div>
+        <span id="auth-live-status" class="sr-only" role="status" aria-live="polite"></span>
       </div>
     </div>
 
@@ -83,8 +93,8 @@
         <div>
           <h1 id="overview-heading">TOEIC Practice &amp; Official Exam Simulator</h1>
           <p class="muted-text">
-            10 full-length Hackers TOEIC 3 tests with official 45-minute Listening + 75-minute Reading countdowns,
-            scaled 10–990 scoring, interactive Listening script &amp; transcript notes, and local browser persistence.
+            20 full-length TOEIC tests across Hackers TOEIC 3 (10 tests) and ETS TOEIC 2026 (10 tests) with
+            official 50-minute Listening + 75-minute Reading countdowns, scaled 10–990 scoring, interactive scripts, and local browser persistence.
           </p>
         </div>
         <div class="hero-actions">
@@ -94,6 +104,12 @@
             <input id="import-input" type="file" accept="application/json" hidden>
           </label>
         </div>
+      </div>
+
+      <div id="book-tabs" class="book-tabs" role="group" aria-label="Filter tests by book">
+        <button type="button" class="book-tab-btn" data-book="all" aria-pressed="true">All Books (20)</button>
+        <button type="button" class="book-tab-btn" data-book="hackers-3" aria-pressed="false">Hackers TOEIC 3 (10)</button>
+        <button type="button" class="book-tab-btn" data-book="ets-2026" aria-pressed="false">ETS TOEIC 2026 (10)</button>
       </div>
 
       <div id="test-grid" class="test-grid"></div>
@@ -163,9 +179,11 @@
       </div>
 
       <div class="audio-controls">
+        <button type="button" id="audio-prev-btn" class="btn btn-outline btn-sm" hidden>Prev</button>
         <button type="button" id="audio-back-btn" class="btn btn-outline btn-sm">-5s</button>
         <button type="button" id="audio-play-btn" class="btn btn-primary btn-sm">Play</button>
         <button type="button" id="audio-fwd-btn" class="btn btn-outline btn-sm">+5s</button>
+        <button type="button" id="audio-next-btn" class="btn btn-outline btn-sm" hidden>Next</button>
         <input id="audio-seek" class="audio-seek" type="range" min="0" max="100" value="0" step="0.5" aria-label="Audio Seek">
         <label class="sr-only" for="audio-rate">Playback Speed</label>
         <select id="audio-rate" class="select-control select-sm" aria-label="Playback Speed">
@@ -220,6 +238,7 @@
     </div>
   </dialog>
 
+  <script type="module" src="sync.js"></script>
   <script src="app.js" defer></script>
 </body>
 </html>

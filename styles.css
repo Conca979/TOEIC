@@ -148,6 +148,62 @@ input:focus-visible {
   gap: 0.5rem;
 }
 
+.auth-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: safe center;
+  gap: 0.5rem;
+}
+
+.auth-user-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: safe center;
+  gap: 0.45rem;
+}
+
+.auth-user-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-main);
+  max-inline-size: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sync-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding-block: 0.15rem;
+  padding-inline: 0.45rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  color: var(--text-muted);
+}
+
+.sync-status:empty {
+  display: none;
+}
+
+.sync-status.is-synced {
+  color: var(--success-color);
+  background: var(--success-soft);
+  border-color: #bbf7d0;
+}
+
+.sync-status.is-pending {
+  color: var(--warn-color);
+  background: var(--warn-soft);
+  border-color: #fde68a;
+}
+
+.sync-status.is-error {
+  color: var(--danger-color);
+  background: var(--danger-soft);
+  border-color: #fecaca;
+}
+
 .select-control {
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
@@ -429,6 +485,62 @@ html.no-native-switch input[type="checkbox"][switch]:checked::before {
   gap: 0.5rem;
 }
 
+.book-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-end: 1rem;
+}
+
+.book-tab-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
+  padding-block: 0.4rem;
+  padding-inline: 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.book-tab-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.book-tab-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.book-tab-btn[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.5rem -1px;
+  border-block-end: 2px solid var(--accent-color);
+}
+
+.book-badge {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+}
+
+.book-badge.is-ets {
+  background: var(--accent-soft);
+  color: var(--accent-color);
+}
+
+.audio-track-btn.is-playing {
+  background: var(--accent-soft);
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
 .test-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -696,8 +808,13 @@ html.no-native-switch input[type="checkbox"][switch]:checked::before {
 }
 
 @media (min-width: 768px) {
+  .split-pane.has-left > .passage-pane {
+    position: sticky;
+    inset-block-start: calc(var(--header-height, 155px) + 12px);
+  }
+
   .passage-pane.is-scrollable {
-    max-block-size: 72dvh;
+    max-block-size: calc(100dvh - var(--header-height, 155px) - 24px);
     overflow-y: auto;
     scrollbar-gutter: stable;
     overscroll-behavior: contain;
