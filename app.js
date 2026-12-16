@@ -1047,6 +1047,7 @@
       const cards = testData.reading.part6
         .filter((g) => g.questions.some(shouldShowQuestion))
         .map((g) => {
+          const paneKey = `${state.activeTestKey}-p6-${g.questions[0]?.number ?? ''}`;
           const passageHtml = isMissing(g.passage)
             ? `<div class="missing-box">${escapeHtml(g.passage)}</div>`
             : `<div class="passage-box"><div class="passage-body">${formatPassageContent(g.passage)}</div></div>`;
@@ -1064,7 +1065,7 @@
             <article class="group-card">
               <div class="group-directions"><span>${escapeHtml(g.directions)}</span></div>
               <div class="split-pane has-left">
-                <div class="passage-pane is-scrollable">${passageHtml}</div>
+                <div class="passage-pane is-scrollable" data-passage-key="${escapeHtml(paneKey)}">${passageHtml}</div>
                 <div class="questions-pane">${qsHtml}</div>
               </div>
             </article>
@@ -1075,6 +1076,7 @@
       const cards = testData.reading.part7
         .filter((g) => g.questions.some(shouldShowQuestion))
         .map((g) => {
+          const paneKey = `${state.activeTestKey}-p7-${g.questions[0]?.number ?? ''}`;
           const passagesHtml = g.passages
             .map((p) => `
               <div class="passage-box">
@@ -1100,7 +1102,7 @@
             <article class="group-card">
               <div class="group-directions"><span>${escapeHtml(g.directions)}</span></div>
               <div class="split-pane has-left">
-                <div class="passage-pane is-scrollable">${passagesHtml}</div>
+                <div class="passage-pane is-scrollable" data-passage-key="${escapeHtml(paneKey)}">${passagesHtml}</div>
                 <div class="questions-pane">${qsHtml}</div>
               </div>
             </article>
@@ -1113,7 +1115,42 @@
       html = `<div class="question-card"><p class="muted-text" style="margin:0;">No questions in Part ${state.activePart} match the current filter (${escapeHtml(state.filter)}).</p></div>`;
     }
 
+    const savedPaneScroll = new Map();
+    for (const pane of els.questionsContainer.querySelectorAll('.passage-pane.is-scrollable[data-passage-key]')) {
+      if (pane.scrollTop > 0) {
+        savedPaneScroll.set(pane.dataset.passageKey, pane.scrollTop);
+      }
+    }
+
+    let focusSelector = null;
+    const activeEl = document.activeElement;
+    if (activeEl && els.questionsContainer.contains(activeEl)) {
+      if (activeEl.dataset.opt && activeEl.dataset.q) {
+        focusSelector = `[data-q="${CSS.escape(activeEl.dataset.q)}"][data-opt="${CSS.escape(activeEl.dataset.opt)}"]`;
+      } else if (activeEl.dataset.strikeOpt && activeEl.dataset.strikeQ) {
+        focusSelector = `[data-strike-q="${CSS.escape(activeEl.dataset.strikeQ)}"][data-strike-opt="${CSS.escape(activeEl.dataset.strikeOpt)}"]`;
+      } else if (activeEl.dataset.flag) {
+        focusSelector = `[data-flag="${CSS.escape(activeEl.dataset.flag)}"]`;
+      } else if (activeEl.dataset.toggleExplain) {
+        focusSelector = `[data-toggle-explain="${CSS.escape(activeEl.dataset.toggleExplain)}"]`;
+      } else if (activeEl.dataset.toggleScript) {
+        focusSelector = `[data-toggle-script="${CSS.escape(activeEl.dataset.toggleScript)}"]`;
+      }
+    }
+
     els.questionsContainer.innerHTML = html;
+
+    if (savedPaneScroll.size > 0) {
+      for (const pane of els.questionsContainer.querySelectorAll('.passage-pane.is-scrollable[data-passage-key]')) {
+        const top = savedPaneScroll.get(pane.dataset.passageKey);
+        if (top !== undefined) pane.scrollTop = top;
+      }
+    }
+
+    if (focusSelector) {
+      const nextFocus = els.questionsContainer.querySelector(focusSelector);
+      if (nextFocus) nextFocus.focus({ preventScroll: true });
+    }
 
     const bannerBtn = document.getElementById('open-score-banner-btn');
     if (bannerBtn) {
