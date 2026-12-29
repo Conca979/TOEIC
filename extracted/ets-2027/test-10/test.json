@@ -1371,7 +1371,7 @@
           "D": "functionless"
         },
         "answer": "A",
-        "explanation": "The sentence requires a singular noun to follow 'One'. 'Function' fits grammatically and contextually."
+        "explanation": "A singular noun is required after 'One' as the subject before 'is.' 'Function' (role/duty) fits grammatically and logically."
       },
       {
         "number": 102,
@@ -1383,7 +1383,7 @@
           "D": "while"
         },
         "answer": "A",
-        "explanation": "A conjunction is needed to connect the two clauses. 'Once' indicates that the promotion happened after the training was completed."
+        "explanation": "The subordinating conjunction 'once' (as soon as / after) properly connects the promotion with the completed action 'she had completed her training.'"
       },
       {
         "number": 103,
@@ -1395,7 +1395,7 @@
           "D": "activates"
         },
         "answer": "B",
-        "explanation": "An adverb is required to modify the verb 'recruiting'. 'Actively' is the correct adverb form."
+        "explanation": "An adverb is needed between 'is' and the present participle 'recruiting' to modify the verb. 'Actively' is the correct form."
       },
       {
         "number": 104,
@@ -1407,7 +1407,7 @@
           "D": "allowance"
         },
         "answer": "C",
-        "explanation": "The sentence uses the passive voice ('are allowed'), requiring the past participle form of the verb."
+        "explanation": "The passive voice construction 'are _______ with a department manager's signature' requires the past participle 'allowed' (permitted)."
       },
       {
         "number": 105,
@@ -1419,7 +1419,7 @@
           "D": "free"
         },
         "answer": "D",
-        "explanation": "An adjective is needed to describe the trial. 'Free' makes the most sense in the context of a promotional offer."
+        "explanation": "'Free' fits the promotional context of offering customers a complimentary 90-day trial with a television purchase."
       },
       {
         "number": 106,
@@ -1431,7 +1431,7 @@
           "D": "theirs"
         },
         "answer": "A",
-        "explanation": "A subject pronoun is needed for the second clause to refer back to 'gala events'. 'They' is the correct subject pronoun."
+        "explanation": "The main clause needs a subject pronoun before the verb 'attracted' referring back to 'this year's gala events.' 'They' is correct."
       },
       {
         "number": 107,
@@ -1443,7 +1443,7 @@
           "D": "selected"
         },
         "answer": "D",
-        "explanation": "The sentence requires a main verb in the past tense to match 'turned out'. 'Selected' is the correct past tense verb."
+        "explanation": "A finite verb is required for the singular collective subject 'The hiring team,' and the simple past 'selected' matches 'turned out.'"
       },
       {
         "number": 108,
@@ -1455,7 +1455,7 @@
           "D": "challenges"
         },
         "answer": "B",
-        "explanation": "The singular subject 'level' requires a singular verb. 'Varies' correctly describes how spending differs between counties."
+        "explanation": "'Varies from county to county' expresses that spending levels differ across counties and agrees with the singular subject 'The level of spending.'"
       },
       {
         "number": 109,
@@ -1467,7 +1467,7 @@
           "D": "hence"
         },
         "answer": "A",
-        "explanation": "The phrase 'in order to' is used before a base verb ('capture') to express purpose."
+        "explanation": "Followed by the base verb 'capture,' 'in order to' expresses the purpose for adding floor-to-ceiling windows."
       },
       {
         "number": 110,
@@ -1479,7 +1479,7 @@
           "D": "slowed"
         },
         "answer": "B",
-        "explanation": "An adverb is needed to modify the verb 'proceeding'. 'Slowly' is the correct adverb form."
+        "explanation": "An adverb is needed to modify the verb phrase 'are proceeding.' 'Slowly' fits grammatically and contrasts logically with 'but should be finalized by the end of the year.'"
       },
       {
         "number": 111,
@@ -1491,7 +1491,7 @@
           "D": "without"
         },
         "answer": "D",
-        "explanation": "The preposition 'without' correctly indicates that entering the water is prohibited if a lifeguard is not present."
+        "explanation": "'Without a lifeguard on duty' logically completes the safety rule prohibiting people from entering the water when no lifeguard is present."
       },
       {
         "number": 112,
@@ -1503,7 +1503,7 @@
           "D": "competitively"
         },
         "answer": "B",
-        "explanation": "An adjective is needed to modify the noun 'edge'. 'Competitive edge' is a common business collocation."
+        "explanation": "An adjective is needed before the noun 'edge' to form the standard business collocation 'competitive edge.'"
       },
       {
         "number": 113,
@@ -1515,7 +1515,7 @@
           "D": "in effect"
         },
         "answer": "A",
-        "explanation": "A preposition is needed before the noun phrase 'the rain and windy conditions'. 'Despite' correctly shows contrast."
+        "explanation": "'Despite' is a preposition of contrast properly followed by the noun phrase 'the rain and windy conditions,' whereas 'although' and 'so that' require a clause."
       },
       {
         "number": 114,
@@ -1527,7 +1527,7 @@
           "D": "creation"
         },
         "answer": "C",
-        "explanation": "An adjective is required to modify the noun 'options'. 'Creative' is the correct adjective form."
+        "explanation": "An adjective is needed to modify the noun 'options.' 'Creative' parallels 'unique and tasty.'"
       },
       {
         "number": 115,
@@ -1539,19 +1539,19 @@
           "D": "eventually"
         },
         "answer": "A",
-        "explanation": "An adverb is needed to describe how the firm will operate. 'Independently' contrasts logically with 'merge with a competitor'."
+        "explanation": "'Operate independently' directly contrasts with 'rather than merge with a competitor.'"
       },
       {
         "number": 116,
         "question": "Mr. Antoni is usually in the office on most weekdays, _______ Wednesdays, when he works from home.",
         "options": {
-          "A": "except",
+          "A": "except for",
           "B": "yet",
           "C": "unless",
           "D": "along with"
         },
         "answer": "A",
-        "explanation": "The preposition 'except' is used to indicate an exclusion from 'most weekdays'."
+        "explanation": "'Except for' introduces the weekday exception ('Wednesdays') when Mr. Antoni works from home instead of coming to the office."
       },
       {
         "number": 117,
@@ -1563,7 +1563,7 @@
           "D": "very"
         },
         "answer": "C",
-        "explanation": "An adverb of time is needed to indicate when the action will happen. 'Soon' fits the future context of 'going to be displayed'."
+        "explanation": "The time adverb 'soon' naturally modifies 'is going to be displayed' to indicate an upcoming nationwide rollout."
       },
       {
         "number": 118,
@@ -1575,7 +1575,7 @@
           "D": "organizers"
         },
         "answer": "D",
-        "explanation": "A plural noun is needed as the subject for the plural verb 'plan'. 'Organizers' fits grammatically and contextually."
+        "explanation": "The plural verb 'plan' requires a plural subject noun. 'Organizers' forms the compound subject 'The journalism conference organizers.'"
       },
       {
         "number": 119,
@@ -1587,7 +1587,7 @@
           "D": "controlled"
         },
         "answer": "B",
-        "explanation": "The passive construction 'is expected to' correctly expresses that it is the director's responsibility to ensure consistency."
+        "explanation": "'Is expected to ensure' is the standard phrasing used to describe a director's job responsibility."
       },
       {
         "number": 120,
@@ -1599,7 +1599,7 @@
           "D": "ones"
         },
         "answer": "C",
-        "explanation": "The pronoun 'which' is used to indicate a choice between a specific, limited number of options (the top two candidates)."
+        "explanation": "'Which of the top two candidates' uses the interrogative pronoun 'which' to express a choice from a limited, defined group."
       },
       {
         "number": 121,
@@ -1611,7 +1611,7 @@
           "D": "By"
         },
         "answer": "B",
-        "explanation": "The preposition 'Before' correctly indicates that securing materials must happen prior to leaving."
+        "explanation": "'Before leaving for the day' logically instructs employees to lock up confidential materials prior to going home."
       },
       {
         "number": 122,
@@ -1623,7 +1623,7 @@
           "D": "anything"
         },
         "answer": "D",
-        "explanation": "The indefinite pronoun 'anything' is used in conditional clauses to refer to any possible issue."
+        "explanation": "The indefinite pronoun 'anything' fits in this conditional clause to refer to any unspecified issue affecting navigation."
       },
       {
         "number": 123,
@@ -1635,7 +1635,7 @@
           "D": "along"
         },
         "answer": "C",
-        "explanation": "The preposition 'including' is used to introduce examples of the 'range of services' mentioned."
+        "explanation": "'Including' introduces the list of specific examples illustrating the 'range of services.'"
       },
       {
         "number": 124,
@@ -1647,7 +1647,7 @@
           "D": "streamlined"
         },
         "answer": "C",
-        "explanation": "An infinitive phrase ('to streamline') is required to express the purpose of using the venture capital."
+        "explanation": "The structure 'use [something] to [verb]' expresses purpose and requires the infinitive 'to streamline.'"
       },
       {
         "number": 125,
@@ -1659,7 +1659,7 @@
           "D": "rely"
         },
         "answer": "B",
-        "explanation": "The verb 'signal' correctly describes the purpose of the beep sound, which is to indicate or communicate a status."
+        "explanation": "'Signal that it has reached the desired temperature' means indicate or notify with a beep sound."
       },
       {
         "number": 126,
@@ -1671,7 +1671,7 @@
           "D": "loan"
         },
         "answer": "B",
-        "explanation": "The noun 'fit' is commonly used in HR contexts to describe how well a candidate matches a position's requirements."
+        "explanation": "As a noun, 'fit' means suitability or match, as in 'a job candidate's fit for a given position.'"
       },
       {
         "number": 127,
@@ -1683,7 +1683,7 @@
           "D": "convened"
         },
         "answer": "C",
-        "explanation": "The verb 'recommended' is followed by a 'that' clause with a subjunctive verb ('be invited'), which fits the sentence structure."
+        "explanation": "The subjunctive clause 'that several applicants be invited' follows a verb of recommendation; 'recommended' fits grammatically and semantically."
       },
       {
         "number": 128,
@@ -1695,7 +1695,7 @@
           "D": "these"
         },
         "answer": "B",
-        "explanation": "The relative pronoun 'that' is needed to introduce the relative clause modifying 'any problems'."
+        "explanation": "The relative pronoun 'that' refers back to 'any problems' and acts as the subject of the relative clause 'may arise in carrying out the project.'"
       },
       {
         "number": 129,
@@ -1707,7 +1707,7 @@
           "D": "presenter"
         },
         "answer": "C",
-        "explanation": "The noun 'initiative' refers to a new plan or process, which fits the context of implementing flexible scheduling."
+        "explanation": "'Initiative' (a new program or plan) collocates naturally with 'implement' to describe a flexible scheduling program."
       },
       {
         "number": 130,
@@ -1719,14 +1719,14 @@
           "D": "undetermined"
         },
         "answer": "C",
-        "explanation": "The adjective 'inaccessible' correctly describes an area that cannot be entered without the proper authorization (a guest pass)."
+        "explanation": "'Inaccessible to visitors without a valid guest pass' logically states that unauthorized visitors cannot enter the fourth-floor executive offices."
       }
     ],
     "part6": [
       {
         "group_id": "q131-134",
         "directions": "Questions 131-134 refer to the following e-mail.",
-        "passage": "**To:** Luka Griffiths <lukagriffiths@saffronmail.ca>\n**From:** Vistamore Events <events@vistamore.ca>\n**Date:** 4 May\n**Subject:** Confirmation of order 589113\n\nDear Customer,\n\nThank you for purchasing a ticket to the Calgary Jazz Quartet concert on 5 June. Since you chose the mobile ticket option, you will not receive a [131] ticket in the mail. To [132] your mobile ticket, download the Vistamore Events app to your mobile phone, and then log in using the user ID and password associated with your Vistamore account and select My Tickets. [133], tap the name of the event to view your ticket. [134] You will need to show your ticket on your phone when entering the concert venue. Enjoy the show!\n\nJane Lipinski\nSales Representative\nVistamore Events",
+        "passage": "**To:** Luka Griffiths <lukagriffiths@saffronmail.ca>\n**From:** Vistamore Events <events@vistamore.ca>\n**Date:** 4 May\n**Subject:** Confirmation of order 589113\n\nDear Customer,\n\nThank you for purchasing a ticket to the Calgary Jazz Quartet concert on 5 June. Since you chose the mobile ticket option, you will not receive a [131] ticket in the mail. To [132] your mobile ticket, download the Vistamore Events app to your mobile phone, and then log in using the user ID and password associated with your Vistamore account and select My Tickets. [133], tap the name of the event to view your ticket. [134]. You will need to show your ticket on your phone when entering the concert venue. Enjoy the show!\n\nRegards,\n\nJane Lipinski\nSales Representative\nVistamore Events",
         "questions": [
           {
             "number": 131,
@@ -1738,7 +1738,7 @@
               "D": "printer"
             },
             "answer": "B",
-            "explanation": "The adjective 'printed' correctly modifies 'ticket' to contrast with the 'mobile ticket option' mentioned earlier."
+            "explanation": "The past participle adjective 'printed' modifies 'ticket' ('a printed ticket in the mail'), contrasting with the mobile ticket option."
           },
           {
             "number": 132,
@@ -1749,8 +1749,8 @@
               "C": "reimburse",
               "D": "encounter"
             },
-            "answer": "A",
-            "explanation": "The verb 'access' fits the context of retrieving or opening a mobile ticket on a phone."
+            "explanation": "'To access your mobile ticket' accurately introduces the instructions for downloading the app and logging in to view the ticket.",
+            "answer": "A"
           },
           {
             "number": 133,
@@ -1762,7 +1762,7 @@
               "D": "Finally"
             },
             "answer": "D",
-            "explanation": "'Finally' is the appropriate transition word to introduce the last step in the sequence of instructions."
+            "explanation": "'Finally' marks the last step in the ordered instructions after downloading the app, logging in, and selecting My Tickets."
           },
           {
             "number": 134,
@@ -1774,14 +1774,14 @@
               "D": "Many performances can be viewed on our Web site."
             },
             "answer": "B",
-            "explanation": "This sentence logically follows the instruction to 'view your ticket', as it describes what information will be visible on the ticket."
+            "explanation": "This sentence logically follows 'tap the name of the event to view your ticket' by describing the details shown on the mobile ticket before stating you must show it at the venue."
           }
         ]
       },
       {
         "group_id": "q135-138",
         "directions": "Questions 135-138 refer to the following press release.",
-        "passage": "**FOR IMMEDIATE RELEASE**\n\nCONTACT: Grace Choi, gchoi@bountymarseafood.com\n\nMILLPORT (June 12)—Bountymar Seafood restaurant chain celebrates the recent [135] of a restaurant at 2167 Fairview Avenue in downtown Millport. It just opened its doors to the public last Saturday as the first Bountymar Seafood restaurant [136] on the Gulf of Mexico coastline. And to ensure a strong start, company executives arranged for veteran chef Matthew Loomis to head up this new venture. [137] \"There is no reason we can't be successful. Customers will find our dining room's stunning bay views to be unforgettable. It's up to me to provide them with an equally [138] culinary experience,\" says Loomis.",
+        "passage": "FOR IMMEDIATE RELEASE\n\nCONTACT: Grace Choi, gchoi@bountymarseafood.com\n\nMILLPORT (June 12)—Bountymar Seafood restaurant chain celebrates the recent [135] of a restaurant at 2167 Fairview Avenue in downtown Millport. It just opened its doors to the public last Saturday as the first Bountymar Seafood restaurant [136] on the Gulf of Mexico coastline. And to ensure a strong start, company executives arranged for veteran chef Matthew Loomis to head up this new venture. [137]. \"There is no reason we can't be successful. Customers will find our dining room's stunning bay views to be unforgettable. It's up to me to provide them with an equally [138] culinary experience,\" says Loomis.",
         "questions": [
           {
             "number": 135,
@@ -1793,7 +1793,7 @@
               "D": "closure"
             },
             "answer": "A",
-            "explanation": "The word 'launch' fits the context of a restaurant that 'just opened its doors to the public'."
+            "explanation": "The following sentence states 'It just opened its doors to the public last Saturday,' confirming that 'launch' is the correct noun."
           },
           {
             "number": 136,
@@ -1805,7 +1805,7 @@
               "D": "to be located"
             },
             "answer": "D",
-            "explanation": "The infinitive phrase 'to be located' correctly modifies 'the first Bountymar Seafood restaurant'."
+            "explanation": "Following 'the first Bountymar Seafood restaurant,' the passive infinitive 'to be located' correctly modifies the noun phrase."
           },
           {
             "number": 137,
@@ -1817,7 +1817,7 @@
               "D": "The chef is eager to take on this challenge."
             },
             "answer": "D",
-            "explanation": "This sentence introduces the chef's positive attitude, which flows perfectly into his quote: 'There is no reason we can't be successful.'"
+            "explanation": "This sentence transitions smoothly from naming chef Matthew Loomis to his enthusiastic quote directly afterward ('There is no reason we can't be successful...')."
           },
           {
             "number": 138,
@@ -1829,14 +1829,14 @@
               "D": "unusual"
             },
             "answer": "C",
-            "explanation": "The chef wants to provide a culinary experience that is 'equally memorable' to the 'unforgettable' bay views."
+            "explanation": "'Equally memorable culinary experience' directly parallels 'stunning bay views to be unforgettable' in the preceding sentence."
           }
         ]
       },
       {
         "group_id": "q139-142",
         "directions": "Questions 139-142 refer to the following e-mail.",
-        "passage": "**To:** Gayle Envers <g.envers_rentals@masowstreetapartments.com>\n**From:** Trinh Vo <trinh.vo@sapphiremail.com>\n**Date:** May 25\n**Subject:** End of lease\n\nDear Ms. Envers,\n\nI am writing to give a four-week [139] that I will be ending my lease at Masow Street Apartments on June 30. I [140] my belongings from the apartment by 5:00 P.M. that day.\n\n[141] The hallways and lobby are always clean, and the grounds and green spaces are well-maintained and attractive. [142], I have always found the staff to be helpful and friendly. I will miss their professionalism.\n\nSincerely, Trinh Vo, Apartment 8C",
+        "passage": "**To:** Gayle Envers <g.envers_rentals@masowstreetapartments.com>\n**From:** Trinh Vo <trinh.vo@sapphiremail.com>\n**Date:** May 25\n**Subject:** End of lease\n\nDear Ms. Envers,\n\nI am writing to give a four-week [139] that I will be ending my lease at Masow Street Apartments on June 30. I [140] my belongings from the apartment by 5:00 P.M. that day.\n\n[141]. The hallways and lobby are always clean, and the grounds and green spaces are well-maintained and attractive. [142], I have always found the staff to be helpful and friendly. I will miss their professionalism.\n\nSincerely,\n\nTrinh Vo\nApartment 8C",
         "questions": [
           {
             "number": 139,
@@ -1848,7 +1848,7 @@
               "D": "notice"
             },
             "answer": "D",
-            "explanation": "The phrase 'give a four-week notice' is the standard expression used when informing a landlord about ending a lease."
+            "explanation": "'Give a four-week notice' is the standard expression for informing a landlord in advance of ending a lease."
           },
           {
             "number": 140,
@@ -1860,7 +1860,7 @@
               "D": "will have removed"
             },
             "answer": "D",
-            "explanation": "The future perfect tense 'will have removed' is required here because the action will be completed before a specific time in the future ('by 5:00 P.M. that day')."
+            "explanation": "With the future deadline 'by 5:00 P.M. that day' (June 30), the future perfect 'will have removed' indicates an action completed before that time."
           },
           {
             "number": 141,
@@ -1872,7 +1872,7 @@
               "D": "Moving is a stressful process for most people."
             },
             "answer": "B",
-            "explanation": "This sentence sets a positive tone that matches the following compliments about the clean hallways, attractive grounds, and friendly staff."
+            "explanation": "This topic sentence directly introduces the positive comments that follow about the clean hallways, lobby, grounds, and helpful staff."
           },
           {
             "number": 142,
@@ -1884,14 +1884,14 @@
               "D": "However"
             },
             "answer": "A",
-            "explanation": "'In addition' is the correct transition to add another positive point (helpful staff) to the previous positive points (clean facilities)."
+            "explanation": "'In addition' adds a further positive point about the helpful and friendly staff to the preceding praise of the building and grounds."
           }
         ]
       },
       {
         "group_id": "q143-146",
         "directions": "Questions 143-146 refer to the following notice.",
-        "passage": "**North City H-02 Bus Route Change**\n\nBeginning immediately, the H-02 city bus will be making an additional stop. The bus will [143] stop at the Megan Shopping Center downtown. The new route [144] designed to provide easier access to shoppers and employees traveling to and from the city center. [145] It will also help reduce traffic congestion by encouraging the use of public transportation. We hope you will find this addition to our [146] very convenient.\n\n— Posted 4 August",
+        "passage": "North City H-02 Bus Route Change\n\nBeginning immediately, the H-02 city bus will be making an additional stop. The bus will [143] stop at the Megan Shopping Center downtown. The new route [144] designed to provide easier access to shoppers and employees traveling to and from the city center. [145]. It will also help reduce traffic congestion by encouraging the use of public transportation. We hope you will find this addition to our [146] very convenient.\n\n— Posted 4 August",
         "questions": [
           {
             "number": 143,
@@ -1903,7 +1903,7 @@
               "D": "now"
             },
             "answer": "D",
-            "explanation": "The adverb 'now' indicates that the bus will stop at the new location from this point forward ('Beginning immediately')."
+            "explanation": "Following 'Beginning immediately,' 'now' emphasizes that the bus is newly adding a stop at the Megan Shopping Center."
           },
           {
             "number": 144,
@@ -1915,7 +1915,7 @@
               "D": "could have been"
             },
             "answer": "A",
-            "explanation": "The present perfect passive 'has been designed' correctly describes a completed action (the design of the route) that has a present effect."
+            "explanation": "The present perfect passive 'has been designed' describes a completed route design with immediate present relevance ('Beginning immediately')."
           },
           {
             "number": 145,
@@ -1927,7 +1927,7 @@
               "D": "Please sit patiently while you wait for your stop."
             },
             "answer": "B",
-            "explanation": "This sentence provides relevant additional details about the route change being discussed in the paragraph."
+            "explanation": "This sentence clarifies the scope of the route change and provides a clear referent for 'It' in the following sentence ('It will also help reduce traffic congestion...')."
           },
           {
             "number": 146,
@@ -1939,7 +1939,7 @@
               "D": "instructions"
             },
             "answer": "C",
-            "explanation": "The word 'services' correctly refers to the public transportation offerings provided by the city bus system."
+            "explanation": "'This addition to our services' naturally refers to the new stop being added by the public bus service."
           }
         ]
       }
@@ -1966,7 +1966,7 @@
               "D": "The names of people who donated land for a park"
             },
             "answer": "A",
-            "explanation": "The sign states, \"The park covers 310,442 acres of plains, forests, and marshland,\" which indicates the size of the park."
+            "explanation": "The sign states the park's size: \"The park covers 310,442 acres of plains, forests, and marshland.\""
           },
           {
             "number": 148,
@@ -1978,7 +1978,7 @@
               "D": "It is permitted only during the summer."
             },
             "answer": "C",
-            "explanation": "The sign explicitly mentions, \"Camping is permitted in designated areas only.\""
+            "explanation": "The sign explicitly states, \"Camping is permitted in designated areas only.\""
           }
         ]
       },
@@ -1989,7 +1989,7 @@
           {
             "type": "e-mail",
             "title": "E-mail",
-            "content": "| To: | Afaar Singh <asingh@lindenmail.com> |\n| --- | --- |\n| From: | Mi-Sun Ryu <misun.ryu@hardingbank.com> |\n| Date: | August 18 |\n| Subject: | Your loan application |\n\nDear Mr. Singh,\n\nI am writing about your application for a loan to finance the renovation of your automobile salesroom and repair shop. Everything you submitted is fine, but we need additional information about the remodeling.\n\nPlease bring the contractor's itemized estimate for the planned renovations to our meeting on Monday, August 23. Alternatively, you can submit that information on our secure Web site prior to the meeting if you wish.\n\nI would like to stress that everything is looking good for approving your loan. We should be able to finalize the terms during our lunch meeting on Monday.\n\nMi-Sun Ryu, Small Business Loan Officer, Harding Bank"
+            "content": "**To:** Afaar Singh <asingh@lindenmail.com>\n**From:** Mi-Sun Ryu <misun.ryu@hardingbank.com>\n**Date:** August 18\n**Subject:** Your loan application\n\nDear Mr. Singh,\n\nI am writing about your application for a loan to finance the renovation of your automobile salesroom and repair shop. Everything you submitted is fine, but we need additional information about the remodeling.\n\nPlease bring the contractor's itemized estimate for the planned renovations to our meeting on Monday, August 23. Alternatively, you can submit that information on our secure Web site prior to the meeting if you wish.\n\nI would like to stress that everything is looking good for approving your loan. We should be able to finalize the terms during our lunch meeting on Monday.\n\nAll the best,\n\nMi-Sun Ryu\nSmall Business Loan Officer, Harding Bank"
           }
         ],
         "questions": [
@@ -2003,7 +2003,7 @@
               "D": "At a construction company"
             },
             "answer": "A",
-            "explanation": "The e-mail mentions a loan to finance the renovation of \"your automobile salesroom and repair shop,\" indicating he works at a car dealership."
+            "explanation": "Ms. Ryu refers to Mr. Singh's \"automobile salesroom and repair shop,\" indicating he most likely works at a car dealership."
           },
           {
             "number": 150,
@@ -2015,7 +2015,7 @@
               "D": "Reply to an e-mail"
             },
             "answer": "C",
-            "explanation": "The e-mail states, \"we need additional information about the remodeling\" and asks him to bring or submit the contractor's itemized estimate."
+            "explanation": "The e-mail says \"we need additional information about the remodeling\" and asks Mr. Singh to bring or submit \"the contractor's itemized estimate for the planned renovations.\""
           }
         ]
       },
@@ -2040,7 +2040,7 @@
               "D": "Job seekers"
             },
             "answer": "C",
-            "explanation": "The advertisement begins with \"Welcome to the neighborhood!\" which suggests it is aimed at new residents."
+            "explanation": "The advertisement opens with \"Welcome to the neighborhood!\" and advertises home cleaning, targeting new residents in a community."
           },
           {
             "number": 152,
@@ -2052,7 +2052,7 @@
               "D": "Payment plans"
             },
             "answer": "A",
-            "explanation": "The ad states, \"With your initial booking, you will receive 20 percent off your cleaning service,\" which is a discount for first-time customers."
+            "explanation": "The second paragraph states, \"With your initial booking, you will receive 20 percent off your cleaning service.\""
           }
         ]
       },
@@ -2062,8 +2062,8 @@
         "passages": [
           {
             "type": "text-message chain",
-            "title": "",
-            "content": "**Shihoka Kubota [11:21 A.M.]**\nHi, Yasser. I'm afraid that Deng Hoang will have to be out of town all next week.\n\n**Yasser Abdalla [11:22 A.M.]**\nI see. How will that impact us?\n\n**Shihoka Kubota [11:24 A.M.]**\nOne of us needs to be at the Clark Hotel site for a few hours each morning. I plan to do this on Monday, Wednesday, and Friday. On Tuesday and Thursday, I have meetings with other clients that start early in the day.\n\n**Yasser Abdalla [11:25 A.M.]**\nI can take those days.\n\n**Shihoka Kubota [11:26 A.M.]**\nExcellent. For this particular project, we'll need to arrive by 6:30 A.M. Deng told me a construction manager will be on-site to provide updates and monitor progress.\n\n**Yasser Abdalla [11:27 A.M.]**\nArriving at that time will not be a problem.\n\n**Shihoka Kubota [11:27 A.M.]**\nGreat. I appreciate your help."
+            "title": "Text-Message Chain",
+            "content": "**Shihoka Kubota (11:21 A.M.)**\nHi, Yasser. I'm afraid that Deng Hoang will have to be out of town all next week.\n\n**Yasser Abdalla (11:22 A.M.)**\nI see. How will that impact us?\n\n**Shihoka Kubota (11:24 A.M.)**\nOne of us needs to be at the Clark Hotel site for a few hours each morning. I plan to do this on Monday, Wednesday, and Friday. On Tuesday and Thursday, I have meetings with other clients that start early in the day.\n\n**Yasser Abdalla (11:25 A.M.)**\nI can take those days.\n\n**Shihoka Kubota (11:26 A.M.)**\nExcellent. For this particular project, we'll need to arrive by 6:30 A.M. Deng told me a construction manager will be on-site to provide updates and monitor progress.\n\n**Yasser Abdalla (11:27 A.M.)**\nArriving at that time will not be a problem.\n\n**Shihoka Kubota (11:27 A.M.)**\nGreat. I appreciate your help."
           }
         ],
         "questions": [
@@ -2077,7 +2077,7 @@
               "D": "He can drive Ms. Kubota to the Clark Hotel."
             },
             "answer": "B",
-            "explanation": "Ms. Kubota mentions needing someone at the Clark Hotel site on Tuesday and Thursday. Mr. Abdalla's response means he is available to cover the site visits on those days."
+            "explanation": "Ms. Kubota says one of them must be at the Clark Hotel site each morning and she has client meetings on Tuesday and Thursday. Mr. Abdalla's reply \"I can take those days\" means he is available to cover the site on Tuesday and Thursday."
           },
           {
             "number": 154,
@@ -2089,7 +2089,7 @@
               "D": "He is Mr. Abdalla's supervisor."
             },
             "answer": "A",
-            "explanation": "Because Mr. Hoang is out of town, Ms. Kubota and Mr. Abdalla have to cover the Clark Hotel site, which requires arriving by 6:30 A.M. This implies Mr. Hoang usually does this."
+            "explanation": "Because Deng Hoang will be out of town next week, Ms. Kubota and Mr. Abdalla have to cover his duties at the Clark Hotel site, where Ms. Kubota says \"we'll need to arrive by 6:30 A.M.\" based on what Deng told her."
           }
         ]
       },
@@ -2098,9 +2098,9 @@
         "directions": "Questions 155-157 refer to the following Web page.",
         "passages": [
           {
-            "type": "Web page",
-            "title": "https://www.gallowayuniversity.bm/announcements",
-            "content": "Announcements Programmes About Calendar\n\nAre you working toward a career in finance? Would you prefer to work nationally or internationally upon graduation? To help you make an informed decision based on your career prospects, Galloway University is hosting its Financial Services Career Expo (FSCE) on Thursday, 12 March, from 9:00 A.M. to 2:00 P.M. in the grand court of the Ferringer Building.\n\nRepresentatives from local and international companies and various government agencies will be available to engage with participants and discuss potential job opportunities. Summer jobs and full-time permanent positions are available.\n\nFor more information and to register for this event at no charge, please visit www.gallowayuniversity.bm/calendar/fsce. You will then be able to upload your résumé and schedule interviews. Be sure to download our interviewing guide there as well. This helpful brochure provides valuable tips for job seekers, including best practices for any interview."
+            "type": "web page",
+            "title": "Web Page",
+            "content": "https://www.gallowayuniversity.bm/announcements\n\n**Announcements** | Programmes | About | Calendar\n\nAre you working toward a career in finance? Would you prefer to work nationally or internationally upon graduation? To help you make an informed decision based on your career prospects, Galloway University is hosting its Financial Services Career Expo (FSCE) on Thursday, 12 March, from 9:00 A.M. to 2:00 P.M. in the grand court of the Ferringer Building. Representatives from local and international companies and various government agencies will be available to engage with participants and discuss potential job opportunities. Summer jobs and full-time permanent positions are available.\n\nFor more information and to register for this event at no charge, please visit www.gallowayuniversity.bm/calendar/fsce. You will then be able to upload your résumé and schedule interviews. Be sure to download our interviewing guide there as well. This helpful brochure provides valuable tips for job seekers, including best practices for any interview."
           }
         ],
         "questions": [
@@ -2114,7 +2114,7 @@
               "D": "University students"
             },
             "answer": "D",
-            "explanation": "The text asks, \"Would you prefer to work nationally or internationally upon graduation?\" and mentions Galloway University hosting the event, indicating it is for university students."
+            "explanation": "The announcement asks, \"Would you prefer to work nationally or internationally upon graduation?\" and is hosted by Galloway University, showing it is intended for university students."
           },
           {
             "number": 156,
@@ -2126,7 +2126,7 @@
               "D": "It features only short-term positions."
             },
             "answer": "B",
-            "explanation": "The text states, \"to register for this event at no charge,\" meaning it is offered for free."
+            "explanation": "The second paragraph directs readers \"to register for this event at no charge.\""
           },
           {
             "number": 157,
@@ -2138,7 +2138,7 @@
               "D": "After registering"
             },
             "answer": "D",
-            "explanation": "The text says, \"register for this event... You will then be able to upload your résumé,\" indicating uploading happens after registering."
+            "explanation": "After instructing readers to register at www.gallowayuniversity.bm/calendar/fsce, the Web page states, \"You will then be able to upload your résumé and schedule interviews.\""
           }
         ]
       },
@@ -2149,7 +2149,7 @@
           {
             "type": "notice",
             "title": "Morrison Community Center",
-            "content": "Help Us Keep Our Local Library Strong\n\nOur local library is an important public resource, and the end of the year is an ideal time to support it! Through 15 December, Morrison Community Center will accept gently used books, magazines, DVDs, and vinyl records, which we will sort and send to the Ballamore Branch of the Morrison Library. Drop off your items at our reception desk during our business hours of 7 A.M. to 7 P.M., Monday through Friday. At other times, you can place items in the blue bin outside the entrance. As a reminder, our location has recently changed. Please use the following address.\n\n83 Main Street, Blackburn, Melbourne, VIC 3130\n\nAt Morrison Community Center, we support our community in many ways, and your generosity will not go unnoticed. When you bring your donations to our reception desk, you'll get a ticket for free entry to one of our workout, dance, or woodworking classes. For more information, contact Iseul Bang at iseul_bang@morrisoncc.org.au."
+            "content": "**Help Us Keep Our Local Library Strong**\n\nOur local library is an important public resource, and the end of the year is an ideal time to support it! Through 15 December, Morrison Community Center will accept gently used books, magazines, DVDs, and vinyl records, which we will sort and send to the Ballamore Branch of the Morrison Library. Drop off your items at our reception desk during our business hours of 7 A.M. to 7 P.M., Monday through Friday. At other times, you can place items in the blue bin outside the entrance. As a reminder, our location has recently changed. Please use the following address.\n\n83 Main Street\nBlackburn, Melbourne, VIC 3130\n\nAt Morrison Community Center, we support our community in many ways, and your generosity will not go unnoticed. When you bring your donations to our reception desk, you'll get a ticket for free entry to one of our workout, dance, art, or woodworking classes. For more information, contact Iseul Bang at iseul_bang@morrisoncc.org.au."
           }
         ],
         "questions": [
@@ -2163,7 +2163,7 @@
               "D": "Display artworks to the public"
             },
             "answer": "B",
-            "explanation": "The notice states that the center will 'accept gently used books, magazines, DVDs, and vinyl records,' inviting members to donate items."
+            "explanation": "The notice invites people to drop off \"gently used books, magazines, DVDs, and vinyl records\" for the Ballamore Branch of the Morrison Library."
           },
           {
             "number": 159,
@@ -2175,7 +2175,7 @@
               "D": "Its staff are all volunteers."
             },
             "answer": "B",
-            "explanation": "The notice mentions 'our business hours of 7 A.M. to 7 P.M., Monday through Friday,' indicating it is open until 7:00 P.M. during the week."
+            "explanation": "The notice lists business hours as \"7 A.M. to 7 P.M., Monday through Friday.\""
           },
           {
             "number": 160,
@@ -2187,7 +2187,7 @@
               "D": "It can be used when the center is closed."
             },
             "answer": "D",
-            "explanation": "The text says, 'At other times [outside business hours], you can place items in the blue bin outside the entrance,' meaning it can be used when the center is closed."
+            "explanation": "After giving the business hours of 7 A.M. to 7 P.M. Monday through Friday, the notice states, \"At other times, you can place items in the blue bin outside the entrance.\""
           }
         ]
       },
@@ -2197,8 +2197,8 @@
         "passages": [
           {
             "type": "product review",
-            "title": "Product Review: Occutrax",
-            "content": "Occutrax is one of the best project management software programs currently available. [1] Developed by the Netherlands-based company Sittardia Dataworks B.V., the program includes various features such as budget tracking, and report generation. Setting up these and other features is easy. However, the customer support team, which is highly responsive and knowledgeable. [2] The customer support team members are available 24 hours a day Monday through Friday.\n\nOccutrax integrates smoothly with other tools and is reliable, with users reporting minimal disruptions or malfunctions. Moreover, its intuitive design allows for quick and easy personalization. [3] Nevertheless, the program is limited in its data-processing capacity and would benefit from enhancements to allow it to handle more data.\n\nTo accommodate businesses of different sizes and budgets, Occutrax comes in three versions: Essentials, Business, and Enterprise. All are affordably priced. [4] While Essentials comes with basic applications, the other packages offer more robust capabilities.\n\nOverall, Occutrax is a solid choice for any business seeking to streamline its project management processes."
+            "title": "Product Review",
+            "content": "Occutrax is one of the best project management software programs currently available. — [1] —. Developed by the Netherlands-based company Sittardia Dataworks B.V., the program includes various features such as budget tracking, billing, and report generation. Setting up these and other features is easy. However, should you encounter any problems during setup or usage, contact Sittardia's customer support team, which is highly responsive and knowledgeable. — [2] —. The customer support team members are available 24 hours a day Monday through Friday.\n\nOccutrax integrates smoothly with other tools and is reliable, with users reporting minimal disruptions or malfunctions. Moreover, its intuitive design allows for quick and easy personalization. — [3] —. Nevertheless, the program is limited in its data-processing capacity and would benefit from enhancements to allow it to handle more data.\n\nTo accommodate businesses of different sizes and budgets, Occutrax comes in three versions: Essentials, Business, and Enterprise. All are affordably priced. — [4] —. While Essentials comes with basic applications, the other packages offer more robust capabilities.\n\nOverall, Occutrax is a solid choice for any business seeking to streamline its project management processes."
           }
         ],
         "questions": [
@@ -2212,7 +2212,7 @@
               "D": "It offers support seven days a week."
             },
             "answer": "C",
-            "explanation": "The review mentions 'the Netherlands-based company Sittardia Dataworks B.V.,' indicating it is headquartered in the Netherlands."
+            "explanation": "The review identifies the developer as \"the Netherlands-based company Sittardia Dataworks B.V.\""
           },
           {
             "number": 162,
@@ -2224,11 +2224,11 @@
               "D": "It is intended for businesses of all sizes."
             },
             "answer": "B",
-            "explanation": "The review states 'the program is limited in its data-processing capacity,' so it is NOT true that it can process very large data volumes."
+            "explanation": "Paragraph 2 notes that \"the program is limited in its data-processing capacity and would benefit from enhancements to allow it to handle more data.\""
           },
           {
             "number": 163,
-            "question": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\"You can effortlessly include your company's brand identity and logo.\"",
+            "question": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\n\"You can effortlessly include your company's brand identity and logo.\"",
             "options": {
               "A": "[1]",
               "B": "[2]",
@@ -2236,7 +2236,7 @@
               "D": "[4]"
             },
             "answer": "C",
-            "explanation": "The sentence fits best at [3] because it elaborates on the preceding sentence about the software's 'intuitive design [that] allows for quick and easy personalization.'"
+            "explanation": "Adding a company's brand identity and logo is an example of personalization, so the sentence fits directly after \"its intuitive design allows for quick and easy personalization\" at position [3]."
           }
         ]
       },
@@ -2261,7 +2261,7 @@
               "D": "It required participants to exercise each day."
             },
             "answer": "C",
-            "explanation": "The article states it was 'a recent study by researchers at Brookstone University.'"
+            "explanation": "The opening sentence refers to \"A recent study by researchers at Brookstone University.\""
           },
           {
             "number": 165,
@@ -2273,7 +2273,7 @@
               "D": "eating"
             },
             "answer": "D",
-            "explanation": "In the context of 'grape consumption,' it refers to the participants eating the grapes."
+            "explanation": "The paragraph describes participants who \"ate 150 grams of grapes each day\" and later summarizes the link between \"grape consumption\" and eye health, so \"consumption\" means \"eating.\""
           },
           {
             "number": 166,
@@ -2285,7 +2285,7 @@
               "D": "A smartphone app creator"
             },
             "answer": "B",
-            "explanation": "Dr. Zhou is quoted discussing the study's evidence and has 'long been interested in investigating how certain foods benefit health,' indicating he is a medical researcher."
+            "explanation": "Dr. Zhou has worked at Brookstone University for 27 years and \"has long been interested in investigating how certain foods benefit health,\" which describes a medical researcher."
           },
           {
             "number": 167,
@@ -2297,7 +2297,7 @@
               "D": "They are one of Dr. Zhou's favorite snacks."
             },
             "answer": "B",
-            "explanation": "Dr. Zhou says 'not everyone likes carrots' and recommends 'a sweet snack like grapes,' implying carrots are less popular than grapes."
+            "explanation": "Dr. Zhou notes that \"not everyone likes carrots\" and promotes \"a sweet snack like grapes\" as an alternative way to support eye health across the entire population, implying carrots are less popular than grapes."
           }
         ]
       },
@@ -2307,8 +2307,8 @@
         "passages": [
           {
             "type": "text-message chain",
-            "title": "",
-            "content": "Scott Ambrose [2:18 P.M.]\nHi, team—we have a problem. Erica Nishino isn't here at the restaurant yet, but her shift started at 2:00 P.M. Does anyone know her phone number?\n\nJohn Frasier [2:19 P.M.]\nThere's a contact list on Ms. Martin's office door. It was recently updated.\n\nJessica Weinberg [2:21 P.M.]\nYou know, Miguel Fortunado was looking for additional shifts, and his number is also there. He lives a block away from the restaurant and might be able to come in on short notice.\n\nScott Ambrose [2:24 P.M.]\nNever mind. She's here. Better late than never!\n\nJessica Weinberg [2:25 P.M.]\nOh, good!\n\nScott Ambrose [2:26 P.M.]\nHappily, we have not been super busy yet, so Erica should be able to jump right in. Thanks, everyone!"
+            "title": "Text-Message Chain",
+            "content": "**Scott Ambrose (2:18 P.M.)**\nHi, team—we have a problem. Erica Nishino isn't here at the restaurant yet, but her shift started at 2:00 P.M. Does anyone know her phone number?\n\n**John Frasier (2:19 P.M.)**\nThere's a contact list on Ms. Martin's office door. It was recently updated.\n\n**Jessica Weinberg (2:21 P.M.)**\nYou know, Miguel Fortunado was looking for additional shifts, and his number is also there. He lives a block away from the restaurant and might be able to come in on short notice.\n\n**Scott Ambrose (2:24 P.M.)**\nNever mind. She's here. Better late than never!\n\n**Jessica Weinberg (2:25 P.M.)**\nOh, good!\n\n**Scott Ambrose (2:26 P.M.)**\nHappily, we have not been super busy yet, so Erica should be able to jump right in. Thanks, everyone!"
           }
         ],
         "questions": [
@@ -2322,7 +2322,7 @@
               "D": "To complain about a restaurant meal"
             },
             "answer": "A",
-            "explanation": "Mr. Ambrose writes to ask, 'Does anyone know her [Erica Nishino's] phone number?'"
+            "explanation": "At 2:18 P.M., Mr. Ambrose reports that Erica Nishino is late and asks, \"Does anyone know her phone number?\""
           },
           {
             "number": 169,
@@ -2334,7 +2334,7 @@
               "D": "Its information is up-to-date."
             },
             "answer": "D",
-            "explanation": "John Frasier mentions the contact list and says, 'It was recently updated,' indicating the information is up-to-date."
+            "explanation": "Mr. Frasier mentions the contact list on Ms. Martin's office door and says, \"It was recently updated.\""
           },
           {
             "number": 170,
@@ -2346,7 +2346,7 @@
               "D": "He works multiple shifts."
             },
             "answer": "B",
-            "explanation": "Jessica Weinberg states that Miguel Fortunado 'lives a block away from the restaurant.'"
+            "explanation": "Ms. Weinberg writes about Miguel Fortunado, \"He lives a block away from the restaurant.\""
           },
           {
             "number": 171,
@@ -2358,7 +2358,7 @@
               "D": "Ms. Martin is scheduled for a later shift."
             },
             "answer": "C",
-            "explanation": "Mr. Ambrose was previously asking about Erica Nishino who was late. Saying 'She's here' means Ms. Nishino has arrived."
+            "explanation": "Mr. Ambrose adds \"Better late than never!\" and confirms at 2:26 P.M. that \"Erica should be able to jump right in,\" showing \"She's here\" means Ms. Nishino has arrived."
           }
         ]
       },
@@ -2369,7 +2369,7 @@
           {
             "type": "letter",
             "title": "Motu Health Care Group",
-            "content": "Kyoko Ehara, 14 Upland Street, Wellington Central, Wellington 6011, k.ehara@motuhealthcare.co.nz\n\n18 January\n\nAllyna Taimana, 87 Gleam Street, Gray Lynn, Auckland 1021\n\nDear Ms. Taimana:\n\nIt was a pleasure meeting you. Thank you for being willing to travel to Wellington for the interview. [1] As I indicated in my e-mail, you impressed the team with your attention to detail, excellent communication skills, and glowing letters of recommendation from your employers at the healthcare facilities where you previously worked. Consider this a formal offer to join us as a lab technician beginning on 15 February. [2] I have enclosed detailed information about the position's benefits and pay scale.\n\nA paid two-week training program will be conducted at our Fairview Street Clinic. Your scheduled hours for the training period will be Monday to Friday, 8:30 a.m. to 4:30 p.m. [3] Upon completion, you will be included on our evening and weekend rosters. [4] You may occasionally be required to work at one of our other Wellington locations.\n\nI look forward to seeing you again on 15 February. I hope your move goes smoothly.\n\nSincerely, Kyoko Ehara, Director of Personnel"
+            "content": "Kyoko Ehara\n14 Upland Street\nWellington Central\nWellington 6011\nk.ehara@motuhealthcare.co.nz\n\n18 January\n\nAllyna Taimana\n87 Gleam Street\nGray Lynn\nAuckland 1021\n\nDear Ms. Taimana:\n\nIt was a pleasure meeting you. Thank you for being willing to travel to Wellington for the interview. — [1] —. As I indicated in my e-mail, you impressed the team with your attention to detail, excellent communication skills, and glowing letters of recommendation from your employers at the healthcare facilities where you previously worked. Consider this a formal offer to join us as a lab technician beginning on 15 February. — [2] —. I have enclosed detailed information about the position's benefits and pay scale.\n\nA paid two-week training program will be conducted at our Fairview Street Clinic. Your scheduled hours for the training period will be Monday to Friday, 8:30 a.m. to 4:30 p.m. — [3] —. You may occasionally be required to work at one of our other Wellington locations.\n\nI look forward to seeing you again on 15 February. — [4] —. I hope your move goes smoothly.\n\nSincerely,\n\nKyoko Ehara\nDirector of Personnel\n\nEnclosure"
           }
         ],
         "questions": [
@@ -2383,7 +2383,7 @@
               "D": "To request a letter of recommendation"
             },
             "answer": "A",
-            "explanation": "The letter states, 'Consider this a formal offer to join us as a lab technician beginning on 15 February.'"
+            "explanation": "The letter explicitly says, \"Consider this a formal offer to join us as a lab technician beginning on 15 February.\""
           },
           {
             "number": 173,
@@ -2395,7 +2395,7 @@
               "D": "She has prior healthcare experience."
             },
             "answer": "D",
-            "explanation": "The letter mentions 'glowing letters of recommendation from your employers at the healthcare facilities where you previously worked.'"
+            "explanation": "The letter mentions \"glowing letters of recommendation from your employers at the healthcare facilities where you previously worked.\""
           },
           {
             "number": 174,
@@ -2407,11 +2407,11 @@
               "D": "Names of moving companies"
             },
             "answer": "C",
-            "explanation": "The letter states, 'I have enclosed detailed information about the position's benefits and pay scale.'"
+            "explanation": "Ms. Ehara writes, \"I have enclosed detailed information about the position's benefits and pay scale.\""
           },
           {
             "number": 175,
-            "question": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\"Upon completion, you will be included on our evening and weekend rosters.\"",
+            "question": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\n\"Upon completion, you will be included on our evening and weekend rosters.\"",
             "options": {
               "A": "[1]",
               "B": "[2]",
@@ -2419,7 +2419,7 @@
               "D": "[4]"
             },
             "answer": "C",
-            "explanation": "The sentence logically follows the description of the 'paid two-week training program' and its scheduled hours, indicating what happens 'Upon completion' of that training."
+            "explanation": "\"Upon completion\" refers to finishing the \"paid two-week training program,\" whose daytime Monday-to-Friday hours are described right before position [3], making [3] the logical transition to post-training evening and weekend schedules."
           }
         ]
       },
@@ -2428,14 +2428,14 @@
         "directions": "Questions 176-180 refer to the following Web page and review.",
         "passages": [
           {
-            "type": "Web page",
-            "title": "https://www.jaysrentalsolutions.com/about_us",
-            "content": "Home About Us Services Testimonials\n\nJay's Rental Solutions helps operators of pop-up stores-that is, temporary retail stores-find suitable short-term rental space. We match retailers with rental spaces of all types, from small kiosks to vast warehouse-sized venues. There are spaces to fit all budgets, and we do not have fees for renters to use our service. We list new spaces daily, so finding an ideal space for your business is easy. Our platform offers the following features.\n\n(1) The convenience of contacting the owners of any rental space directly through our platform\n(2) Access to employment services to help you find the right staff for your pop-up business\n(3) Reports on the exact days and times when rental spaces receive the most foot traffic\n(4) Highly qualified support team available seven days a week to assist you"
+            "type": "webpage",
+            "title": "Web page",
+            "content": "https://www.jaysrentalsolutions.com/about_us\n\n| Home | **About Us** | Services | Testimonials |\n| :---: | :---: | :---: | :---: |\n\nJay's Rental Solutions helps operators of pop-up stores—that is, temporary retail stores—find suitable short-term rental space. We match retailers with rental spaces of all types, from small kiosks to vast warehouse-sized venues. There are spaces to fit all budgets, and we do not have fees for renters to use our service. We list new spaces daily, so finding an ideal space for your business is easy. Our platform offers the following features.\n\n(1) The convenience of contacting the owners of any rental space directly through our platform\n\n(2) Access to employment services to help you find the right staff for your pop-up business\n\n(3) Reports on the exact days and times when rental spaces receive the most foot traffic\n\n(4) Highly qualified support team available seven days a week to assist you"
           },
           {
             "type": "review",
             "title": "Jay's Rental Solutions",
-            "content": "I learned about Jay's Rental Solutions from a friend who creates jewelry. I had been looking to rent a storefront in a shopping mall for a few months to display and sell my handmade T-shirts and other apparel, but it was hard to find short-term leases. After a quick search on the Jay's Rental Solutions Web site, I found a promising space in Shercroft Mall. Through Jay's Rental Solutions' platform, I connected with mall management and about two hours later signed a three-month rental contract.\n\nThe rental space, near the mall entrance, is clean and well lit. Initially, I planned to close at 5 p.m. daily, but based on helpful information provided by the platform, I decided to extend the store hours until 9 p.m. on Thursdays. My decision has paid off! The magazine published by Jay's Rental Solutions has also been helpful. It's an online magazine and is filled with business advice, so I'd recommend signing up for a free subscription.\n\n-Posted by Carol Lund on April 26"
+            "content": "★★★★★\n\nI learned about Jay's Rental Solutions from a friend who creates jewelry. I had been looking to rent a storefront in a shopping mall for a few months to display and sell my handmade T-shirts and other apparel, but it was hard to find short-term leases. After a quick search on the Jay's Rental Solutions Web site, I found a promising space in Shercroft Mall. Through Jay's Rental Solutions' platform, I connected with mall management and about two hours later signed a three-month rental contract.\n\nThe rental space, near the mall entrance, is clean and well lit. Initially, I planned to close at 5 p.m. daily, but based on helpful information provided by the platform, I decided to extend the store hours until 9 p.m. on Thursdays. My decision has paid off! The magazine published by Jay's Rental Solutions has also been helpful. It's an online magazine and is filled with business advice, so I'd recommend signing up for a free subscription.\n\n—Posted by Carol Lund on April 26"
           }
         ],
         "questions": [
@@ -2449,7 +2449,7 @@
               "D": "They are available in a wide variety of sizes."
             },
             "answer": "D",
-            "explanation": "The Web page states that they match retailers with spaces 'from small kiosks to vast warehouse-sized venues,' indicating a wide variety of sizes."
+            "explanation": "The Web page states, \"We match retailers with rental spaces of all types, from small kiosks to vast warehouse-sized venues.\""
           },
           {
             "number": 177,
@@ -2461,7 +2461,7 @@
               "D": "oppose"
             },
             "answer": "A",
-            "explanation": "In the context of 'We match retailers with rental spaces,' 'match' means to pair or unite them."
+            "explanation": "In \"We match retailers with rental spaces,\" \"match\" means to connect or bring together, which is closest in meaning to \"unite.\""
           },
           {
             "number": 178,
@@ -2473,7 +2473,7 @@
               "D": "A real estate agency"
             },
             "answer": "B",
-            "explanation": "Ms. Lund mentions she wanted to 'display and sell my handmade T-shirts and other apparel,' which indicates she operates a clothing store."
+            "explanation": "Ms. Lund writes that she wanted a storefront \"to display and sell my handmade T-shirts and other apparel,\" indicating a clothing store."
           },
           {
             "number": 179,
@@ -2485,7 +2485,7 @@
               "D": "Feature 4"
             },
             "answer": "C",
-            "explanation": "Ms. Lund extended her hours based on 'helpful information provided by the platform.' Feature 3 provides 'Reports on the exact days and times when rental spaces receive the most foot traffic,' which would inform store hours."
+            "explanation": "Ms. Lund extended hours \"until 9 p.m. on Thursdays\" based on platform information, which corresponds to Feature (3): \"Reports on the exact days and times when rental spaces receive the most foot traffic.\""
           },
           {
             "number": 180,
@@ -2497,7 +2497,7 @@
               "D": "Visit potential rental spaces in person."
             },
             "answer": "C",
-            "explanation": "Ms. Lund states, 'It's an online magazine and is filled with business advice, so I'd recommend signing up for a free subscription.'"
+            "explanation": "Referring to the company's online magazine, Ms. Lund writes, \"I'd recommend signing up for a free subscription.\""
           }
         ]
       },
@@ -2506,14 +2506,14 @@
         "directions": "Questions 181-185 refer to the following e-mails.",
         "passages": [
           {
-            "type": "e-mail",
+            "type": "email",
             "title": "E-mail",
-            "content": "To: Glenview Resort Management Team\nFrom: Saul Rowan\nDate: August 7\nSubject: Summer intern send-off\n\nDear Managers:\n\nAs the summer comes to an end, I would like to thank our interns from Morganville College's hospitality management program by giving them a nice send-off. They have worked very hard over the last eight weeks, and they deserve recognition. Let's make sure to express our gratitude in the appropriate way with Glenview Resort hospitality! To this end, I would like to host an event for them three weeks from today on August 28 in the second-floor ballroom of our main building. The following is the proposed schedule.\n\n5:00 P.M. Soft drinks and appetizers\n\n6:00 P.M. Welcome remarks by Saul Rowan, Director of Operations\n\n6:30 P.M. Buffet dinner\n\n7:30 P.M. Thank-yous and presentation of small gifts by department heads\n\n8:00 P.M. Closing remarks by Marcia Halloran, General Manager\n\nPlease send me your thoughts on the workability of these ideas as soon as possible. We have a lot of planning to do and a relatively short amount of time to do it in.\n\nMany thanks in advance,\n\nSaul Rowan, Glenview Resort Director of Operations"
+            "content": "**To:** Glenview Resort Management Team\n**From:** Saul Rowan\n**Date:** August 7\n**Subject:** Summer intern send-off\n\nDear Managers:\n\nAs the summer comes to an end, I would like to thank our interns from Morganville College's hospitality management program by giving them a nice send-off. They have worked very hard over the last eight weeks, and they deserve recognition. Let's make sure to express our gratitude in the appropriate way with Glenview Resort hospitality! To this end, I would like to host an event for them three weeks from today on August 28 in the second-floor ballroom of our main building. The following is the proposed schedule.\n\n5:00 P.M. Soft drinks and appetizers\n6:00 P.M. Welcome remarks by Saul Rowan, Director of Operations\n6:30 P.M. Buffet dinner\n7:30 P.M. Thank-yous and presentation of small gifts by department heads\n8:00 P.M. Closing remarks by Marcia Halloran, General Manager\n\nPlease send me your thoughts on the workability of these ideas as soon as possible. We have a lot of planning to do and a relatively short amount of time to do it in.\n\nMany thanks in advance,\n\nSaul Rowan\nGlenview Resort Director of Operations"
           },
           {
-            "type": "e-mail",
+            "type": "email",
             "title": "E-mail",
-            "content": "To: Saul Rowan\nFrom: Ross Waverly\nDate: August 7\nSubject: RE: Summer intern send-off\n\nHi, Saul,\n\nI had a thought about the venue for the intern event. As you know, as part of the recent refurbishment work, the garden patio space was expanded, and it turned out really well. The event would be a great opportunity to initiate this spectacular space. Late August usually has good weather for outdoor events, so I think it would be safe to schedule the first part of the event outside on the patio. Then we could move into the first-floor reception room for the buffet dinner and speeches.\n\nRoss Waverly"
+            "content": "**To:** Saul Rowan\n**From:** Ross Waverly\n**Date:** August 7\n**Subject:** RE: Summer intern send-off\n\nHi, Saul,\n\nI had a thought about the venue for the intern event. As you know, as part of the recent refurbishment work, the garden patio space was expanded, and it turned out really well. The event would be a great opportunity to initiate this spectacular space. Late August usually has good weather for outdoor events, so I think it would be safe to schedule the first part of the event outside on the patio. Then we could move into the first-floor reception room for the buffet dinner and speeches.\n\nRoss Waverly"
           }
         ],
         "questions": [
@@ -2527,7 +2527,7 @@
               "D": "To announce an employee's retirement"
             },
             "answer": "B",
-            "explanation": "In the first e-mail, Mr. Rowan asks the managers, \"Please send me your thoughts on the workability of these ideas as soon as possible,\" indicating he is requesting their input."
+            "explanation": "Mr. Rowan writes, \"Please send me your thoughts on the workability of these ideas as soon as possible.\""
           },
           {
             "number": 182,
@@ -2539,7 +2539,7 @@
               "D": "It will celebrate the work of interns."
             },
             "answer": "D",
-            "explanation": "The first e-mail states, \"I would like to thank our interns... by giving them a nice send-off. They have worked very hard... and they deserve recognition.\""
+            "explanation": "Mr. Rowan proposes the event to thank the interns, stating, \"They have worked very hard over the last eight weeks, and they deserve recognition.\""
           },
           {
             "number": 183,
@@ -2551,7 +2551,7 @@
               "D": "It includes an award-winning restaurant."
             },
             "answer": "B",
-            "explanation": "In the second e-mail, Mr. Waverly mentions, \"as part of the recent refurbishment work, the garden patio space was expanded,\" which means the resort recently underwent renovations."
+            "explanation": "Mr. Waverly mentions \"the recent refurbishment work\" during which \"the garden patio space was expanded.\""
           },
           {
             "number": 184,
@@ -2563,7 +2563,7 @@
               "D": "An administrative assistant"
             },
             "answer": "A",
-            "explanation": "The first e-mail is addressed to the \"Glenview Resort Management Team\" and begins with \"Dear Managers.\" Since Mr. Waverly replies to this e-mail with his thoughts, he is most likely one of the managers."
+            "explanation": "Mr. Rowan's e-mail is addressed to the \"Glenview Resort Management Team\" (\"Dear Managers:\"), and Mr. Waverly responds directly to it."
           },
           {
             "number": 185,
@@ -2575,7 +2575,7 @@
               "D": "The presentation of gifts by department heads"
             },
             "answer": "C",
-            "explanation": "Mr. Waverly suggests scheduling \"the first part of the event outside on the patio.\" According to the schedule in the first e-mail, the first part of the event at 5:00 P.M. is \"Soft drinks and appetizers.\""
+            "explanation": "Mr. Waverly proposes holding \"the first part of the event outside on the patio\" before moving inside \"for the buffet dinner and speeches.\" On the schedule, the event starts at 5:00 P.M. with \"Soft drinks and appetizers.\""
           }
         ]
       },
@@ -2584,19 +2584,19 @@
         "directions": "Questions 186-190 refer to the following e-mails and document.",
         "passages": [
           {
-            "type": "e-mail",
-            "title": "E-mail",
-            "content": "To: Craig Liu\nFrom: Shelly Martino\nDate: March 10\nSubject: Remote staff member\n\nHello, Craig,\n\nI have recently approved Elise Echeverria, one of our customer service representatives, to work full-time from her home. Ms. Echeverria asked whether she could get her home workspace set up by March 17 so that she can start working remotely that day. I am writing to check that we have a headset, external monitor, and other essential equipment that she can pick up within the next couple of days. I have already provided her with a company laptop with the standard software on it.\n\nThank you in advance,\n\nShelly"
+            "type": "email",
+            "title": "E-Mail Message",
+            "content": "**To:** Craig Liu\n**From:** Shelly Martino\n**Date:** March 10\n**Subject:** Remote staff member\n\nHello, Craig,\n\nI have recently approved Elise Echeverria, one of our customer service representatives, to work full-time from her home. Ms. Echeverria asked whether she could get her home workspace set up by March 17 so that she can start working remotely that day. I am writing to check that we have a headset, external monitor, and other essential equipment that she can pick up within the next couple of days. I have already provided her with a company laptop with the standard software on it.\n\nThank you in advance,\n\nShelly"
           },
           {
-            "type": "e-mail",
-            "title": "E-mail",
-            "content": "To: Shelly Martino\nFrom: Craig Liu\nDate: March 11\nSubject: RE: Remote staff member\n\nHi, Shelly,\n\nI have just checked the stockroom and can confirm that we do have the equipment that Ms. Echeverria will need. I can drop off the items at her current on-site cubicle. Please remind her that she should contact the IT department for help with remote configuration and any other IT support requests. As you know, Ms. Echeverria will need to visit the human resources department to sign her Remote Work Agreement. The agreement mentions that she can request a monthly allowance to defray the cost of work-related supplies for her home workspace.\n\nRegards,\n\nCraig"
+            "type": "email",
+            "title": "E-Mail Message",
+            "content": "**To:** Shelly Martino\n**From:** Craig Liu\n**Date:** March 11\n**Subject:** RE: Remote staff member\n\nHi, Shelly,\n\nI have just checked the stockroom and can confirm that we do have the equipment that Ms. Echeverria will need. I can drop off the items at her current on-site cubicle. Please remind her that she should contact the IT department for help with remote configuration and any other IT support requests. As you know, Ms. Echeverria will need to visit the human resources department to sign her Remote Work Agreement. The agreement mentions that she can request a monthly allowance to defray the cost of work-related supplies for her home workspace.\n\nRegards,\n\nCraig"
           },
           {
             "type": "document",
             "title": "Bradbent, Inc. Remote Work Agreement",
-            "content": "Employee: Elise Echeverria\nDepartment: Customer Service\nSupervisor: Shelly Martino\nStart Date: March 25\n\nAs an employee for at least twelve months, and having obtained your supervisor's approval, you agree to the following conditions for working remotely.\n\nSchedule: You agree to maintain a work schedule identical to your previous on-site hours.\n\nProduction: You agree to assume the same functions and carry out the same tasks expected of on-site team members.\n\nCommunication: You agree to attend all meetings via videoconferencing.\n\nEmployees who work remotely may submit receipts for the purchase of office supplies. These expenses will be reimbursed at the end of every quarter."
+            "content": "**Employee:** Elise Echeverria\n**Department:** Customer Service\n**Supervisor:** Shelly Martino\n**Start Date:** March 25\n\nAs an employee for at least twelve months, and having obtained your supervisor's approval, you agree to the following conditions for working remotely.\n\n**Schedule:** You agree to maintain a work schedule identical to your previous on-site hours.\n\n**Production:** You agree to assume the same functions and carry out the same tasks expected of on-site team members.\n\n**Communication:** You agree to attend all meetings via videoconferencing.\n\nEmployees who work remotely may submit receipts for the purchase of office supplies. These expenses will be reimbursed at the end of every quarter.\n\n**Employee Signature:**\nElise Echeverria"
           }
         ],
         "questions": [
@@ -2610,7 +2610,7 @@
               "D": "To support staff orientation activities"
             },
             "answer": "A",
-            "explanation": "In the first e-mail, Ms. Martino writes, \"I am writing to check that we have a headset, external monitor, and other essential equipment that she can pick up,\" showing she is trying to obtain equipment for Ms. Echeverria."
+            "explanation": "Ms. Martino writes, \"I am writing to check that we have a headset, external monitor, and other essential equipment that she can pick up within the next couple of days.\""
           },
           {
             "number": 187,
@@ -2622,7 +2622,7 @@
               "D": "Her request for part-time work was rejected."
             },
             "answer": "B",
-            "explanation": "The first e-mail states Ms. Echeverria asked to start working remotely on March 17. However, the Remote Work Agreement lists her Start Date as March 25, which is later than she requested."
+            "explanation": "Ms. Martino notes that Ms. Echeverria asked to start working remotely on \"March 17,\" but the signed Remote Work Agreement lists \"Start Date: March 25.\""
           },
           {
             "number": 188,
@@ -2634,7 +2634,7 @@
               "D": "It is under new management."
             },
             "answer": "C",
-            "explanation": "The company has a \"Remote Work Agreement\" that allows eligible employees to work full-time from home, indicating it offers alternate work arrangements."
+            "explanation": "The existence of a formal \"Remote Work Agreement\" shows that Bradbent, Inc. allows eligible employees to work remotely."
           },
           {
             "number": 189,
@@ -2646,7 +2646,7 @@
               "D": "Her home workspace will be inspected."
             },
             "answer": "B",
-            "explanation": "The agreement states under Production: \"You agree to assume the same functions and carry out the same tasks expected of on-site team members,\" meaning her responsibilities remain unchanged."
+            "explanation": "Under \"Production,\" the agreement states, \"You agree to assume the same functions and carry out the same tasks expected of on-site team members.\""
           },
           {
             "number": 190,
@@ -2658,7 +2658,7 @@
               "D": "Ms. Echeverria must sign a document."
             },
             "answer": "B",
-            "explanation": "Mr. Liu states the agreement mentions a \"monthly allowance\" for supplies. However, the actual agreement says expenses will be reimbursed \"at the end of every quarter,\" making his statement about a monthly allowance inaccurate."
+            "explanation": "Mr. Liu claims \"she can request a monthly allowance,\" whereas the Remote Work Agreement states that office supply receipts \"will be reimbursed at the end of every quarter.\""
           }
         ]
       },
@@ -2669,17 +2669,17 @@
           {
             "type": "postcard",
             "title": "Postcard",
-            "content": "Thank you for shopping with Elzo Fashion.\n\nYou have earned $15 that you can use when you make a purchase of $50 or more.\n\nTo redeem your credit, use promotional code XHSF052467.\n\nThis offer is good through September 30 and valid only at www.elzofashion.com when you log in to your personal Elzo Fashion account."
+            "content": "Thank you for shopping with **Elzo Fashion**.\n\nYou have earned **$15** that you can use when you make a purchase of **$50 or more**.\n\nTo redeem your credit, use promotional code **XHSF052467**.\n\nThis offer is good through **September 30** and valid only at www.elzofashion.com when you log in to your personal Elzo Fashion account.\n\n**To:** Rose Chang\n512 W. Oak Street\nCedar Hills, OR 97225"
           },
           {
             "type": "email",
             "title": "E-mail",
-            "content": "To: Customer Service <customerservice@elzofashion.com>\nFrom: Rose Chang <rchang@jademail.com>\nDate: September 25\nSubject: My recent order\n\nDear Customer Service Staff:\n\nI placed an order on your Web site for a sweater and two pairs of jeans (order L92638) on September 23. However, after placing the order, I realized that I forgot to include the promo code for a store credit. Is it possible to apply the $15 credit to my order now? I shop frequently at Elzo Fashion, both online and in person at your Washington Mall location.\n\nRose Chang"
+            "content": "**To:** Customer Service <customerservice@elzofashion.com>\n**From:** Rose Chang <rchang@jademail.com>\n**Date:** September 25\n**Subject:** My recent order\n\nDear Customer Service Staff:\n\nI placed an order on your Web site for a sweater and two pairs of jeans (order L92638) on September 23. However, after placing the order, I realized that I forgot to include the promo code for a store credit. I received the code on a postcard from you. Is it possible to apply the $15 credit to my order now? I shop frequently at Elzo Fashion, both online and in person at your Washington Mall location.\n\nThank you for any assistance you can provide with this.\n\nKind regards,\n\nRose Chang"
           },
           {
             "type": "email",
             "title": "E-mail",
-            "content": "To: Rose Chang <rchang@jademail.com>\nFrom: Customer Service <customerservice@elzofashion.com>\nDate: September 26\nSubject: RE: My recent order\n\nDear Ms. Chang:\n\nThank you for contacting Elzo Fashion. I was able to apply the credit to your order, which should be shipped to you soon. To reward you for being such a loyal customer, I am including an attachment containing a QR code that can be used for a gift. In the past, our gifts have included items like makeup kits and tote bags. To obtain your gift, you must have your QR code scanned at your favorite Elzo Fashion store.\n\nElzo Fashion has always been more than just a great place to shop. For the past twenty years, we have also been a proud sponsor of the Kids Love Books charity. Help area children learn to read by visiting www.elzofashion.com/kidsbooks to donate.\n\nAudrey Mason"
+            "content": "**To:** Rose Chang <rchang@jademail.com>\n**From:** Customer Service <customerservice@elzofashion.com>\n**Date:** September 26\n**Subject:** RE: My recent order\n**Attachment:** Gift\n\nDear Ms. Chang:\n\nThank you for contacting Elzo Fashion. I was able to apply the credit to your order, which should be shipped to you soon. To reward you for being such a loyal customer, I am including an attachment containing a QR code that can be used for a gift. In the past, our gifts have included items like makeup kits and tote bags. To obtain your gift, you must have your QR code scanned at your favorite Elzo Fashion store.\n\nElzo Fashion has always been more than just a great place to shop. For the past twenty years, we have also been a proud sponsor of the Kids Love Books charity. Help area children learn to read by visiting www.elzofashion.com/kidsbooks to donate.\n\nBest,\n\nAudrey Mason\nCustomer Service Representative, Elzo Fashion"
           }
         ],
         "questions": [
@@ -2693,7 +2693,7 @@
               "D": "It is for new customers."
             },
             "answer": "A",
-            "explanation": "The postcard states that the offer is 'valid only at www.elzofashion.com', indicating it must be used online."
+            "explanation": "The postcard specifies that the offer is \"valid only at www.elzofashion.com when you log in to your personal Elzo Fashion account.\""
           },
           {
             "number": 192,
@@ -2705,7 +2705,7 @@
               "D": "To ask that a credit be applied to an order"
             },
             "answer": "D",
-            "explanation": "Ms. Chang writes, 'Is it possible to apply the $15 credit to my order now?'"
+            "explanation": "Ms. Chang asks, \"Is it possible to apply the $15 credit to my order now?\""
           },
           {
             "number": 193,
@@ -2717,7 +2717,7 @@
               "D": "She provided an incorrect shipping address."
             },
             "answer": "A",
-            "explanation": "The postcard notes the credit can be used 'when you make a purchase of $50 or more.' Since customer service successfully applied the credit, her order must have been at least $50."
+            "explanation": "The postcard says the $15 credit applies to \"a purchase of $50 or more,\" and Ms. Mason confirms, \"I was able to apply the credit to your order.\""
           },
           {
             "number": 194,
@@ -2729,7 +2729,7 @@
               "D": "Ms. Chang can gift it to a friend."
             },
             "answer": "C",
-            "explanation": "Ms. Mason says the QR code must be scanned 'at your favorite Elzo Fashion store.' Ms. Chang previously mentioned she shops in person at the 'Washington Mall location.'"
+            "explanation": "Ms. Mason writes that the QR code must be scanned \"at your favorite Elzo Fashion store,\" and Ms. Chang previously stated she shops \"in person at your Washington Mall location.\""
           },
           {
             "number": 195,
@@ -2741,7 +2741,7 @@
               "D": "Donate to a library"
             },
             "answer": "B",
-            "explanation": "The second e-mail asks customers to 'Help area children learn to read by visiting www.elzofashion.com/kidsbooks to donate' to the Kids Love Books charity."
+            "explanation": "Ms. Mason mentions the \"Kids Love Books charity\" and writes, \"Help area children learn to read by visiting www.elzofashion.com/kidsbooks to donate.\""
           }
         ]
       },
@@ -2752,17 +2752,17 @@
           {
             "type": "memo",
             "title": "MEMO",
-            "content": "To: All Nelzco Staff\nFrom: Janice Kiernan\nDate: March 10\nSubject: Headquarters facility\n\nDuring the week of April 2-6, we will be replacing the windows and carpeting on the second floor of our Nelzco Headquarters building. While construction is ongoing, the entire second floor will be closed to Nelzco staff, including conference room C. Conference room A on the first floor will be the only meeting room available during this week. Please be flexible and consider alternative arrangements if your planned use of room A is not absolutely necessary. Remember that the up-to-date room A reservation schedule is available on our company Web site. Contact me immediately if you wish to make changes to this schedule. Also, please notify me if you would like technology expert Cedric Lee to assist in setting up the new room A audiovisual system, as those unfamiliar with it may find it challenging."
+            "content": "**To:** All Nelzco Staff\n**From:** Janice Kiernan\n**Date:** March 10\n**Subject:** Headquarters facility\n\nDuring the week of April 2–6, we will be replacing the windows and carpeting on the second floor of our Nelzco Headquarters building. While construction is ongoing, the entire second floor will be closed to Nelzco staff, including conference room C. Those with second-floor offices should consider working from home during that week. Staff who must remain on-site will be provided with temporary workspaces in conference room B on the first floor.\n\nConference room A on the first floor will be the only meeting room available during this week. Please be flexible and consider alternative arrangements if your planned use of room A is not absolutely necessary. Remember that the up-to-date room A reservation schedule is available on our company Web site. Contact me immediately if you wish to make changes to this schedule. Also, please notify me if you would like technology expert Cedric Lee to assist in setting up the new room A audiovisual system, as those unfamiliar with it may find it challenging."
           },
           {
             "type": "schedule",
-            "title": "Room A Schedule (April 2-6)",
-            "content": "| Monday | Tuesday | Wednesday | Thursday | Friday |\n| --- | --- | --- | --- | --- |\n| Marketing | Product Design | Intern Orientation | | Public Relations |\n| Client Services | | Intern Orientation | Web Design | Client Services |\n| Management | | Intern Orientation | Social Media | Finance |\n| | | Intern Orientation | | Finance |"
+            "title": "Room A Schedule (April 2–6)",
+            "content": "| | Monday | Tuesday | Wednesday | Thursday | Friday |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| 9:00–11:00 A.M. | Marketing | Product Design | Intern Orientation | | Public Relations |\n| 11:00 A.M.–1:00 P.M. | Client Services | | Intern Orientation | Web Design | Client Services |\n| 1:00–3:00 P.M. | Management | | Intern Orientation | Social Media | Finance |\n| 3:00–5:00 P.M. | | | Intern Orientation | | Finance |"
           },
           {
             "type": "email",
             "title": "E-mail",
-            "content": "To: Janice Kiernan <jkiernan@nelzco.com>\nFrom: Ian Novak <inovak@nelzco.com>\nDate: March 12\nSubject: Meeting times\n\nHello Janice,\n\nGood news! I can help free up the room A schedule during the first week of April. Could you please delete my finance team's reserved time slots? We've arranged to hold our meeting at a restaurant instead.\n\nOh, and if you could also let Cedric know that he won't be needed, I would greatly appreciate that.\n\nThanks, Ian"
+            "content": "**To:** Janice Kiernan <jkiernan@nelzco.com>\n**From:** Ian Novak <inovak@nelzco.com>\n**Date:** March 12\n**Subject:** Meeting times\n\nHello, Janice,\n\nGood news! I can help free up the room A schedule during the first week of April. Could you please delete my finance team's reserved time slots? We've arranged to hold our meeting at a restaurant instead.\n\nOh, and if you could also let Cedric know that he won't be needed, I would greatly appreciate that.\n\nThanks,\n\nIan"
           }
         ],
         "questions": [
@@ -2776,11 +2776,11 @@
               "D": "To notify staff about construction delays"
             },
             "answer": "C",
-            "explanation": "The memo informs staff that 'we will be replacing the windows and carpeting on the second floor,' which describes upcoming renovations."
+            "explanation": "The memo announces that \"During the week of April 2–6, we will be replacing the windows and carpeting on the second floor of our Nelzco Headquarters building.\""
           },
           {
             "number": 197,
-            "question": "What is mentioned about the week of April 2-6?",
+            "question": "What is mentioned about the week of April 2–6?",
             "options": {
               "A": "Several rooms will be unavailable for group gatherings.",
               "B": "Special training sessions will be held.",
@@ -2788,7 +2788,7 @@
               "D": "The conference rooms will be painted."
             },
             "answer": "A",
-            "explanation": "The memo states that 'the entire second floor will be closed... including conference room C' and that 'Conference room A... will be the only meeting room available,' meaning other rooms are unavailable."
+            "explanation": "Conference room C is closed with the second floor, conference room B is converted to temporary workspaces, and \"Conference room A on the first floor will be the only meeting room available.\""
           },
           {
             "number": 198,
@@ -2800,7 +2800,7 @@
               "D": "Avoid disturbing colleagues when meeting in room B"
             },
             "answer": "B",
-            "explanation": "Ms. Kiernan asks staff to 'consider alternative arrangements if your planned use of room A is not absolutely necessary,' encouraging them to minimize its use."
+            "explanation": "Ms. Kiernan writes, \"Please be flexible and consider alternative arrangements if your planned use of room A is not absolutely necessary.\""
           },
           {
             "number": 199,
@@ -2812,7 +2812,7 @@
               "D": "Friday"
             },
             "answer": "D",
-            "explanation": "Mr. Novak asks to delete his 'finance team's reserved time slots.' According to the schedule, Finance is booked on Friday."
+            "explanation": "Mr. Novak asks to delete \"my finance team's reserved time slots.\" On the Room A Schedule, Finance is listed only on Friday (1:00–3:00 P.M. and 3:00–5:00 P.M.)."
           },
           {
             "number": 200,
@@ -2824,7 +2824,7 @@
               "D": "He is willing to hold a meeting completely online."
             },
             "answer": "A",
-            "explanation": "Mr. Novak mentions letting Cedric know 'he won't be needed.' The memo states Cedric assists those 'unfamiliar with' the audiovisual system who 'may find it challenging,' implying Mr. Novak originally requested help because he wasn't confident using the equipment."
+            "explanation": "The memo offered Cedric Lee's help with \"setting up the new room A audiovisual system, as those unfamiliar with it may find it challenging.\" Mr. Novak asks Ms. Kiernan to \"let Cedric know that he won't be needed,\" indicating he had requested help because he was unfamiliar with the system."
           }
         ]
       }

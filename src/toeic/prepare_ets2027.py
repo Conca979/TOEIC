@@ -4,7 +4,6 @@ import argparse
 import io
 import json
 import math
-import re
 import sys
 from pathlib import Path
 
@@ -14,13 +13,14 @@ from pypdf import PdfReader
 from toeic.trim_audio import parse_id3v2_end
 
 ETS2027_ROOT = Path("ETS 2027")
-ETS2027_RC_CLEAN_ROOT = Path("ETS 2027 - reading only/ĐỀ READING")
 DEFAULT_OUT_ROOT = Path("extracted/ets-2027")
 
 # Source PDF page anomalies: LC06 duplicates printed pages 94-95 (PDF pp. 10-11 are smudged; pp. 12-13 are clean).
 SKIP_LC_PDF_PAGES: dict[int, set[int]] = {
     6: {10, 11},
 }
+# Skip cover page (PDF p. 1) on every genuine E27 - RC01..10.pdf scan (RC01 blank p. 2 has no DCT image and is skipped automatically).
+SKIP_RC_PDF_PAGES: dict[int, set[int]] = {t: {1} for t in range(1, 11)}
 
 BITRATES_V1_L3 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0]
 SAMPLERATES_V1 = [44100, 48000, 32000, 0]
@@ -95,57 +95,6 @@ def extract_watermark_free_pages(
             }
         )
 
-    return meta
-
-
-def extract_clean_rc_pages(pdf_path: Path, pages_dir: Path, prefix: str = "rc") -> list[dict]:
-    """Extract the drawn full-page image from flat digital-grade Reading_Test_XX.pdf files."""
-    reader = PdfReader(str(pdf_path))
-    pages_dir.mkdir(parents=True, exist_ok=True)
-    for old in pages_dir.glob(f"{prefix}_*.jpg"):
-        old.unlink()
-
-    meta: list[dict] = []
-    out_idx = 0
-    for pdf_page_idx, page in enumerate(reader.pages, start=1):
-        contents = page.get_contents()
-        data = contents.get_data() if contents is not None else b""
-        do_names = [m.decode("ascii", errors="ignore") for m in re.findall(rb"/([A-Za-z0-9._-]+)\s+Do", data)]
-        img_map = {Path(img.name).stem: img.image for img in page.images}
-        if not img_map:
-            continue
-
-        chosen_im = None
-        for name in do_names:
-            if name in img_map:
-                chosen_im = img_map[name]
-                break
-        if chosen_im is None:
-            chosen_im = max(img_map.values(), key=lambda im: im.width * im.height)
-
-        rgb = chosen_im.convert("RGB")
-        # Cap at ~1800px tall for fast Vision calls and crisp text legibility.
-        if rgb.height > 1800:
-            new_w = max(1, int(round(rgb.width * (1800 / rgb.height))))
-            rgb = rgb.resize((new_w, 1800), Image.Resampling.LANCZOS)
-
-        buf = io.BytesIO()
-        rgb.save(buf, format="JPEG", quality=90, optimize=True)
-        raw_jpg = buf.getvalue()
-
-        out_idx += 1
-        fname = f"{prefix}_{out_idx:02d}.jpg"
-        (pages_dir / fname).write_bytes(raw_jpg)
-        meta.append(
-            {
-                "filename": fname,
-                "pdf_page": pdf_page_idx,
-                "width": rgb.width,
-                "height": rgb.height,
-                "source": pdf_path.as_posix(),
-                "bytes": len(raw_jpg),
-            }
-        )
     return meta
 
 
@@ -256,8 +205,7 @@ def prepare_test(
 ) -> None:
     test_dir = out_root / f"test-{test_id:02d}"
     lc_pdf = ETS2027_ROOT / "Question/Listening" / f"E27 - LC{test_id:02d}.pdf"
-    rc_pdf_clean = ETS2027_RC_CLEAN_ROOT / f"Reading_Test_{test_id:02d}.pdf"
-    rc_pdf_fallback = ETS2027_ROOT / "Question/Reading" / f"E27 - RC{test_id:02d}.pdf"
+    rc_pdf = ETS2027_ROOT / "Question/Reading" / f"E27 - RC{test_id:02d}.pdf"
     mp3_path = Path(ets2027_audio_relpath(test_id))
 
     if not audio_only:
@@ -269,12 +217,10 @@ def prepare_test(
             lc_meta = extract_watermark_free_pages(
                 lc_pdf, pages_dir, "lc", skip_pdf_pages=SKIP_LC_PDF_PAGES.get(test_id)
             )
-        if rc_pdf_clean.is_file():
-            rc_meta = extract_clean_rc_pages(rc_pdf_clean, pages_dir, "rc")
-            rc_label = "clean Reading_Test"
-        else:
-            rc_meta = extract_watermark_free_pages(rc_pdf_fallback, pages_dir, "rc")
-            rc_label = "watermark-free /DCTDecode"
+        rc_meta = extract_watermark_free_pages(
+            rc_pdf, pages_dir, "rc", skip_pdf_pages=SKIP_RC_PDF_PAGES.get(test_id)
+        )
+        rc_label = "watermark-free /DCTDecode"
         meta_path.write_text(
             json.dumps(
                 {"test_id": test_id, "listening": lc_meta, "reading": rc_meta},
