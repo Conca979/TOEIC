@@ -35,6 +35,12 @@ jobs:
             cp "$dir/test.json" "_site/extracted/$name/"
             cp -r "$dir/images/." "_site/extracted/$name/images/"
           done
+          for dir in extracted/hackers-2/test-*; do
+            name=$(basename "$dir")
+            mkdir -p "_site/extracted/hackers-2/$name/images"
+            cp "$dir/test.json" "_site/extracted/hackers-2/$name/"
+            cp -r "$dir/images/." "_site/extracted/hackers-2/$name/images/"
+          done
           for dir in extracted/ets-2026/test-*; do
             name=$(basename "$dir")
             mkdir -p "_site/extracted/ets-2026/$name/images"

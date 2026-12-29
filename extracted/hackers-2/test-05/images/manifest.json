@@ -1,0 +1,178 @@
+[
+  {
+    "test": 5,
+    "part": 1,
+    "questions": "q01",
+    "page": 59,
+    "bbox": [
+      268,
+      78,
+      951,
+      573
+    ],
+    "width": 683,
+    "height": 495,
+    "file": "part1_q01.jpg",
+    "fallback": false
+  },
+  {
+    "test": 5,
+    "part": 1,
+    "questions": "q02",
+    "page": 59,
+    "bbox": [
+      266,
+      797,
+      950,
+      1292
+    ],
+    "width": 684,
+    "height": 495,
+    "file": "part1_q02.jpg",
+    "fallback": false
+  },
+  {
+    "test": 5,
+    "part": 1,
+    "questions": "q03",
+    "page": 60,
+    "bbox": [
+      292,
+      76,
+      978,
+      572
+    ],
+    "width": 686,
+    "height": 496,
+    "file": "part1_q03.jpg",
+    "fallback": false
+  },
+  {
+    "test": 5,
+    "part": 1,
+    "questions": "q04",
+    "page": 60,
+    "bbox": [
+      428,
+      795,
+      858,
+      1419
+    ],
+    "width": 430,
+    "height": 624,
+    "file": "part1_q04.jpg",
+    "fallback": false
+  },
+  {
+    "test": 5,
+    "part": 1,
+    "questions": "q05",
+    "page": 61,
+    "bbox": [
+      274,
+      75,
+      958,
+      570
+    ],
+    "width": 684,
+    "height": 495,
+    "file": "part1_q05.jpg",
+    "fallback": false
+  },
+  {
+    "test": 5,
+    "part": 1,
+    "questions": "q06",
+    "page": 61,
+    "bbox": [
+      268,
+      793,
+      955,
+      1288
+    ],
+    "width": 687,
+    "height": 495,
+    "file": "part1_q06.jpg",
+    "fallback": false
+  },
+  {
+    "test": 5,
+    "part": 3,
+    "questions": "q65-67",
+    "page": 66,
+    "bbox": [
+      143,
+      80,
+      530,
+      407
+    ],
+    "width": 387,
+    "height": 327,
+    "file": "part3_q65-67.jpg",
+    "fallback": false
+  },
+  {
+    "test": 5,
+    "part": 3,
+    "questions": "q68-70",
+    "page": 66,
+    "bbox": [
+      661,
+      84,
+      1052,
+      257
+    ],
+    "width": 391,
+    "height": 173,
+    "file": "part3_q68-70.jpg",
+    "fallback": false
+  },
+  {
+    "test": 5,
+    "part": 4,
+    "questions": "q92-94",
+    "page": 68,
+    "bbox": [
+      604,
+      631,
+      1100,
+      824
+    ],
+    "width": 496,
+    "height": 193,
+    "file": "part4_q92-94.jpg",
+    "fallback": false
+  },
+  {
+    "test": 5,
+    "part": 4,
+    "questions": "q95-97",
+    "page": 69,
+    "bbox": [
+      60,
+      72,
+      566,
+      336
+    ],
+    "width": 506,
+    "height": 264,
+    "file": "part4_q95-97.jpg",
+    "fallback": false
+  },
+  {
+    "test": 5,
+    "part": 4,
+    "questions": "q98-100",
+    "page": 69,
+    "bbox": [
+      587,
+      75,
+      1083,
+      255
+    ],
+    "width": 496,
+    "height": 180,
+    "file": "part4_q98-100.jpg",
+    "fallback": false
+  }
+]

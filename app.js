@@ -257,11 +257,16 @@
   function getBookTitle(bookId) {
     const found = state.books.find((b) => b.id === bookId);
     if (found) return found.title;
-    return bookId === 'ets-2026' ? 'ETS TOEIC 2026' : 'Hackers TOEIC 3';
+    if (bookId === 'ets-2026') return 'ETS TOEIC 2026';
+    if (bookId === 'hackers-2') return 'Hackers TOEIC 2';
+    return 'Hackers TOEIC 3';
   }
 
   function getShortBookLabel(bookId) {
-    return bookId === 'ets-2026' ? 'ETS 2026' : 'Hackers 3';
+    if (bookId === 'ets-2026') return 'ETS 2026';
+    if (bookId === 'hackers-2') return 'Hackers 2';
+    if (bookId === 'hackers-3') return 'Hackers 3';
+    return getBookTitle(bookId);
   }
 
   function isMultiTrack(testData) {
@@ -660,7 +665,12 @@
             ? '<span class="badge badge-accent">Complete (Simulated)</span>'
             : '<span class="badge badge-success">Complete</span>';
 
-        const bookBadgeClass = meta.book === 'ets-2026' ? 'badge book-badge is-ets' : 'badge book-badge';
+        const bookBadgeClass =
+          meta.book === 'ets-2026'
+            ? 'badge book-badge is-ets'
+            : meta.book === 'hackers-2'
+              ? 'badge book-badge is-h2'
+              : 'badge book-badge';
         const bookBadge = `<span class="${bookBadgeClass}">${escapeHtml(getBookTitle(meta.book))}</span>`;
 
         const missingHtml = hasSimNotes
@@ -1705,6 +1715,20 @@
       id: t.id || `hackers-3-test-${String(t.test_id).padStart(2, '0')}`,
       base_dir: t.base_dir || `extracted/test-${String(t.test_id).padStart(2, '0')}`,
     }));
+
+    if (els.bookTabs) {
+      const tabItems = [{ id: 'all', label: `All Books (${state.index.length})` }];
+      for (const book of state.books) {
+        const count = state.index.filter((t) => t.book === book.id).length;
+        if (count > 0) tabItems.push({ id: book.id, label: `${book.title} (${count})` });
+      }
+      els.bookTabs.innerHTML = tabItems
+        .map(
+          (item) =>
+            `<button type="button" class="book-tab-btn" data-book="${escapeHtml(item.id)}" aria-pressed="${state.activeBook === item.id}">${escapeHtml(item.label)}</button>`
+        )
+        .join('');
+    }
 
     for (const book of state.books) {
       const bookTests = state.index.filter((t) => t.book === book.id);

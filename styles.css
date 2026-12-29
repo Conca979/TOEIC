@@ -535,6 +535,11 @@ html.no-native-switch input[type="checkbox"][switch]:checked::before {
   color: var(--accent-color);
 }
 
+.book-badge.is-h2 {
+  background: var(--success-soft);
+  color: var(--success-color);
+}
+
 .audio-track-btn.is-playing {
   background: var(--accent-soft);
   border-color: var(--accent-color);

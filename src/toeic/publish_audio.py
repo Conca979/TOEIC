@@ -380,7 +380,7 @@ def main() -> None:
 
     exit_code = 0
     if args.book:
-        targets = ["hackers-3", "ets-2026"] if args.book == "all" else [args.book]
+        targets = ["hackers-3", "ets-2026", "hackers-2"] if args.book == "all" else [args.book]
         for book_key in targets:
             preset = PRESETS[book_key]
             assets = collect_assets(preset.source_dir, args.pattern, preset.asset_namer)

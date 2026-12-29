@@ -15,12 +15,19 @@ draft.txt
 zipfile.zip
 Hacker 3/*.pdf
 Hacker 3/Hacker 3 Key/
+HACKER 2/*.pdf
+HACKER 2/KEY RC HACKER 2/
+HACKER 2/AUDIO HACKER/*.bak
 ETS_2026/**/*.pdf
 ETS_2026/**/*.zip
 extracted/test-*/source_listening.pdf
 extracted/test-*/source_reading.pdf
 extracted/test-*/ocr_*.txt
 extracted/test-*/pages/
+extracted/hackers-2/test-*/ocr_*.txt
+extracted/hackers-2/test-*/listening_seed.json
+extracted/hackers-2/test-*/pages/
+extracted/hackers-2/test-*/parts/
 extracted/ets-2026/test-*/pages/
 extracted/ets-2026/test-*/parts/
 

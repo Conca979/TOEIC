@@ -156,7 +156,7 @@ def assemble_test(test_id: int, out_root: Path = Path("extracted/ets-2026")) -> 
 
 
 def update_index(extracted_root: Path = Path("extracted")) -> None:
-    """Update extracted/index.json with both Hackers TOEIC 3 and ETS TOEIC 2026 test catalogs."""
+    """Update extracted/index.json across Hackers TOEIC 3, Hackers TOEIC 2, and ETS TOEIC 2026."""
     index_path = extracted_root / "index.json"
     existing_h3_notes: dict[int, list[str]] = {}
     if index_path.is_file():
@@ -191,7 +191,32 @@ def update_index(extracted_root: Path = Path("extracted")) -> None:
             "missing_notes": existing_h3_notes.get(t, data.get("missing_notes", [])),
         })
 
-    # 2. ETS TOEIC 2026 (up to 10 tests under extracted/ets-2026/test-01..10)
+    # 2. Hackers TOEIC 2 (up to 10 tests under extracted/hackers-2/test-01..10)
+    h2_root = extracted_root / "hackers-2"
+    for t in range(1, 11):
+        test_dir = h2_root / f"test-{t:02d}"
+        json_path = test_dir / "test.json"
+        if not json_path.is_file():
+            continue
+        data = json.loads(json_path.read_text(encoding="utf-8"))
+        manifest_path = test_dir / "images/manifest.json"
+        img_count = len(json.loads(manifest_path.read_text(encoding="utf-8"))) if manifest_path.is_file() else 0
+        tests.append({
+            "id": f"hackers-2-test-{t:02d}",
+            "book": "hackers-2",
+            "test_id": t,
+            "title": data.get("title", f"Hackers TOEIC 2 - Test {t:02d}"),
+            "base_dir": f"extracted/hackers-2/test-{t:02d}",
+            "json_path": f"hackers-2/test-{t:02d}/test.json",
+            "audio_file": data.get("audio_file", f"HACKER 2/AUDIO HACKER/TEST {t}.mp3"),
+            "audio_asset": f"H2-TEST-{t:02d}.mp3",
+            "question_count": 200,
+            "image_count": img_count,
+            "complete": len(validate_test(t, h2_root)) == 0,
+            "missing_notes": data.get("missing_notes", []),
+        })
+
+    # 3. ETS TOEIC 2026 (up to 10 tests under extracted/ets-2026/test-01..10)
     ets_root = extracted_root / "ets-2026"
     for t in range(1, 11):
         test_dir = ets_root / f"test-{t:02d}"
@@ -221,6 +246,11 @@ def update_index(extracted_root: Path = Path("extracted")) -> None:
                 "id": "hackers-3",
                 "title": "Hackers TOEIC 3",
                 "audio_release_base": "https://github.com/Conca979/TOEIC/releases/download/audio-hackers-3",
+            },
+            {
+                "id": "hackers-2",
+                "title": "Hackers TOEIC 2",
+                "audio_release_base": "https://github.com/Conca979/TOEIC/releases/download/audio-hackers-2",
             },
             {
                 "id": "ets-2026",
