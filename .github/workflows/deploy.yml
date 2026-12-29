@@ -25,7 +25,7 @@ jobs:
 
       - name: Assemble static site artifact
         run: |
-          mkdir -p _site/extracted "_site/Hacker 3/AUDIO" "_site/ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio"
+          mkdir -p _site/extracted
           cp index.html styles.css app.js sync.js _site/
           touch _site/.nojekyll
           cp extracted/index.json _site/extracted/
@@ -41,8 +41,7 @@ jobs:
             cp "$dir/test.json" "_site/extracted/ets-2026/$name/"
             cp -r "$dir/images/." "_site/extracted/ets-2026/$name/images/"
           done
-          cp "Hacker 3/AUDIO/"*.mp3 "_site/Hacker 3/AUDIO/"
-          cp "ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/"*.mp3 "_site/ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/"
+          du -sh _site
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

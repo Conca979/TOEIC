@@ -17,10 +17,10 @@ Static, responsive web application for practicing 20 full-length TOEIC tests acr
 - `firebase.json`, `.firebaserc`, `firestore.rules`, `firestore.indexes.json`: Firebase CLI configuration and per-user Firestore Security Rules.
 - `extracted/index.json`: multi-book catalog covering all 20 tests.
 - `extracted/test-XX/` and `extracted/ets-2026/test-XX/`: per-test `test.json` and `images/` (cropped Listening visuals).
-- `Hacker 3/AUDIO/TEST 1.mp3` ... `TEST 10.mp3`: full-length Listening audio tracks for Hackers TOEIC 3.
-- `ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/`: 540 per-question/group MP3 tracks for ETS TOEIC 2026.
-- `src/toeic/`: Python extraction, OCR fallback, assembly, and validation utilities (`extract_images.py`, `prepare_tests.py`, `prepare_ets2026.py`, `assemble_ets2026.py`, `win_ocr.py`, `validate_test.py`).
-- `.github/workflows/deploy.yml`: GitHub Actions workflow for deploying `_site/` to GitHub Pages.
+- `Hacker 3/AUDIO/TEST 1.mp3` ... `TEST 10.mp3`: local Listening audio tracks for Hackers TOEIC 3 (gitignored; hosted on GitHub Release `audio-hackers-3` as `H3-TEST-01.mp3`..`H3-TEST-10.mp3`).
+- `ETS_2026/ETS 2026 BẢN FULL/LISTENING/Audio/`: local 540 per-question/group MP3 tracks for ETS TOEIC 2026 (gitignored; hosted on GitHub Release `audio-ets-2026`).
+- `src/toeic/`: Python extraction, OCR fallback, assembly, audio publishing, and validation utilities (`extract_images.py`, `prepare_tests.py`, `prepare_ets2026.py`, `assemble_ets2026.py`, `publish_audio.py`, `win_ocr.py`, `validate_test.py`).
+- `.github/workflows/deploy.yml`: GitHub Actions workflow for deploying `_site/` (HTML/CSS/JS, JSON datasets, and Listening images; MP3s streamed from GitHub Releases) to GitHub Pages.
 
 ## Local Development
 
@@ -30,7 +30,17 @@ Serve the repository root with any static HTTP server:
 uv run python -m http.server 8123 --bind 127.0.0.1
 ```
 
-Then open `http://127.0.0.1:8123/` in your browser.
+Then open `http://127.0.0.1:8123/` in your browser. Local development serves local MP3 files by default; append `?audio=remote` to test GitHub Releases playback locally.
+
+## Publishing Audio Assets
+
+Audio files are hosted per book on GitHub Releases to keep the repository and GitHub Pages artifact well under 1 GB. To upload or verify release assets (requires authenticated `gh` CLI):
+
+```sh
+uv run python -m toeic.publish_audio --book all
+uv run python -m toeic.publish_audio --book hackers-2
+uv run python -m toeic.publish_audio --tag audio-ets-2027 --dir "<path-to-mp3s>"
+```
 
 ## Validation
 

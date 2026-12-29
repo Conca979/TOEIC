@@ -24,6 +24,12 @@ extracted/test-*/pages/
 extracted/ets-2026/test-*/pages/
 extracted/ets-2026/test-*/parts/
 
+# Listening audio assets (hosted on GitHub Releases; kept locally for dev)
+Hacker 3/AUDIO/*.mp3
+ETS_2026/**/*.mp3
+HACKER 2/**/*.mp3
+ETS_2027/**/*.mp3
+
 # Secrets - never commit
 .env
 *.env.local

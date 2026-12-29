@@ -305,6 +305,36 @@
     return `${getTestDir(testKey)}/${relPath}`;
   }
 
+  function shouldUseRemoteAudio() {
+    const mode = new URLSearchParams(window.location.search).get('audio');
+    if (mode === 'remote') return true;
+    if (mode === 'local') return false;
+    const host = window.location.hostname;
+    return host !== 'localhost' && host !== '127.0.0.1' && host !== '::1' && host !== '[::1]' && host !== '';
+  }
+
+  function getAudioReleaseBase(meta) {
+    if (meta && meta.audio_release_base) return meta.audio_release_base.replace(/\/+$/, '');
+    const book = meta ? state.books.find((b) => b.id === meta.book) : null;
+    if (book && book.audio_release_base) return book.audio_release_base.replace(/\/+$/, '');
+    return null;
+  }
+
+  function resolveAudioUrl(rawPath, meta) {
+    if (!rawPath) return '';
+    if (/^https?:\/\//i.test(rawPath)) return rawPath;
+    if (!shouldUseRemoteAudio()) return encodeURI(rawPath);
+
+    const releaseBase = getAudioReleaseBase(meta);
+    if (!releaseBase) return encodeURI(rawPath);
+
+    const useSingleAsset = Boolean(
+      meta && meta.audio_asset && (!meta.audio_tracks_count || rawPath === meta.audio_file)
+    );
+    const assetName = useSingleAsset ? meta.audio_asset : rawPath.split('/').pop();
+    return `${releaseBase}/${encodeURIComponent(assetName)}`;
+  }
+
   function formatPassageContent(raw) {
     const lines = String(raw || '').split('\n');
     const chunks = [];
@@ -526,6 +556,7 @@
   function loadAudioTrack(idx, autoplay = false, resetTime = true) {
     const testData = state.activeTestKey ? state.testCache.get(state.activeTestKey) : null;
     if (!isMultiTrack(testData)) return;
+    const meta = getTestMeta(state.activeTestKey);
     const tracks = testData.audio_tracks;
     const clamped = Math.max(0, Math.min(tracks.length - 1, idx));
     const track = tracks[clamped];
@@ -537,7 +568,7 @@
       saveAttempt();
     }
 
-    const src = encodeURI(track.src);
+    const src = resolveAudioUrl(track.src, meta);
     if (els.audioEl.getAttribute('src') !== src) {
       els.audioEl.setAttribute('src', src);
       els.audioEl.load();
@@ -565,7 +596,7 @@
     } else {
       els.audioPrevBtn.hidden = true;
       els.audioNextBtn.hidden = true;
-      const src = encodeURI(testData.audio_file);
+      const src = resolveAudioUrl(testData.audio_file, meta);
       if (els.audioEl.getAttribute('src') !== src) {
         els.audioEl.setAttribute('src', src);
         els.audioEl.load();
@@ -1424,12 +1455,13 @@
       const playTrackBtn = e.target.closest('[data-play-track]');
       if (playTrackBtn) {
         const testData = state.activeTestKey ? state.testCache.get(state.activeTestKey) : null;
+        const meta = getTestMeta(state.activeTestKey);
         if (isMultiTrack(testData)) {
           const trackKey = playTrackBtn.dataset.playTrack;
           const idx = testData.audio_tracks.findIndex((t) => t.key === trackKey);
           if (idx >= 0) {
             const track = testData.audio_tracks[idx];
-            if (state.audioTrackIndex === idx && els.audioEl.getAttribute('src') === encodeURI(track.src)) {
+            if (state.audioTrackIndex === idx && els.audioEl.getAttribute('src') === resolveAudioUrl(track.src, meta)) {
               if (els.audioEl.paused) els.audioEl.play().catch(() => {});
               else els.audioEl.pause();
             } else {

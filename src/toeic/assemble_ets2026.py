@@ -184,6 +184,7 @@ def update_index(extracted_root: Path = Path("extracted")) -> None:
             "base_dir": f"extracted/test-{t:02d}",
             "json_path": f"test-{t:02d}/test.json",
             "audio_file": data.get("audio_file", f"Hacker 3/AUDIO/TEST {t}.mp3"),
+            "audio_asset": f"H3-TEST-{t:02d}.mp3",
             "question_count": 200,
             "image_count": img_count,
             "complete": True,
@@ -216,8 +217,16 @@ def update_index(extracted_root: Path = Path("extracted")) -> None:
 
     catalog = {
         "books": [
-            {"id": "hackers-3", "title": "Hackers TOEIC 3"},
-            {"id": "ets-2026", "title": "ETS TOEIC 2026"},
+            {
+                "id": "hackers-3",
+                "title": "Hackers TOEIC 3",
+                "audio_release_base": "https://github.com/Conca979/TOEIC/releases/download/audio-hackers-3",
+            },
+            {
+                "id": "ets-2026",
+                "title": "ETS TOEIC 2026",
+                "audio_release_base": "https://github.com/Conca979/TOEIC/releases/download/audio-ets-2026",
+            },
         ],
         "tests": tests,
     }
