@@ -1,0 +1,145 @@
+{
+  "part1_q01.jpg": {
+    "type": "part1",
+    "question": 1,
+    "source_page": "lc_03.jpg",
+    "box_2d": [
+      65.0,
+      262.0,
+      504.0,
+      676.0
+    ],
+    "width": 1041,
+    "height": 1577
+  },
+  "part1_q02.jpg": {
+    "type": "part1",
+    "question": 2,
+    "source_page": "lc_03.jpg",
+    "box_2d": [
+      573.0,
+      154.0,
+      902.0,
+      788.0
+    ],
+    "width": 1581,
+    "height": 1191
+  },
+  "part1_q03.jpg": {
+    "type": "part1",
+    "question": 3,
+    "source_page": "lc_04.jpg",
+    "box_2d": [
+      70.0,
+      189.0,
+      424.0,
+      852.0
+    ],
+    "width": 670,
+    "height": 522
+  },
+  "part1_q04.jpg": {
+    "type": "part1",
+    "question": 4,
+    "source_page": "lc_04.jpg",
+    "box_2d": [
+      490.0,
+      178.0,
+      817.0,
+      834.0
+    ],
+    "width": 663,
+    "height": 483
+  },
+  "part1_q05.jpg": {
+    "type": "part1",
+    "question": 5,
+    "source_page": "lc_05.jpg",
+    "box_2d": [
+      61.0,
+      139.0,
+      413.0,
+      782.0
+    ],
+    "width": 601,
+    "height": 479
+  },
+  "part1_q06.jpg": {
+    "type": "part1",
+    "question": 6,
+    "source_page": "lc_05.jpg",
+    "box_2d": [
+      481.0,
+      153.0,
+      811.0,
+      784.0
+    ],
+    "width": 589,
+    "height": 450
+  },
+  "part3_q62-64.jpg": {
+    "type": "part3",
+    "group_id": "q62-64",
+    "source_page": "lc_09.jpg",
+    "box_2d": [
+      69.0,
+      539.0,
+      245.0,
+      863.0
+    ],
+    "width": 315,
+    "height": 249
+  },
+  "part3_q65-67.jpg": {
+    "type": "part3",
+    "group_id": "q65-67",
+    "source_page": "lc_10.jpg",
+    "box_2d": [
+      71.0,
+      167.0,
+      240.0,
+      426.0
+    ],
+    "width": 259,
+    "height": 241
+  },
+  "part3_q68-70.jpg": {
+    "type": "part3",
+    "group_id": "q68-70",
+    "source_page": "lc_10.jpg",
+    "box_2d": [
+      68.0,
+      553.0,
+      218.0,
+      889.0
+    ],
+    "width": 331,
+    "height": 214
+  },
+  "part4_q95-97.jpg": {
+    "type": "part4",
+    "group_id": "q95-97",
+    "source_page": "lc_13.jpg",
+    "box_2d": [
+      65.0,
+      89.0,
+      227.0,
+      449.0
+    ],
+    "width": 363,
+    "height": 244
+  },
+  "part4_q98-100.jpg": {
+    "type": "part4",
+    "group_id": "q98-100",
+    "source_page": "lc_13.jpg",
+    "box_2d": [
+      68.0,
+      568.0,
+      235.0,
+      810.0
+    ],
+    "width": 251,
+    "height": 252
+  }
+}

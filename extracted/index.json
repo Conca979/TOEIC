@@ -14,6 +14,11 @@
       "id": "ets-2026",
       "title": "ETS TOEIC 2026",
       "audio_release_base": "https://github.com/Conca979/TOEIC/releases/download/audio-ets-2026"
+    },
+    {
+      "id": "ets-2027",
+      "title": "ETS TOEIC 2027",
+      "audio_release_base": "https://github.com/Conca979/TOEIC/releases/download/audio-ets-2027"
     }
   ],
   "tests": [
@@ -428,6 +433,166 @@
       "image_count": 11,
       "complete": true,
       "missing_notes": []
+    },
+    {
+      "id": "ets-2027-test-01",
+      "book": "ets-2027",
+      "test_id": 1,
+      "title": "ETS TOEIC 2027 - Test 01",
+      "base_dir": "extracted/ets-2027/test-01",
+      "json_path": "ets-2027/test-01/test.json",
+      "audio_file": "ETS 2027/Audio/ETS_Official_LC_Full_2-1_(2026)/Test_01_Full_(2026).mp3",
+      "audio_asset": "E27-TEST-01.mp3",
+      "question_count": 200,
+      "image_count": 11,
+      "complete": true,
+      "missing_notes": [
+        "Listening answers verified via 2-pass Gemini Pro multimodal auditing (no official LC key sheet in source bundle); Reading answers match official ETS 2027 key sheets."
+      ]
+    },
+    {
+      "id": "ets-2027-test-02",
+      "book": "ets-2027",
+      "test_id": 2,
+      "title": "ETS TOEIC 2027 - Test 02",
+      "base_dir": "extracted/ets-2027/test-02",
+      "json_path": "ets-2027/test-02/test.json",
+      "audio_file": "ETS 2027/Audio/ETS_Official_LC_Full_2-1_(2026)/Test_02_Full_(2026).mp3",
+      "audio_asset": "E27-TEST-02.mp3",
+      "question_count": 200,
+      "image_count": 11,
+      "complete": true,
+      "missing_notes": [
+        "Listening answers verified via 2-pass Gemini Pro multimodal auditing (no official LC key sheet in source bundle); Reading answers match official ETS 2027 key sheets."
+      ]
+    },
+    {
+      "id": "ets-2027-test-03",
+      "book": "ets-2027",
+      "test_id": 3,
+      "title": "ETS TOEIC 2027 - Test 03",
+      "base_dir": "extracted/ets-2027/test-03",
+      "json_path": "ets-2027/test-03/test.json",
+      "audio_file": "ETS 2027/Audio/ETS_Official_LC_Full_2-1_(2026)/Test_03_Full_(2026).mp3",
+      "audio_asset": "E27-TEST-03.mp3",
+      "question_count": 200,
+      "image_count": 11,
+      "complete": true,
+      "missing_notes": [
+        "Listening answers verified via 2-pass Gemini Pro multimodal auditing (no official LC key sheet in source bundle); Reading answers match official ETS 2027 key sheets."
+      ]
+    },
+    {
+      "id": "ets-2027-test-04",
+      "book": "ets-2027",
+      "test_id": 4,
+      "title": "ETS TOEIC 2027 - Test 04",
+      "base_dir": "extracted/ets-2027/test-04",
+      "json_path": "ets-2027/test-04/test.json",
+      "audio_file": "ETS 2027/Audio/ETS_Official_LC_Full_2-1_(2026)/Test_04_Full_(2026).mp3",
+      "audio_asset": "E27-TEST-04.mp3",
+      "question_count": 200,
+      "image_count": 11,
+      "complete": true,
+      "missing_notes": [
+        "Listening answers verified via 2-pass Gemini Pro multimodal auditing (no official LC key sheet in source bundle); Reading answers match official ETS 2027 key sheets."
+      ]
+    },
+    {
+      "id": "ets-2027-test-05",
+      "book": "ets-2027",
+      "test_id": 5,
+      "title": "ETS TOEIC 2027 - Test 05",
+      "base_dir": "extracted/ets-2027/test-05",
+      "json_path": "ets-2027/test-05/test.json",
+      "audio_file": "ETS 2027/Audio/ETS_Official_LC_Full_2-1_(2026)/Test_05_Full_(2026).mp3",
+      "audio_asset": "E27-TEST-05.mp3",
+      "question_count": 200,
+      "image_count": 11,
+      "complete": true,
+      "missing_notes": [
+        "Listening answers verified via 2-pass Gemini Pro multimodal auditing (no official LC key sheet in source bundle); Reading answers match official ETS 2027 key sheets."
+      ]
+    },
+    {
+      "id": "ets-2027-test-06",
+      "book": "ets-2027",
+      "test_id": 6,
+      "title": "ETS TOEIC 2027 - Test 06",
+      "base_dir": "extracted/ets-2027/test-06",
+      "json_path": "ets-2027/test-06/test.json",
+      "audio_file": "ETS 2027/Audio/ETS_Official_LC_Full_2-2_(2026)/Test_06_Full_(2026).mp3",
+      "audio_asset": "E27-TEST-06.mp3",
+      "question_count": 200,
+      "image_count": 11,
+      "complete": true,
+      "missing_notes": [
+        "Listening answers verified via 2-pass Gemini Pro multimodal auditing (no official LC key sheet in source bundle); Reading answers match official ETS 2027 key sheets."
+      ]
+    },
+    {
+      "id": "ets-2027-test-07",
+      "book": "ets-2027",
+      "test_id": 7,
+      "title": "ETS TOEIC 2027 - Test 07",
+      "base_dir": "extracted/ets-2027/test-07",
+      "json_path": "ets-2027/test-07/test.json",
+      "audio_file": "ETS 2027/Audio/ETS_Official_LC_Full_2-2_(2026)/Test_07_Full_(2026).mp3",
+      "audio_asset": "E27-TEST-07.mp3",
+      "question_count": 200,
+      "image_count": 11,
+      "complete": true,
+      "missing_notes": [
+        "Listening answers verified via 2-pass Gemini Pro multimodal auditing (no official LC key sheet in source bundle); Reading answers match official ETS 2027 key sheets."
+      ]
+    },
+    {
+      "id": "ets-2027-test-08",
+      "book": "ets-2027",
+      "test_id": 8,
+      "title": "ETS TOEIC 2027 - Test 08",
+      "base_dir": "extracted/ets-2027/test-08",
+      "json_path": "ets-2027/test-08/test.json",
+      "audio_file": "ETS 2027/Audio/ETS_Official_LC_Full_2-2_(2026)/Test_08_Full_(2026).mp3",
+      "audio_asset": "E27-TEST-08.mp3",
+      "question_count": 200,
+      "image_count": 11,
+      "complete": true,
+      "missing_notes": [
+        "Listening answers verified via 2-pass Gemini Pro multimodal auditing (no official LC key sheet in source bundle); Reading answers match official ETS 2027 key sheets."
+      ]
+    },
+    {
+      "id": "ets-2027-test-09",
+      "book": "ets-2027",
+      "test_id": 9,
+      "title": "ETS TOEIC 2027 - Test 09",
+      "base_dir": "extracted/ets-2027/test-09",
+      "json_path": "ets-2027/test-09/test.json",
+      "audio_file": "ETS 2027/Audio/ETS_Official_LC_Full_2-2_(2026)/Test_09_Full_(2026).mp3",
+      "audio_asset": "E27-TEST-09.mp3",
+      "question_count": 200,
+      "image_count": 11,
+      "complete": true,
+      "missing_notes": [
+        "Listening answers verified via 2-pass Gemini Pro multimodal auditing (no official LC key sheet in source bundle); Reading answers match official ETS 2027 key sheets."
+      ]
+    },
+    {
+      "id": "ets-2027-test-10",
+      "book": "ets-2027",
+      "test_id": 10,
+      "title": "ETS TOEIC 2027 - Test 10",
+      "base_dir": "extracted/ets-2027/test-10",
+      "json_path": "ets-2027/test-10/test.json",
+      "audio_file": "ETS 2027/Audio/ETS_Official_LC_Full_2-2_(2026)/Test_10_Full_(2026).mp3",
+      "audio_asset": "E27-TEST-10.mp3",
+      "question_count": 200,
+      "image_count": 11,
+      "complete": true,
+      "missing_notes": [
+        "Listening answers verified via 2-pass Gemini Pro multimodal auditing (no official LC key sheet in source bundle); Reading answers match official ETS 2027 key sheets."
+      ]
     }
   ]
 }

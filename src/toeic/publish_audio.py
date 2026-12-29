@@ -34,6 +34,7 @@ class BookPreset:
     notes: str
     source_dir: Path
     asset_namer: Callable[[Path], str]
+    recursive: bool = False
 
 
 def _hackers3_namer(path: Path) -> str:
@@ -48,6 +49,13 @@ def _hackers2_namer(path: Path) -> str:
     if not match:
         raise ValueError(f"Unexpected Hackers 2 audio filename: {path.name}")
     return f"H2-TEST-{int(match.group(1)):02d}.mp3"
+
+
+def _ets2027_namer(path: Path) -> str:
+    match = re.fullmatch(r"Test_(\d+)_Full_\(\d+\)\.mp3", path.name, flags=re.IGNORECASE)
+    if not match:
+        raise ValueError(f"Unexpected ETS 2027 audio filename: {path.name}")
+    return f"E27-TEST-{int(match.group(1)):02d}.mp3"
 
 
 def _sanitize_basename(path: Path) -> str:
@@ -79,6 +87,15 @@ PRESETS: dict[str, BookPreset] = {
         notes="Listening MP3 assets for Hackers TOEIC 2 (H2-TEST-01.mp3..H2-TEST-10.mp3).",
         source_dir=Path("HACKER 2/AUDIO HACKER"),
         asset_namer=_hackers2_namer,
+    ),
+    "ets-2027": BookPreset(
+        book_id="ets-2027",
+        tag="audio-ets-2027",
+        title="ETS TOEIC 2027 Audio",
+        notes="Listening MP3 assets for ETS TOEIC 2027 (Tests 01-10, E27-TEST-01.mp3..E27-TEST-10.mp3).",
+        source_dir=Path("ETS 2027/Audio"),
+        asset_namer=_ets2027_namer,
+        recursive=True,
     ),
 }
 
@@ -236,10 +253,15 @@ def upload_single_asset(
     raise RuntimeError(f"Exhausted retries for {asset.asset_name}")
 
 
-def collect_assets(source_dir: Path, pattern: str, namer: Callable[[Path], str]) -> list[AudioAsset]:
+def collect_assets(
+    source_dir: Path,
+    pattern: str,
+    namer: Callable[[Path], str],
+    recursive: bool = False,
+) -> list[AudioAsset]:
     if not source_dir.is_dir():
         raise FileNotFoundError(f"Audio directory not found: {source_dir}")
-    files = sorted(source_dir.glob(pattern))
+    files = sorted(source_dir.rglob(pattern) if recursive else source_dir.glob(pattern))
     if not files:
         raise FileNotFoundError(f"No files matching {pattern!r} in {source_dir}")
 
@@ -380,10 +402,15 @@ def main() -> None:
 
     exit_code = 0
     if args.book:
-        targets = ["hackers-3", "ets-2026", "hackers-2"] if args.book == "all" else [args.book]
+        targets = ["hackers-3", "ets-2026", "hackers-2", "ets-2027"] if args.book == "all" else [args.book]
         for book_key in targets:
             preset = PRESETS[book_key]
-            assets = collect_assets(preset.source_dir, args.pattern, preset.asset_namer)
+            assets = collect_assets(
+                preset.source_dir,
+                args.pattern,
+                preset.asset_namer,
+                recursive=preset.recursive,
+            )
             rc = publish(
                 repo=args.repo,
                 tag=preset.tag,

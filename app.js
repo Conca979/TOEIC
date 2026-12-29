@@ -257,12 +257,14 @@
   function getBookTitle(bookId) {
     const found = state.books.find((b) => b.id === bookId);
     if (found) return found.title;
+    if (bookId === 'ets-2027') return 'ETS TOEIC 2027';
     if (bookId === 'ets-2026') return 'ETS TOEIC 2026';
     if (bookId === 'hackers-2') return 'Hackers TOEIC 2';
     return 'Hackers TOEIC 3';
   }
 
   function getShortBookLabel(bookId) {
+    if (bookId === 'ets-2027') return 'ETS 2027';
     if (bookId === 'ets-2026') return 'ETS 2026';
     if (bookId === 'hackers-2') return 'Hackers 2';
     if (bookId === 'hackers-3') return 'Hackers 3';
@@ -658,24 +660,34 @@
         const best = testHist.length ? Math.max(...testHist.map((h) => h.totalScaled)) : null;
         const last = testHist.length ? testHist[0].totalScaled : null;
 
-        const hasSimNotes = Boolean(meta.missing_notes && meta.missing_notes.length);
+        const notesList = Array.isArray(meta.missing_notes) ? meta.missing_notes : [];
+        const notesText = notesList.join(' ');
+        const hasNotes = notesList.length > 0;
+        const isSimulated = hasNotes && /simulated/i.test(notesText);
+        const isAiKey = hasNotes && /gemini|ai[- ]?verified|no official key/i.test(notesText);
         const statusBadge = !meta.complete
           ? '<span class="badge badge-warn">Partial PDF</span>'
-          : hasSimNotes
+          : isSimulated
             ? '<span class="badge badge-accent">Complete (Simulated)</span>'
-            : '<span class="badge badge-success">Complete</span>';
+            : isAiKey
+              ? '<span class="badge badge-accent">Complete (AI Key)</span>'
+              : '<span class="badge badge-success">Complete</span>';
 
         const bookBadgeClass =
-          meta.book === 'ets-2026'
-            ? 'badge book-badge is-ets'
-            : meta.book === 'hackers-2'
-              ? 'badge book-badge is-h2'
-              : 'badge book-badge';
+          meta.book === 'ets-2027'
+            ? 'badge book-badge is-ets27'
+            : meta.book === 'ets-2026'
+              ? 'badge book-badge is-ets'
+              : meta.book === 'hackers-2'
+                ? 'badge book-badge is-h2'
+                : 'badge book-badge';
         const bookBadge = `<span class="${bookBadgeClass}">${escapeHtml(getBookTitle(meta.book))}</span>`;
 
-        const missingHtml = hasSimNotes
-          ? `<div class="muted-text" style="font-size:0.78rem;">Includes simulated Q1-2, Q65-70, Q71-82 generated from script.md.</div>`
-          : '';
+        const missingHtml = !hasNotes
+          ? ''
+          : isSimulated
+            ? `<div class="muted-text" style="font-size:0.78rem;">Includes simulated Q1-2, Q65-70, Q71-82 generated from script.md.</div>`
+            : `<div class="muted-text" style="font-size:0.78rem;">${escapeHtml(notesText)}</div>`;
 
         const primaryLabel = attempt && attempt.submitted
           ? 'Review Test'
@@ -946,9 +958,12 @@
     els.nextPartBtn.disabled = disableNext;
     els.nextPartFooterBtn.disabled = disableNext;
 
-    if (testData.missing_notes && testData.missing_notes.length > 0 && state.activePart <= 4) {
+    const noteText = Array.isArray(testData.missing_notes) ? testData.missing_notes.join(' ') : '';
+    const isAiKeyNote = /gemini|ai[- ]?verified|no official key/i.test(noteText);
+    if (noteText && (isAiKeyNote || state.activePart <= 4)) {
       els.missingBanner.hidden = false;
-      els.missingBanner.innerHTML = `<strong>Source PDF Notice:</strong> ${escapeHtml(testData.missing_notes.join(' '))}`;
+      const label = isAiKeyNote ? 'Answer Key Notice:' : 'Source PDF Notice:';
+      els.missingBanner.innerHTML = `<strong>${label}</strong> ${escapeHtml(noteText)}`;
     } else {
       els.missingBanner.hidden = true;
     }
@@ -1707,7 +1722,9 @@
     const catalog = await res.json();
     state.books = catalog.books || [
       { id: 'hackers-3', title: 'Hackers TOEIC 3' },
+      { id: 'hackers-2', title: 'Hackers TOEIC 2' },
       { id: 'ets-2026', title: 'ETS TOEIC 2026' },
+      { id: 'ets-2027', title: 'ETS TOEIC 2027' },
     ];
     state.index = (catalog.tests || []).map((t) => ({
       ...t,

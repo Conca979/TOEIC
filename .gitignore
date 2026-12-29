@@ -20,6 +20,9 @@ HACKER 2/KEY RC HACKER 2/
 HACKER 2/AUDIO HACKER/*.bak
 ETS_2026/**/*.pdf
 ETS_2026/**/*.zip
+ETS 2027/
+ETS 2027 - reading only/
+ETS_2027/
 extracted/test-*/source_listening.pdf
 extracted/test-*/source_reading.pdf
 extracted/test-*/ocr_*.txt
@@ -30,6 +33,10 @@ extracted/hackers-2/test-*/pages/
 extracted/hackers-2/test-*/parts/
 extracted/ets-2026/test-*/pages/
 extracted/ets-2026/test-*/parts/
+extracted/ets-2027/test-*/pages/
+extracted/ets-2027/test-*/parts/
+extracted/ets-2027/test-*/audio_chunks/
+extracted/ets-2027/token_usage.jsonl
 
 # Listening audio assets (hosted on GitHub Releases; kept locally for dev)
 Hacker 3/AUDIO/*.mp3
@@ -42,3 +49,4 @@ ETS_2027/**/*.mp3
 *.env.local
 *-firebase-adminsdk-*.json
 service-account*.json
+draft.md

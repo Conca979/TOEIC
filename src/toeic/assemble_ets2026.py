@@ -240,6 +240,31 @@ def update_index(extracted_root: Path = Path("extracted")) -> None:
             "missing_notes": data.get("missing_notes", []),
         })
 
+    # 4. ETS TOEIC 2027 (up to 10 tests under extracted/ets-2027/test-01..10)
+    ets27_root = extracted_root / "ets-2027"
+    for t in range(1, 11):
+        test_dir = ets27_root / f"test-{t:02d}"
+        json_path = test_dir / "test.json"
+        if not json_path.is_file():
+            continue
+        data = json.loads(json_path.read_text(encoding="utf-8"))
+        manifest_path = test_dir / "images/manifest.json"
+        img_count = len(json.loads(manifest_path.read_text(encoding="utf-8"))) if manifest_path.is_file() else 0
+        tests.append({
+            "id": f"ets-2027-test-{t:02d}",
+            "book": "ets-2027",
+            "test_id": t,
+            "title": data.get("title", f"ETS TOEIC 2027 - Test {t:02d}"),
+            "base_dir": f"extracted/ets-2027/test-{t:02d}",
+            "json_path": f"ets-2027/test-{t:02d}/test.json",
+            "audio_file": data.get("audio_file"),
+            "audio_asset": f"E27-TEST-{t:02d}.mp3",
+            "question_count": 200,
+            "image_count": img_count,
+            "complete": len(validate_test(t, ets27_root)) == 0,
+            "missing_notes": data.get("missing_notes", []),
+        })
+
     catalog = {
         "books": [
             {
@@ -256,6 +281,11 @@ def update_index(extracted_root: Path = Path("extracted")) -> None:
                 "id": "ets-2026",
                 "title": "ETS TOEIC 2026",
                 "audio_release_base": "https://github.com/Conca979/TOEIC/releases/download/audio-ets-2026",
+            },
+            {
+                "id": "ets-2027",
+                "title": "ETS TOEIC 2027",
+                "audio_release_base": "https://github.com/Conca979/TOEIC/releases/download/audio-ets-2027",
             },
         ],
         "tests": tests,

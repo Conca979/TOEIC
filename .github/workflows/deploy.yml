@@ -47,6 +47,12 @@ jobs:
             cp "$dir/test.json" "_site/extracted/ets-2026/$name/"
             cp -r "$dir/images/." "_site/extracted/ets-2026/$name/images/"
           done
+          for dir in extracted/ets-2027/test-*; do
+            name=$(basename "$dir")
+            mkdir -p "_site/extracted/ets-2027/$name/images"
+            cp "$dir/test.json" "_site/extracted/ets-2027/$name/"
+            cp -r "$dir/images/." "_site/extracted/ets-2027/$name/images/"
+          done
           du -sh _site
 
       - name: Upload Pages artifact
