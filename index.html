@@ -39,6 +39,7 @@
             <span class="switch-text">Listening Script</span>
           </label>
 
+          <button type="button" id="cbt-enter-btn" class="btn btn-outline">IIG CBT View</button>
           <button type="button" id="palette-open-btn" class="btn btn-outline">
             Questions (<span id="answered-count">0</span>/200)
           </button>
@@ -200,6 +201,175 @@
       <audio id="test-audio" preload="metadata"></audio>
     </div>
   </footer>
+
+  <section id="cbt-shell" class="cbt-shell" hidden aria-label="Official IIG CBT Exam Interface">
+    <header class="cbt-topbar">
+      <div class="cbt-topbar-left">
+        <button type="button" id="cbt-brand-btn" class="cbt-logo-badge" title="Back to Test Overview">
+          <span class="cbt-logo-bars" aria-hidden="true">
+            <span class="cbt-bar cbt-bar-orange"></span>
+            <span class="cbt-bar cbt-bar-amber"></span>
+            <span class="cbt-bar cbt-bar-blue"></span>
+          </span>
+          <span class="cbt-logo-text">
+            <strong>TOEIC</strong>
+            <small>CBT SIMULATOR</small>
+          </span>
+        </button>
+        <button type="button" id="cbt-exit-study-btn" class="cbt-ghost-btn" title="Switch to Study View (keeps all answers and timer)">
+          Study View
+        </button>
+      </div>
+
+      <div id="cbt-status-title" class="cbt-status-title" aria-live="polite">
+        Listening: Questions 1 of 200
+      </div>
+
+      <div class="cbt-topbar-right">
+        <div class="cbt-volume-wrap">
+          <button type="button" id="cbt-volume-btn" class="cbt-icon-pill cbt-pill-blue" aria-label="Audio Volume and Controls" aria-expanded="false" aria-controls="cbt-volume-popover" title="Volume &amp; Audio">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+            </svg>
+          </button>
+          <div id="cbt-volume-popover" class="cbt-volume-popover" hidden>
+            <div class="cbt-vol-row">
+              <label for="cbt-volume-range">Volume</label>
+              <span id="cbt-volume-pct">100%</span>
+            </div>
+            <input id="cbt-volume-range" type="range" min="0" max="100" value="100" step="1" aria-label="Audio Volume">
+            <div id="cbt-audio-mini" class="cbt-audio-mini">
+              <div class="cbt-audio-mini-meta">
+                <span id="cbt-audio-mini-label">Audio ready</span>
+                <span id="cbt-audio-mini-clock">00:00 / 00:00</span>
+              </div>
+              <div class="cbt-audio-mini-actions">
+                <button type="button" id="cbt-audio-play-btn" class="btn btn-primary btn-xs">Play Audio</button>
+                <label class="cbt-mini-check" id="cbt-autoadvance-wrap">
+                  <input id="cbt-autoadvance-toggle" type="checkbox" checked>
+                  <span>Auto-advance</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="cbt-progress-pill" class="cbt-pill cbt-pill-white" title="Answered questions">
+          <span id="cbt-answered-count">0/200</span>
+        </button>
+
+        <button type="button" id="cbt-timer-pill" class="cbt-pill cbt-pill-blue" title="Click to toggle timer pause in Practice mode or hide/show clock">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+          <span id="cbt-timer-display">02:00:00</span>
+        </button>
+
+        <button type="button" id="cbt-submit-btn" class="cbt-pill cbt-pill-orange">
+          Submit
+        </button>
+      </div>
+    </header>
+
+    <div id="cbt-review-strip" class="cbt-review-strip" hidden>
+      <span id="cbt-review-summary"></span>
+      <div class="cbt-review-strip-actions">
+        <label class="cbt-mini-check">
+          <input id="cbt-review-details-toggle" type="checkbox" checked>
+          <span>Show Explanations &amp; Scripts</span>
+        </label>
+        <button type="button" id="cbt-open-score-btn" class="btn btn-outline btn-xs">Score Report</button>
+        <button type="button" id="cbt-review-study-btn" class="btn btn-primary btn-xs">Open Study View</button>
+      </div>
+    </div>
+
+    <div class="cbt-stage">
+      <div class="cbt-split-grid">
+        <section class="cbt-pane cbt-pane-left" id="cbt-left-pane" aria-label="Directions and Passage">
+          <div id="cbt-left-content" class="cbt-pane-inner"></div>
+        </section>
+
+        <section class="cbt-pane cbt-pane-right" id="cbt-right-pane" aria-label="Questions">
+          <div id="cbt-right-content" class="cbt-pane-inner"></div>
+        </section>
+      </div>
+    </div>
+
+    <footer id="cbt-bottombar" class="cbt-bottombar">
+      <div class="cbt-bottom-left">
+        <label id="cbt-mark-wrap" class="cbt-mark-label" for="cbt-mark-checkbox">
+          <input id="cbt-mark-checkbox" type="checkbox">
+          <span>Mark item for review</span>
+        </label>
+
+        <div id="cbt-listening-bar" class="cbt-listening-bar" hidden>
+          <button type="button" id="cbt-lc-play-btn" class="cbt-lc-play-btn">Play Listening Audio</button>
+          <span id="cbt-lc-clock" class="cbt-lc-clock">00:00 / 00:00</span>
+          <span id="cbt-lc-hint" class="cbt-lc-hint"></span>
+        </div>
+      </div>
+
+      <div id="cbt-bottom-right" class="cbt-bottom-right">
+        <button type="button" id="cbt-lc-next-btn" class="cbt-lc-next-btn" hidden>
+          Next Question &rsaquo;
+        </button>
+        <button type="button" id="cbt-lc-to-rc-btn" class="cbt-lc-rc-btn" hidden>
+          Proceed to Reading &rsaquo;
+        </button>
+        <button type="button" id="cbt-nav-list-btn" class="cbt-nav-square cbt-nav-list" aria-label="Question List" title="Question List">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="3" y="5" width="3" height="3" rx="0.5"/>
+            <rect x="8" y="5.5" width="13" height="2" rx="0.5"/>
+            <rect x="3" y="10.5" width="3" height="3" rx="0.5"/>
+            <rect x="8" y="11" width="13" height="2" rx="0.5"/>
+            <rect x="3" y="16" width="3" height="3" rx="0.5"/>
+            <rect x="8" y="16.5" width="13" height="2" rx="0.5"/>
+          </svg>
+        </button>
+        <button type="button" id="cbt-prev-btn" class="cbt-nav-square cbt-nav-green" aria-label="Previous Screen" title="Previous">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <button type="button" id="cbt-next-btn" class="cbt-nav-square cbt-nav-green" aria-label="Next Screen" title="Next">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+    </footer>
+  </section>
+
+  <dialog id="cbt-nav-dialog" closedby="any" aria-labelledby="cbt-nav-dialog-title">
+    <div class="cbt-dialog-panel">
+      <div class="cbt-dialog-head">
+        <h1 id="cbt-nav-dialog-title" class="cbt-dialog-title">Question Navigator</h1>
+        <button type="button" id="cbt-nav-dialog-close" class="cbt-dialog-x" aria-label="Close">&times;</button>
+      </div>
+      <div class="cbt-dialog-legend">
+        <span><i class="cbt-tile-dot is-answered"></i> Answered</span>
+        <span><i class="cbt-tile-dot is-marked"></i> Marked for review</span>
+        <span><i class="cbt-tile-dot is-unanswered"></i> Unanswered</span>
+      </div>
+      <div id="cbt-nav-dialog-body" class="cbt-dialog-body"></div>
+    </div>
+  </dialog>
+
+  <dialog id="cbt-submit-dialog" closedby="any" aria-labelledby="cbt-submit-dialog-title">
+    <div class="cbt-dialog-panel cbt-notify-panel">
+      <button type="button" id="cbt-submit-dialog-x" class="cbt-notify-x" aria-label="Close">&times;</button>
+      <div class="cbt-notify-header">
+        <h1 id="cbt-submit-dialog-title" class="cbt-notify-title">NOTIFICATION</h1>
+        <p id="cbt-submit-dialog-sub" class="cbt-notify-sub">You have unanswered questions. Submit anyway?</p>
+      </div>
+      <div id="cbt-submit-dialog-body" class="cbt-dialog-body cbt-notify-body"></div>
+      <form method="dialog" class="cbt-notify-footer">
+        <button type="submit" value="cancel" class="btn btn-outline" autofocus>Back to Test</button>
+        <button type="submit" value="confirm" class="cbt-pill cbt-pill-orange">Submit Test</button>
+      </form>
+    </div>
+  </dialog>
 
   <dialog id="palette-dialog" closedby="any" aria-labelledby="palette-title">
     <div class="dialog-panel">

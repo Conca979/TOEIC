@@ -2,6 +2,7 @@
   'use strict';
 
   const LISTENING_TOTAL_SEC = 50 * 60;
+  const CBT_LISTENING_TOTAL_SEC = 45 * 60;
   const READING_TOTAL_SEC = 75 * 60;
 
   // Standard ETS-style TOEIC raw-to-scaled conversion tables (0..100 correct -> 5..495 in 5-pt steps)
@@ -63,6 +64,13 @@
     activeBook: 'all',
     activeTestKey: null,
     activePart: 1,
+    uiMode: 'study',
+    cbtScreens: [],
+    cbtScreenIndex: 0,
+    cbtAutoAdvance: true,
+    cbtHideClock: false,
+    cbtShowReviewDetails: true,
+    cbtAutoAdvanceTimer: null,
     mode: 'official',
     showScript: false,
     blindListening: false,
@@ -91,6 +99,7 @@
     scriptToggle: document.getElementById('script-toggle'),
     blindToggle: document.getElementById('blind-toggle'),
     paletteOpenBtn: document.getElementById('palette-open-btn'),
+    cbtEnterBtn: document.getElementById('cbt-enter-btn'),
     mobilePaletteBtn: document.getElementById('mobile-palette-btn'),
     answeredCount: document.getElementById('answered-count'),
     submitBtn: document.getElementById('submit-btn'),
@@ -138,6 +147,53 @@
     audioNextBtn: document.getElementById('audio-next-btn'),
     audioSeek: document.getElementById('audio-seek'),
     audioRate: document.getElementById('audio-rate'),
+    cbtShell: document.getElementById('cbt-shell'),
+    cbtBrandBtn: document.getElementById('cbt-brand-btn'),
+    cbtExitStudyBtn: document.getElementById('cbt-exit-study-btn'),
+    cbtStatusTitle: document.getElementById('cbt-status-title'),
+    cbtVolumeBtn: document.getElementById('cbt-volume-btn'),
+    cbtVolumePopover: document.getElementById('cbt-volume-popover'),
+    cbtVolumeRange: document.getElementById('cbt-volume-range'),
+    cbtVolumePct: document.getElementById('cbt-volume-pct'),
+    cbtAudioMini: document.getElementById('cbt-audio-mini'),
+    cbtAudioMiniLabel: document.getElementById('cbt-audio-mini-label'),
+    cbtAudioMiniClock: document.getElementById('cbt-audio-mini-clock'),
+    cbtAudioPlayBtn: document.getElementById('cbt-audio-play-btn'),
+    cbtAutoadvanceWrap: document.getElementById('cbt-autoadvance-wrap'),
+    cbtAutoadvanceToggle: document.getElementById('cbt-autoadvance-toggle'),
+    cbtProgressPill: document.getElementById('cbt-progress-pill'),
+    cbtAnsweredCount: document.getElementById('cbt-answered-count'),
+    cbtTimerPill: document.getElementById('cbt-timer-pill'),
+    cbtTimerDisplay: document.getElementById('cbt-timer-display'),
+    cbtSubmitBtn: document.getElementById('cbt-submit-btn'),
+    cbtReviewStrip: document.getElementById('cbt-review-strip'),
+    cbtReviewSummary: document.getElementById('cbt-review-summary'),
+    cbtReviewDetailsToggle: document.getElementById('cbt-review-details-toggle'),
+    cbtOpenScoreBtn: document.getElementById('cbt-open-score-btn'),
+    cbtReviewStudyBtn: document.getElementById('cbt-review-study-btn'),
+    cbtLeftPane: document.getElementById('cbt-left-pane'),
+    cbtLeftContent: document.getElementById('cbt-left-content'),
+    cbtRightPane: document.getElementById('cbt-right-pane'),
+    cbtRightContent: document.getElementById('cbt-right-content'),
+    cbtBottombar: document.getElementById('cbt-bottombar'),
+    cbtMarkWrap: document.getElementById('cbt-mark-wrap'),
+    cbtMarkCheckbox: document.getElementById('cbt-mark-checkbox'),
+    cbtListeningBar: document.getElementById('cbt-listening-bar'),
+    cbtLcPlayBtn: document.getElementById('cbt-lc-play-btn'),
+    cbtLcClock: document.getElementById('cbt-lc-clock'),
+    cbtLcHint: document.getElementById('cbt-lc-hint'),
+    cbtLcNextBtn: document.getElementById('cbt-lc-next-btn'),
+    cbtLcToRcBtn: document.getElementById('cbt-lc-to-rc-btn'),
+    cbtNavListBtn: document.getElementById('cbt-nav-list-btn'),
+    cbtPrevBtn: document.getElementById('cbt-prev-btn'),
+    cbtNextBtn: document.getElementById('cbt-next-btn'),
+    cbtNavDialog: document.getElementById('cbt-nav-dialog'),
+    cbtNavDialogClose: document.getElementById('cbt-nav-dialog-close'),
+    cbtNavDialogBody: document.getElementById('cbt-nav-dialog-body'),
+    cbtSubmitDialog: document.getElementById('cbt-submit-dialog'),
+    cbtSubmitDialogX: document.getElementById('cbt-submit-dialog-x'),
+    cbtSubmitDialogSub: document.getElementById('cbt-submit-dialog-sub'),
+    cbtSubmitDialogBody: document.getElementById('cbt-submit-dialog-body'),
   };
 
   function setupProgressiveFallbacks() {
@@ -224,12 +280,22 @@
     }
   }
 
-  function defaultAttempt() {
+  function formatHMS(totalSec) {
+    const clamped = Math.max(0, Math.floor(totalSec));
+    const h = Math.floor(clamped / 3600);
+    const m = Math.floor((clamped % 3600) / 60);
+    const s = clamped % 60;
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function defaultAttempt(forCbt = false) {
+    const listeningBudget = forCbt ? CBT_LISTENING_TOTAL_SEC : LISTENING_TOTAL_SEC;
     return {
       answers: {},
       eliminated: {},
       flags: [],
-      listeningSeconds: LISTENING_TOTAL_SEC,
+      listeningSeconds: listeningBudget,
+      listeningBudgetSec: listeningBudget,
       readingSeconds: READING_TOTAL_SEC,
       audioTrackIndex: 0,
       audioTime: 0,
@@ -280,6 +346,8 @@
       activeBook: state.activeBook,
       activeTestKey: state.activeTestKey,
       activePart: state.activePart,
+      uiMode: state.uiMode,
+      cbtScreenIndex: state.cbtScreenIndex,
       mode: state.mode,
       showScript: state.showScript,
       blindListening: state.blindListening,
@@ -350,6 +418,7 @@
     const inlineFormat = (text) =>
       escapeHtml(text)
         .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/(^|[\s(>])\*([^*\n]+?)\*(?=[\s.,;:!?)<]|$)/g, '$1<em>$2</em>')
         .replace(/\[(\d{3})\]/g, '<mark class="blank-token">[$1]</mark>');
 
     while (i < lines.length) {
@@ -375,7 +444,7 @@
             .slice(1)
             .map((r) => `<tr>${r.map((c) => `<td>${inlineFormat(c)}</td>`).join('')}</tr>`)
             .join('');
-          chunks.push(`<table class="passage-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`);
+          chunks.push(`<div class="table-scroll"><table class="passage-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`);
         }
         continue;
       }
@@ -452,7 +521,10 @@
     const readingScaled = READING_SCALE[readingRaw] ?? 5;
     const totalScaled = listeningScaled + readingScaled;
 
-    const listeningUsed = Math.max(0, LISTENING_TOTAL_SEC - attempt.listeningSeconds);
+    const listeningBudget = Number.isFinite(attempt.listeningBudgetSec)
+      ? attempt.listeningBudgetSec
+      : LISTENING_TOTAL_SEC;
+    const listeningUsed = Math.max(0, listeningBudget - attempt.listeningSeconds);
     const readingUsed = Math.max(0, READING_TOTAL_SEC - attempt.readingSeconds);
 
     return {
@@ -494,6 +566,35 @@
     }
   }
 
+  function clearCbtAutoAdvance() {
+    if (state.cbtAutoAdvanceTimer) {
+      clearTimeout(state.cbtAutoAdvanceTimer);
+      state.cbtAutoAdvanceTimer = null;
+    }
+  }
+
+  function updateCbtTimerDisplay() {
+    if (!state.attempt || !els.cbtTimerDisplay) return;
+    const screen = getCbtScreen();
+    const section = screen ? screen.section : PART_META[state.activePart].section;
+    const totalRemaining =
+      section === 'listening'
+        ? state.attempt.listeningSeconds + state.attempt.readingSeconds
+        : state.attempt.readingSeconds;
+
+    if (state.mode === 'practice') {
+      els.cbtTimerDisplay.textContent = 'Untimed';
+      els.cbtTimerPill.classList.remove('is-warning');
+    } else if (state.cbtHideClock && !state.attempt.submitted) {
+      els.cbtTimerDisplay.textContent = '--:--:--';
+      els.cbtTimerPill.classList.remove('is-warning');
+    } else {
+      els.cbtTimerDisplay.textContent = formatHMS(totalRemaining);
+      const secRemaining = section === 'listening' ? state.attempt.listeningSeconds : state.attempt.readingSeconds;
+      els.cbtTimerPill.classList.toggle('is-warning', secRemaining <= 300 && !state.attempt.submitted);
+    }
+  }
+
   function updateTimerDisplay() {
     if (!state.attempt) return;
     const section = PART_META[state.activePart].section;
@@ -510,6 +611,7 @@
       els.timerToggleBtn.textContent = state.timerPaused ? 'Resume' : 'Pause';
       els.timerPill.classList.toggle('is-warning', sec <= 300 && !state.attempt.submitted);
     }
+    updateCbtTimerDisplay();
   }
 
   function startTimer() {
@@ -531,7 +633,11 @@
         }
         if (state.attempt.listeningSeconds <= 0) {
           els.audioEl.pause();
-          switchPart(5);
+          if (state.uiMode === 'cbt') {
+            goToCbtScreen(findCbtFirstReadingIndex());
+          } else {
+            switchPart(5);
+          }
         }
       } else {
         if (state.attempt.readingSeconds > 0) {
@@ -615,7 +721,10 @@
   }
 
   function updateAudioBarVisibility() {
-    const show = Boolean(state.activeTestKey) && PART_META[state.activePart].section === 'listening';
+    const show =
+      Boolean(state.activeTestKey) &&
+      state.uiMode !== 'cbt' &&
+      PART_META[state.activePart].section === 'listening';
     els.audioBar.hidden = !show;
   }
 
@@ -623,12 +732,19 @@
     const count = state.attempt ? Object.keys(state.attempt.answers).length : 0;
     els.answeredCount.textContent = String(count);
     els.sidebarProgress.textContent = `${count}/200`;
+    if (els.cbtAnsweredCount) {
+      els.cbtAnsweredCount.textContent = `${count}/200`;
+    }
   }
 
   function renderOverview(persistPrefs = true) {
     stopTimer();
+    clearCbtAutoAdvance();
     els.audioEl.pause();
     state.activeTestKey = null;
+    document.body.classList.remove('is-cbt-mode', 'is-cbt-review');
+    if (els.cbtShell) els.cbtShell.hidden = true;
+    if (els.cbtVolumePopover) els.cbtVolumePopover.hidden = true;
     if (persistPrefs) savePreferences();
 
     els.testSelect.value = 'overview';
@@ -689,11 +805,15 @@
             ? `<div class="muted-text" style="font-size:0.78rem;">Includes simulated Q1-2, Q65-70, Q71-82 generated from script.md.</div>`
             : `<div class="muted-text" style="font-size:0.78rem;">${escapeHtml(notesText)}</div>`;
 
-        const primaryLabel = attempt && attempt.submitted
-          ? 'Review Test'
+        const cbtLabel = attempt && attempt.submitted
+          ? 'Review (CBT)'
           : answered > 0
-            ? 'Resume Test'
-            : 'Start Test';
+            ? 'Resume CBT'
+            : 'Start CBT Exam';
+
+        const studyLabel = attempt && attempt.submitted
+          ? 'Study Review'
+          : 'Study View';
 
         const audioMeta = meta.audio_tracks_count
           ? `${meta.audio_tracks_count} tracks`
@@ -716,7 +836,8 @@
             </div>
             ${missingHtml}
             <div class="test-card-actions">
-              <button type="button" class="btn btn-primary btn-sm" data-open-test="${escapeHtml(meta.id)}">${primaryLabel}</button>
+              <button type="button" class="btn btn-primary btn-sm" data-open-cbt="${escapeHtml(meta.id)}">${cbtLabel}</button>
+              <button type="button" class="btn btn-outline btn-sm" data-open-test="${escapeHtml(meta.id)}">${studyLabel}</button>
               ${answered > 0 ? `<button type="button" class="btn btn-outline btn-sm" data-clear-test="${escapeHtml(meta.id)}">Reset</button>` : ''}
             </div>
           </article>
@@ -1214,7 +1335,624 @@
     }
   }
 
-  async function openTest(testKey, part = 1) {
+  /* ========================================================================
+     Official IIG Vietnam TOEIC L&R CBT Mode Engine
+     ======================================================================== */
+
+  function buildCbtScreens(testData) {
+    const screens = [];
+    for (const q of testData.listening.part1) {
+      screens.push({
+        section: 'listening',
+        part: 1,
+        numbers: [q.number],
+        trackKey: `q${q.number}`,
+        item: q,
+      });
+    }
+    for (const q of testData.listening.part2) {
+      screens.push({
+        section: 'listening',
+        part: 2,
+        numbers: [q.number],
+        trackKey: `q${q.number}`,
+        item: q,
+      });
+    }
+    for (const g of testData.listening.part3) {
+      screens.push({
+        section: 'listening',
+        part: 3,
+        numbers: g.questions.map((q) => q.number),
+        trackKey: g.group_id,
+        group: g,
+      });
+    }
+    for (const g of testData.listening.part4) {
+      screens.push({
+        section: 'listening',
+        part: 4,
+        numbers: g.questions.map((q) => q.number),
+        trackKey: g.group_id,
+        group: g,
+      });
+    }
+    for (const q of testData.reading.part5) {
+      screens.push({
+        section: 'reading',
+        part: 5,
+        numbers: [q.number],
+        item: q,
+      });
+    }
+    for (const g of testData.reading.part6) {
+      screens.push({
+        section: 'reading',
+        part: 6,
+        numbers: g.questions.map((q) => q.number),
+        group: g,
+      });
+    }
+    for (const g of testData.reading.part7) {
+      screens.push({
+        section: 'reading',
+        part: 7,
+        numbers: g.questions.map((q) => q.number),
+        group: g,
+      });
+    }
+    return screens;
+  }
+
+  function getCbtScreen() {
+    if (!state.cbtScreens.length) return null;
+    const idx = Math.max(0, Math.min(state.cbtScreens.length - 1, state.cbtScreenIndex));
+    return state.cbtScreens[idx] || null;
+  }
+
+  function findCbtFirstReadingIndex() {
+    const idx = state.cbtScreens.findIndex((s) => s.section === 'reading');
+    return idx >= 0 ? idx : 0;
+  }
+
+  function findCbtScreenIndexByPart(partNum) {
+    const idx = state.cbtScreens.findIndex((s) => s.part === partNum);
+    return idx >= 0 ? idx : 0;
+  }
+
+  function findCbtScreenIndexByQuestion(qNum) {
+    const idx = state.cbtScreens.findIndex((s) => s.numbers.includes(qNum));
+    return idx >= 0 ? idx : 0;
+  }
+
+  function formatCbtPassageContent(raw, isPart6 = false) {
+    const lines = String(raw || '').split('\n');
+    const chunks = [];
+    let i = 0;
+
+    const inlineFormat = (text) => {
+      let s = escapeHtml(text)
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/(^|[\s(>])\*([^*\n]+?)\*(?=[\s.,;:!?)<]|$)/g, '$1<em>$2</em>');
+      if (isPart6) {
+        s = s.replace(/(?:-{2,})?\[(\d{3})\](?:-{2,})?/g, '<strong class="cbt-blank-marker">---[$1]---</strong>');
+      } else {
+        s = s.replace(/(?:—|-+)?\s*\[([1-4])\]\s*(?:—|-+)?/g, ' &mdash;[$1]&mdash; ');
+      }
+      return s;
+    };
+
+    while (i < lines.length) {
+      const line = lines[i].trimEnd();
+      if (line.trim().startsWith('|') && i + 1 < lines.length && lines[i + 1].includes('---')) {
+        const tableLines = [];
+        while (i < lines.length && lines[i].trim().startsWith('|')) {
+          tableLines.push(lines[i].trim());
+          i += 1;
+        }
+        const rows = tableLines
+          .filter((l, idx) => !(idx === 1 && /^[\s|:-]+$/.test(l)))
+          .map((l) =>
+            l
+              .replace(/^\|/, '')
+              .replace(/\|$/, '')
+              .split('|')
+              .map((cell) => cell.trim())
+          );
+        if (rows.length > 0) {
+          const head = rows[0].map((c) => `<th>${inlineFormat(c)}</th>`).join('');
+          const body = rows
+            .slice(1)
+            .map((r) => `<tr>${r.map((c) => `<td>${inlineFormat(c)}</td>`).join('')}</tr>`)
+            .join('');
+          chunks.push(`<div class="table-scroll"><table class="passage-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`);
+        }
+        continue;
+      }
+
+      if (line.trim() === '') {
+        i += 1;
+        continue;
+      }
+
+      const paraLines = [];
+      while (i < lines.length && lines[i].trim() !== '' && !lines[i].trim().startsWith('|')) {
+        paraLines.push(inlineFormat(lines[i]));
+        i += 1;
+      }
+      chunks.push(`<p>${paraLines.join('<br>')}</p>`);
+    }
+
+    return chunks.join('');
+  }
+
+  function formatCbtPart7Instruction(group) {
+    const raw = String(group.directions || '').trim();
+    const match = raw.match(/refer to the following\s+(.+?)\.?$/i);
+    if (match) {
+      return `Read the following ${match[1]} then answer the questions.`;
+    }
+    return raw || 'Read the following passage then answer the questions.';
+  }
+
+  function renderCbtOptionList(qObj, bareLabels = false) {
+    const num = qObj.number;
+    const chosen = state.attempt.answers[String(num)];
+    const showGrades = state.attempt.submitted || state.reviewMode;
+    const disabled = state.attempt.submitted;
+
+    return `
+      <div class="cbt-radio-list" role="radiogroup" aria-label="Question ${num} options">
+        ${Object.entries(qObj.options)
+          .map(([key, text]) => {
+            const isSelected = chosen === key;
+            const classes = ['cbt-radio-card'];
+            if (isSelected) classes.push('is-selected');
+            if (showGrades) {
+              if (key === qObj.answer) classes.push('is-correct');
+              else if (isSelected && chosen !== qObj.answer) classes.push('is-wrong');
+            }
+            const cleanText = String(text || '').replace(/^\([A-D]\)\s*/, '').trim();
+            const labelText = bareLabels
+              ? `(${key})`
+              : isMissing(text)
+                ? `(${key}) [missing in source PDF]`
+                : `(${key}) ${escapeHtml(cleanText)}`;
+
+            return `
+              <label class="${classes.join(' ')}">
+                <input
+                  type="radio"
+                  name="cbt-q-${num}"
+                  value="${key}"
+                  data-cbt-q="${num}"
+                  data-cbt-opt="${key}"
+                  ${isSelected ? 'checked' : ''}
+                  ${disabled ? 'disabled' : ''}
+                >
+                <span class="cbt-radio-text">${labelText}</span>
+              </label>
+            `;
+          })
+          .join('')}
+      </div>
+    `;
+  }
+
+  function renderCbtReviewExplanation(qObj) {
+    if (!(state.attempt.submitted && state.cbtShowReviewDetails)) return '';
+    return `
+      <div class="cbt-review-box">
+        <strong>Answer: (${escapeHtml(qObj.answer)})</strong> &mdash; ${escapeHtml(qObj.explanation || 'No explanation available.')}
+      </div>
+    `;
+  }
+
+  function syncCbtAudioUi() {
+    if (!els.cbtShell) return;
+    const cur = els.audioEl.currentTime || 0;
+    const dur = els.audioEl.duration || 0;
+    const clockText = `${formatSec(cur)} / ${formatSec(dur)}`;
+    const isPlaying = !els.audioEl.paused;
+    const testData = state.activeTestKey ? state.testCache.get(state.activeTestKey) : null;
+    const multi = isMultiTrack(testData);
+
+    if (els.cbtAudioMiniClock) els.cbtAudioMiniClock.textContent = clockText;
+    if (els.cbtLcClock) els.cbtLcClock.textContent = clockText;
+
+    const btnText = isPlaying ? 'Pause Audio' : 'Play Listening Audio';
+    if (els.cbtAudioPlayBtn) els.cbtAudioPlayBtn.textContent = isPlaying ? 'Pause' : 'Play Audio';
+    if (els.cbtLcPlayBtn) els.cbtLcPlayBtn.textContent = btnText;
+
+    if (els.cbtAudioMiniLabel) {
+      if (multi && testData.audio_tracks[state.audioTrackIndex]) {
+        els.cbtAudioMiniLabel.textContent = testData.audio_tracks[state.audioTrackIndex].label;
+      } else {
+        els.cbtAudioMiniLabel.textContent = 'Full Test MP3';
+      }
+    }
+    if (els.cbtAutoadvanceWrap) {
+      els.cbtAutoadvanceWrap.hidden = !multi;
+    }
+  }
+
+  function renderCbtScreen(resetScroll = false) {
+    if (state.uiMode !== 'cbt' || !state.activeTestKey || !state.attempt) return;
+    const testData = state.testCache.get(state.activeTestKey);
+    const screen = getCbtScreen();
+    if (!testData || !screen) return;
+
+    document.body.classList.add('is-cbt-mode');
+    document.body.classList.toggle('is-cbt-review', Boolean(state.attempt.submitted));
+    els.cbtShell.hidden = false;
+
+    // Topbar title: exact IIG format "Listening: Questions 68 - 70 of 200" or "Reading: Questions 101 of 200"
+    const sectionLabel = screen.section === 'listening' ? 'Listening' : 'Reading';
+    const firstNum = screen.numbers[0];
+    const lastNum = screen.numbers[screen.numbers.length - 1];
+    const rangeLabel = firstNum === lastNum ? `${firstNum}` : `${firstNum} - ${lastNum}`;
+    els.cbtStatusTitle.textContent = `${sectionLabel}: Questions ${rangeLabel} of 200`;
+
+    // Review strip when submitted
+    if (state.attempt.submitted && state.attempt.scoreReport) {
+      const sr = state.attempt.scoreReport;
+      els.cbtReviewStrip.hidden = false;
+      els.cbtReviewSummary.innerHTML = `<strong>Score: ${sr.totalScaled}/990</strong> (Listening ${sr.listeningScaled} · Reading ${sr.readingScaled}) &mdash; Review Mode`;
+      els.cbtReviewDetailsToggle.checked = state.cbtShowReviewDetails;
+    } else {
+      els.cbtReviewStrip.hidden = true;
+    }
+
+    // Build Left & Right pane HTML matching all 14 official IIG screenshots
+    let leftHtml = '';
+    let rightHtml = '<h2 class="cbt-pane-heading">Question</h2>';
+
+    if (screen.part === 1) {
+      const q = screen.item;
+      const imgHtml = isMissing(q.image)
+        ? `<div class="missing-box">Photograph ${escapeHtml(q.image)} &mdash; official answer key preserved.</div>`
+        : `<div class="cbt-media-stage"><img class="cbt-part1-photo" src="${escapeHtml(resolveImagePath(state.activeTestKey, q.image))}" alt="Part 1 Question ${q.number}"></div>`;
+      const scriptReview =
+        state.attempt.submitted && state.cbtShowReviewDetails
+          ? `<div class="cbt-script-review"><h3>Listening Script &mdash; Question ${q.number}</h3><div class="script-lines">${formatScriptText(q.script || q.transcript || '')}</div></div>`
+          : '';
+      leftHtml = `
+        <h2 class="cbt-pane-heading">Select the one statement that best describes what you see in the picture.</h2>
+        ${imgHtml}
+        ${scriptReview}
+      `;
+      rightHtml += `
+        <div class="cbt-q-block">
+          <p class="cbt-q-stem">${q.number}. Question ${q.number}</p>
+          ${renderCbtOptionList(q, true)}
+          ${renderCbtReviewExplanation(q)}
+        </div>
+      `;
+    } else if (screen.part === 2) {
+      const q = screen.item;
+      const scriptReview =
+        state.attempt.submitted && state.cbtShowReviewDetails
+          ? `<div class="cbt-script-review"><h3>Listening Script &mdash; Question ${q.number}</h3><div class="script-lines">${formatScriptText(q.script || q.transcript || '')}</div></div>`
+          : '';
+      leftHtml = `
+        <h2 class="cbt-pane-heading">Select the best response to the question.</h2>
+        ${scriptReview}
+      `;
+      rightHtml += `
+        <div class="cbt-q-block">
+          <p class="cbt-q-stem">${q.number}. Question ${q.number}</p>
+          ${renderCbtOptionList(q, true)}
+          ${renderCbtReviewExplanation(q)}
+        </div>
+      `;
+    } else if (screen.part === 3 || screen.part === 4) {
+      const g = screen.group;
+      const graphicHtml = g.image
+        ? isMissing(g.image)
+          ? `<div class="missing-box">Graphic ${escapeHtml(g.image)} &mdash; official answers preserved.</div>`
+          : `<div class="cbt-media-stage"><img class="cbt-graphic-img" src="${escapeHtml(resolveImagePath(state.activeTestKey, g.image))}" alt="Listening ${escapeHtml(g.group_id)} graphic"></div>`
+        : '';
+      const scriptReview =
+        state.attempt.submitted && state.cbtShowReviewDetails
+          ? `<div class="cbt-script-review"><h3>Listening Script &mdash; Questions ${firstNum}-${lastNum}</h3><div class="script-lines">${formatScriptText(g.script || g.transcript || '')}</div></div>`
+          : '';
+      leftHtml = `
+        <h2 class="cbt-pane-heading">Select the best response to each question.</h2>
+        ${graphicHtml}
+        ${scriptReview}
+      `;
+      rightHtml += g.questions
+        .map(
+          (q) => `
+            <div class="cbt-q-block">
+              <p class="cbt-q-stem">${q.number}. ${escapeHtml(q.question)}</p>
+              ${renderCbtOptionList(q, false)}
+              ${renderCbtReviewExplanation(q)}
+            </div>
+          `
+        )
+        .join('');
+    } else if (screen.part === 5) {
+      const q = screen.item;
+      const stem = escapeHtml(String(q.question || '').replace(/_{3,}/g, '-------'));
+      leftHtml = `<h2 class="cbt-pane-heading">Select the best answer to complete the sentence.</h2>`;
+      rightHtml += `
+        <div class="cbt-q-block">
+          <p class="cbt-q-stem">${q.number}. ${stem}</p>
+          ${renderCbtOptionList(q, false)}
+          ${renderCbtReviewExplanation(q)}
+        </div>
+      `;
+    } else if (screen.part === 6) {
+      const g = screen.group;
+      const passageHtml = isMissing(g.passage)
+        ? `<div class="missing-box">${escapeHtml(g.passage)}</div>`
+        : `<div class="cbt-doc-box"><div class="cbt-doc-body">${formatCbtPassageContent(g.passage, true)}</div></div>`;
+      leftHtml = `
+        <h2 class="cbt-pane-heading">Select the best answer to complete the text.</h2>
+        ${passageHtml}
+      `;
+      rightHtml += g.questions
+        .map(
+          (q) => `
+            <div class="cbt-q-block">
+              <p class="cbt-q-stem">${q.number}. Question ${q.number}</p>
+              ${renderCbtOptionList(q, false)}
+              ${renderCbtReviewExplanation(q)}
+            </div>
+          `
+        )
+        .join('');
+    } else if (screen.part === 7) {
+      const g = screen.group;
+      const docsHtml = g.passages
+        .map((p) => {
+          const titleHtml = p.title ? `<h3 class="cbt-doc-title">${escapeHtml(p.title)}</h3>` : '';
+          return `
+            <div class="cbt-doc-box">
+              ${titleHtml}
+              <div class="cbt-doc-body">${formatCbtPassageContent(p.content, false)}</div>
+            </div>
+          `;
+        })
+        .join('');
+      leftHtml = `
+        <h2 class="cbt-pane-heading">${escapeHtml(formatCbtPart7Instruction(g))}</h2>
+        ${docsHtml}
+      `;
+      rightHtml += g.questions
+        .map(
+          (q) => `
+            <div class="cbt-q-block">
+              <p class="cbt-q-stem">${q.number}. ${escapeHtml(q.question)}</p>
+              ${renderCbtOptionList(q, false)}
+              ${renderCbtReviewExplanation(q)}
+            </div>
+          `
+        )
+        .join('');
+    }
+
+    const leftScroll = resetScroll ? 0 : els.cbtLeftPane.scrollTop;
+    const rightScroll = resetScroll ? 0 : els.cbtRightPane.scrollTop;
+    els.cbtLeftContent.innerHTML = leftHtml;
+    els.cbtRightContent.innerHTML = rightHtml;
+    els.cbtLeftPane.scrollTop = leftScroll;
+    els.cbtRightPane.scrollTop = rightScroll;
+
+    // Bottom bar behavior: exact official IIG rules
+    const flaggedSet = new Set(state.attempt.flags || []);
+    const allMarked = screen.numbers.every((n) => flaggedSet.has(n));
+    els.cbtMarkCheckbox.checked = allMarked;
+    els.cbtMarkCheckbox.disabled = state.attempt.submitted;
+
+    const isOfficialActiveListening =
+      screen.section === 'listening' && state.mode === 'official' && !state.attempt.submitted;
+    const multi = isMultiTrack(testData);
+    const firstReadingIdx = findCbtFirstReadingIndex();
+    const isLastListening = screen.section === 'listening' && state.cbtScreenIndex === firstReadingIdx - 1;
+
+    els.cbtBottombar.classList.toggle('is-listening-pure', isOfficialActiveListening);
+
+    if (isOfficialActiveListening) {
+      els.cbtMarkWrap.hidden = true;
+      els.cbtListeningBar.hidden = false;
+      els.cbtNavListBtn.hidden = true;
+      els.cbtPrevBtn.hidden = true;
+      els.cbtNextBtn.hidden = true;
+      els.cbtLcNextBtn.hidden = isLastListening || (multi && state.cbtAutoAdvance);
+      els.cbtLcToRcBtn.hidden = false;
+      els.cbtLcToRcBtn.textContent = isLastListening ? 'Start Reading (75:00) \u203A' : 'Skip to Reading \u203A';
+      els.cbtLcHint.textContent = multi
+        ? state.cbtAutoAdvance
+          ? 'Auto-advances after each track (no Back)'
+          : 'Auto-advance paused — click Next Question'
+        : 'Continuous MP3 — click Next Question as audio moves on';
+    } else {
+      els.cbtMarkWrap.hidden = screen.section === 'listening' && !state.attempt.submitted;
+      els.cbtListeningBar.hidden = screen.section !== 'listening';
+      els.cbtLcHint.textContent = screen.section === 'listening' ? 'Audio controls unlocked in Practice/Review' : '';
+      els.cbtLcNextBtn.hidden = true;
+      els.cbtLcToRcBtn.hidden = true;
+      els.cbtNavListBtn.hidden = false;
+      els.cbtPrevBtn.hidden = false;
+      els.cbtNextBtn.hidden = false;
+
+      const minIdx =
+        state.mode === 'official' && !state.attempt.submitted && screen.section === 'reading'
+          ? firstReadingIdx
+          : 0;
+      els.cbtPrevBtn.disabled = state.cbtScreenIndex <= minIdx;
+      els.cbtNextBtn.disabled = state.cbtScreenIndex >= state.cbtScreens.length - 1;
+    }
+
+    updateAnsweredBadge();
+    updateCbtTimerDisplay();
+    syncCbtAudioUi();
+  }
+
+  function goToCbtScreen(idx, { autoplay = false } = {}) {
+    if (!state.cbtScreens.length) return;
+    clearCbtAutoAdvance();
+    const clamped = Math.max(0, Math.min(state.cbtScreens.length - 1, idx));
+    const prevScreen = getCbtScreen();
+    state.cbtScreenIndex = clamped;
+    const screen = getCbtScreen();
+    if (!screen) return;
+
+    state.activePart = screen.part;
+    if (prevScreen && prevScreen.section === 'listening' && screen.section === 'reading') {
+      els.audioEl.pause();
+    }
+
+    const testData = state.testCache.get(state.activeTestKey);
+    if (screen.section === 'listening' && isMultiTrack(testData) && screen.trackKey) {
+      const trackIdx = testData.audio_tracks.findIndex((t) => t.key === screen.trackKey);
+      if (trackIdx >= 0 && (trackIdx !== state.audioTrackIndex || autoplay)) {
+        loadAudioTrack(trackIdx, autoplay, true);
+      }
+    }
+
+    savePreferences();
+    updateAudioBarVisibility();
+    renderCbtScreen(true);
+  }
+
+  function buildCbtSectionGridHtml({ onlyUnanswered = false } = {}) {
+    const testData = state.testCache.get(state.activeTestKey);
+    if (!testData || !state.attempt) return '';
+
+    const all = collectAllQuestions(testData);
+    const flaggedSet = new Set(state.attempt.flags || []);
+    const currentScreen = getCbtScreen();
+    const currentNums = new Set(currentScreen ? currentScreen.numbers : []);
+    const showGrades = Boolean(state.attempt.submitted);
+    const lockListening =
+      state.mode === 'official' && !state.attempt.submitted && currentScreen?.section === 'reading';
+
+    const sections = [];
+    if (!lockListening || onlyUnanswered) {
+      const listeningParts = [1, 2, 3, 4];
+      const hasListeningItems = !onlyUnanswered || all.some((q) => q.part <= 4 && !state.attempt.answers[String(q.number)]);
+      if (hasListeningItems && (!lockListening || (!onlyUnanswered && state.attempt.submitted))) {
+        sections.push({ title: 'Listening', parts: listeningParts, locked: lockListening });
+      } else if (onlyUnanswered && !lockListening && hasListeningItems) {
+        sections.push({ title: 'Listening', parts: listeningParts, locked: false });
+      }
+    }
+    sections.push({ title: 'Reading', parts: [5, 6, 7], locked: false });
+
+    const htmlParts = [];
+    for (const sec of sections) {
+      const partBlocks = [];
+      for (const pNum of sec.parts) {
+        const qs = all.filter((q) => {
+          if (q.part !== pNum) return false;
+          if (onlyUnanswered) return !state.attempt.answers[String(q.number)];
+          return true;
+        });
+        if (qs.length === 0) continue;
+
+        const tiles = qs
+          .map((q) => {
+            const chosen = state.attempt.answers[String(q.number)];
+            const isMarked = flaggedSet.has(q.number);
+            const classes = ['cbt-q-tile'];
+            if (showGrades && chosen) {
+              classes.push(chosen === q.answer ? 'is-correct' : 'is-wrong');
+            } else if (isMarked) {
+              classes.push('is-marked');
+            } else if (chosen) {
+              classes.push('is-answered');
+            }
+            if (currentNums.has(q.number)) classes.push('is-current');
+            return `<button type="button" class="${classes.join(' ')}" data-cbt-jump-q="${q.number}" ${sec.locked ? 'disabled' : ''}>${q.number}</button>`;
+          })
+          .join('');
+
+        partBlocks.push(`
+          <div class="cbt-timeline-part">
+            <span class="cbt-timeline-dot" aria-hidden="true"></span>
+            <h2 class="cbt-timeline-heading">Part ${pNum}</h2>
+            <div class="cbt-tile-grid">${tiles}</div>
+          </div>
+        `);
+      }
+
+      if (partBlocks.length > 0) {
+        htmlParts.push(`
+          <div class="cbt-section-block">
+            <div class="cbt-section-banner">${sec.title}</div>
+            <div class="cbt-timeline-list">${partBlocks.join('')}</div>
+          </div>
+        `);
+      }
+    }
+
+    return htmlParts.join('');
+  }
+
+  function openCbtNavDialog() {
+    if (!state.activeTestKey) return;
+    els.cbtNavDialogBody.innerHTML = buildCbtSectionGridHtml({ onlyUnanswered: false });
+    els.cbtNavDialog.showModal();
+  }
+
+  function openCbtSubmitDialog() {
+    if (!state.activeTestKey || !state.attempt) return;
+    if (state.attempt.submitted && state.attempt.scoreReport) {
+      openScoreReport(state.attempt.scoreReport);
+      return;
+    }
+
+    const testData = state.testCache.get(state.activeTestKey);
+    const all = collectAllQuestions(testData);
+    const unansweredCount = all.filter((q) => !state.attempt.answers[String(q.number)]).length;
+
+    if (unansweredCount > 0) {
+      els.cbtSubmitDialogSub.textContent = 'You have unanswered questions. Submit anyway?';
+      els.cbtSubmitDialogBody.innerHTML = buildCbtSectionGridHtml({ onlyUnanswered: true });
+    } else {
+      els.cbtSubmitDialogSub.textContent = 'All 200 questions answered. Submit your test now?';
+      els.cbtSubmitDialogBody.innerHTML =
+        '<p class="muted-text" style="text-align:center;margin:0.5rem 0;">Your Listening, Reading, and Total scaled score (10–990) will appear immediately.</p>';
+    }
+    els.cbtSubmitDialog.showModal();
+  }
+
+  function setUiMode(nextMode, targetPartOrScreen = null) {
+    state.uiMode = nextMode === 'cbt' ? 'cbt' : 'study';
+    clearCbtAutoAdvance();
+    if (els.cbtVolumePopover) els.cbtVolumePopover.hidden = true;
+
+    if (state.uiMode === 'cbt' && state.activeTestKey) {
+      if (typeof targetPartOrScreen === 'number') {
+        state.cbtScreenIndex = Math.max(0, Math.min(state.cbtScreens.length - 1, targetPartOrScreen));
+      } else {
+        const cur = getCbtScreen();
+        if (!cur || cur.part !== state.activePart) {
+          state.cbtScreenIndex = findCbtScreenIndexByPart(state.activePart);
+        }
+      }
+      const screen = getCbtScreen();
+      if (screen) state.activePart = screen.part;
+      savePreferences();
+      updateAudioBarVisibility();
+      renderCbtScreen(true);
+    } else {
+      document.body.classList.remove('is-cbt-mode', 'is-cbt-review');
+      if (els.cbtShell) els.cbtShell.hidden = true;
+      savePreferences();
+      if (state.activeTestKey) {
+        updateAudioBarVisibility();
+        updateTimerDisplay();
+        renderPalette();
+        renderActivePart();
+      }
+    }
+  }
+
+  async function openTest(testKey, part = 1, uiMode = null, cbtIndex = null) {
     const resolvedKey = normalizeTestKey(testKey);
     const meta = getTestMeta(resolvedKey);
     if (!meta) {
@@ -1222,11 +1960,15 @@
       return;
     }
     try {
+      const targetUiMode = uiMode || state.uiMode || 'study';
       const testData = await loadTestData(resolvedKey);
       state.activeTestKey = resolvedKey;
+      state.cbtScreens = buildCbtScreens(testData);
       state.activePart = part;
-      state.attempt = readJsonStorage(STORAGE.attempt(meta), defaultAttempt());
+      state.uiMode = targetUiMode;
+      state.attempt = readJsonStorage(STORAGE.attempt(meta), defaultAttempt(targetUiMode === 'cbt'));
       if (
+        targetUiMode !== 'cbt' &&
         state.attempt.listeningSeconds === 45 * 60 &&
         !state.attempt.submitted &&
         Object.keys(state.attempt.answers || {}).length === 0
@@ -1240,6 +1982,16 @@
       state.timerPaused = false;
       state.openScripts.clear();
       state.openExplanations.clear();
+
+      if (typeof cbtIndex === 'number' && cbtIndex >= 0 && cbtIndex < state.cbtScreens.length) {
+        state.cbtScreenIndex = cbtIndex;
+      } else {
+        state.cbtScreenIndex = findCbtScreenIndexByPart(part);
+      }
+      const screen = getCbtScreen();
+      if (targetUiMode === 'cbt' && screen) {
+        state.activePart = screen.part;
+      }
       savePreferences();
 
       els.testSelect.value = resolvedKey;
@@ -1255,7 +2007,16 @@
       syncAudioForTest(testData, meta);
       updateAnsweredBadge();
       renderPalette();
-      renderActivePart();
+
+      if (state.uiMode === 'cbt') {
+        document.body.classList.add('is-cbt-mode');
+        els.cbtShell.hidden = false;
+        renderCbtScreen(true);
+      } else {
+        document.body.classList.remove('is-cbt-mode', 'is-cbt-review');
+        els.cbtShell.hidden = true;
+        renderActivePart();
+      }
       startTimer();
     } catch (err) {
       alert(`Could not load ${meta.title || resolvedKey}: ${err.message}`);
@@ -1346,7 +2107,11 @@
 
     updateTimerDisplay();
     renderPalette();
-    renderActivePart();
+    if (state.uiMode === 'cbt') {
+      renderCbtScreen(false);
+    } else {
+      renderActivePart();
+    }
     openScoreReport(report);
   }
 
@@ -1534,6 +2299,9 @@
     els.modalPalette.addEventListener('click', handlePaletteJump);
 
     els.paletteOpenBtn.addEventListener('click', () => els.paletteDialog.showModal());
+    if (els.cbtEnterBtn) {
+      els.cbtEnterBtn.addEventListener('click', () => setUiMode('cbt'));
+    }
     els.mobilePaletteBtn.addEventListener('click', () => els.paletteDialog.showModal());
     els.paletteCloseBtn.addEventListener('click', () => els.paletteDialog.close());
 
@@ -1543,11 +2311,171 @@
     els.reviewModeBtn.addEventListener('click', () => {
       state.reviewMode = true;
       els.scoreDialog.close();
-      renderActivePart();
+      if (state.uiMode === 'cbt') renderCbtScreen(false);
+      else renderActivePart();
     });
     els.scoreOverviewBtn.addEventListener('click', () => {
       els.scoreDialog.close();
       renderOverview();
+    });
+
+    // Official IIG CBT Mode Event Handlers
+    els.cbtBrandBtn.addEventListener('click', renderOverview);
+    els.cbtExitStudyBtn.addEventListener('click', () => setUiMode('study'));
+    els.cbtReviewStudyBtn.addEventListener('click', () => setUiMode('study'));
+    els.cbtOpenScoreBtn.addEventListener('click', () => openScoreReport(state.attempt?.scoreReport));
+    els.cbtReviewDetailsToggle.addEventListener('change', (e) => {
+      state.cbtShowReviewDetails = Boolean(e.target.checked);
+      renderCbtScreen(false);
+    });
+
+    els.cbtVolumeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = els.cbtVolumePopover.hidden;
+      els.cbtVolumePopover.hidden = !willOpen;
+      els.cbtVolumeBtn.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) syncCbtAudioUi();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (
+        els.cbtVolumePopover &&
+        !els.cbtVolumePopover.hidden &&
+        !els.cbtVolumePopover.contains(e.target) &&
+        !els.cbtVolumeBtn.contains(e.target)
+      ) {
+        els.cbtVolumePopover.hidden = true;
+        els.cbtVolumeBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    els.cbtVolumeRange.addEventListener('input', (e) => {
+      const pct = Number(e.target.value);
+      els.audioEl.volume = Math.max(0, Math.min(1, pct / 100));
+      els.cbtVolumePct.textContent = `${pct}%`;
+    });
+
+    const toggleCbtAudioPlay = () => {
+      const testData = state.activeTestKey ? state.testCache.get(state.activeTestKey) : null;
+      const screen = getCbtScreen();
+      if (screen && screen.section === 'listening' && isMultiTrack(testData) && screen.trackKey) {
+        const trackIdx = testData.audio_tracks.findIndex((t) => t.key === screen.trackKey);
+        if (trackIdx >= 0 && trackIdx !== state.audioTrackIndex) {
+          loadAudioTrack(trackIdx, true, true);
+          return;
+        }
+      }
+      if (els.audioEl.paused) {
+        els.audioEl.play().catch(() => {});
+      } else {
+        els.audioEl.pause();
+      }
+    };
+
+    els.cbtAudioPlayBtn.addEventListener('click', toggleCbtAudioPlay);
+    els.cbtLcPlayBtn.addEventListener('click', toggleCbtAudioPlay);
+
+    els.cbtAutoadvanceToggle.addEventListener('change', (e) => {
+      state.cbtAutoAdvance = Boolean(e.target.checked);
+      renderCbtScreen(false);
+    });
+
+    els.cbtTimerPill.addEventListener('click', () => {
+      if (state.mode === 'official' && !state.attempt?.submitted) {
+        state.cbtHideClock = !state.cbtHideClock;
+        updateCbtTimerDisplay();
+      }
+    });
+
+    els.cbtProgressPill.addEventListener('click', () => {
+      const screen = getCbtScreen();
+      const locked = screen?.section === 'listening' && state.mode === 'official' && !state.attempt?.submitted;
+      if (!locked) openCbtNavDialog();
+    });
+
+    els.cbtSubmitBtn.addEventListener('click', openCbtSubmitDialog);
+    els.cbtNavListBtn.addEventListener('click', openCbtNavDialog);
+    els.cbtNavDialogClose.addEventListener('click', () => els.cbtNavDialog.close());
+    els.cbtSubmitDialogX.addEventListener('click', () => els.cbtSubmitDialog.close());
+
+    els.cbtSubmitDialog.addEventListener('close', () => {
+      const choice = els.cbtSubmitDialog.returnValue;
+      els.cbtSubmitDialog.returnValue = '';
+      if (choice === 'confirm') {
+        submitCurrentTest(false);
+      }
+    });
+
+    const handleCbtTileJump = (dialog) => (e) => {
+      const tile = e.target.closest('[data-cbt-jump-q]');
+      if (!tile || tile.disabled) return;
+      const qNum = Number(tile.dataset.cbtJumpQ);
+      if (dialog.open) dialog.close();
+      goToCbtScreen(findCbtScreenIndexByQuestion(qNum));
+    };
+    els.cbtNavDialogBody.addEventListener('click', handleCbtTileJump(els.cbtNavDialog));
+    els.cbtSubmitDialogBody.addEventListener('click', handleCbtTileJump(els.cbtSubmitDialog));
+
+    els.cbtPrevBtn.addEventListener('click', () => {
+      if (!els.cbtPrevBtn.disabled) goToCbtScreen(state.cbtScreenIndex - 1);
+    });
+
+    els.cbtNextBtn.addEventListener('click', () => {
+      if (!els.cbtNextBtn.disabled) goToCbtScreen(state.cbtScreenIndex + 1);
+    });
+
+    els.cbtLcNextBtn.addEventListener('click', () => {
+      goToCbtScreen(state.cbtScreenIndex + 1, { autoplay: !els.audioEl.paused });
+    });
+
+    els.cbtLcToRcBtn.addEventListener('click', () => {
+      els.audioEl.pause();
+      goToCbtScreen(findCbtFirstReadingIndex());
+    });
+
+    els.cbtMarkCheckbox.addEventListener('change', (e) => {
+      const screen = getCbtScreen();
+      if (!screen || !state.attempt || state.attempt.submitted) return;
+      const flags = new Set(state.attempt.flags || []);
+      for (const n of screen.numbers) {
+        if (e.target.checked) flags.add(n);
+        else flags.delete(n);
+      }
+      state.attempt.flags = Array.from(flags).sort((a, b) => a - b);
+      saveAttempt();
+      renderPalette();
+    });
+
+    els.cbtRightContent.addEventListener('change', (e) => {
+      const radio = e.target.closest('input[type="radio"][data-cbt-q]');
+      if (!radio || !state.attempt || state.attempt.submitted) return;
+      const qNum = String(radio.dataset.cbtQ);
+      const opt = radio.dataset.cbtOpt;
+      state.attempt.answers[qNum] = opt;
+      if (state.attempt.eliminated && Array.isArray(state.attempt.eliminated[qNum])) {
+        state.attempt.eliminated[qNum] = state.attempt.eliminated[qNum].filter((x) => x !== opt);
+        if (state.attempt.eliminated[qNum].length === 0) delete state.attempt.eliminated[qNum];
+      }
+      saveAttempt();
+      updateAnsweredBadge();
+      renderPalette();
+      for (const card of radio.closest('.cbt-radio-list').querySelectorAll('.cbt-radio-card')) {
+        const inp = card.querySelector('input[type="radio"]');
+        card.classList.toggle('is-selected', Boolean(inp && inp.checked));
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (state.uiMode !== 'cbt' || !state.activeTestKey) return;
+      if (els.cbtNavDialog.open || els.cbtSubmitDialog.open || els.scoreDialog.open) return;
+      if (e.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.key === 'ArrowLeft' && !els.cbtPrevBtn.hidden && !els.cbtPrevBtn.disabled) {
+        e.preventDefault();
+        goToCbtScreen(state.cbtScreenIndex - 1);
+      } else if (e.key === 'ArrowRight' && !els.cbtNextBtn.hidden && !els.cbtNextBtn.disabled) {
+        e.preventDefault();
+        goToCbtScreen(state.cbtScreenIndex + 1);
+      }
     });
 
     els.resetBtn.addEventListener('click', () => els.resetDialog.showModal());
@@ -1573,9 +2501,14 @@
     });
 
     els.testGrid.addEventListener('click', (e) => {
+      const openCbtBtn = e.target.closest('[data-open-cbt]');
+      if (openCbtBtn) {
+        openTest(openCbtBtn.dataset.openCbt, 1, 'cbt');
+        return;
+      }
       const openBtn = e.target.closest('[data-open-test]');
       if (openBtn) {
-        openTest(openBtn.dataset.openTest, 1);
+        openTest(openBtn.dataset.openTest, 1, 'study');
         return;
       }
       const clearBtn = e.target.closest('[data-clear-test]');
@@ -1674,11 +2607,13 @@
     els.audioEl.addEventListener('play', () => {
       els.audioPlayBtn.textContent = 'Pause';
       updateAudioPlayButtons();
+      syncCbtAudioUi();
     });
 
     els.audioEl.addEventListener('pause', () => {
       els.audioPlayBtn.textContent = 'Play';
       updateAudioPlayButtons();
+      syncCbtAudioUi();
       if (state.attemptDirtyLocal) {
         saveAttempt('debounced');
       }
@@ -1686,6 +2621,22 @@
 
     els.audioEl.addEventListener('ended', () => {
       const testData = state.activeTestKey ? state.testCache.get(state.activeTestKey) : null;
+      if (state.uiMode === 'cbt' && isMultiTrack(testData)) {
+        const screen = getCbtScreen();
+        if (screen && screen.section === 'listening' && state.cbtAutoAdvance) {
+          const firstReadingIdx = findCbtFirstReadingIndex();
+          clearCbtAutoAdvance();
+          state.cbtAutoAdvanceTimer = setTimeout(() => {
+            if (state.uiMode !== 'cbt' || !state.activeTestKey) return;
+            if (state.cbtScreenIndex + 1 < firstReadingIdx) {
+              goToCbtScreen(state.cbtScreenIndex + 1, { autoplay: true });
+            } else {
+              goToCbtScreen(firstReadingIdx, { autoplay: false });
+            }
+          }, 1200);
+          return;
+        }
+      }
       if (isMultiTrack(testData) && state.audioTrackIndex + 1 < testData.audio_tracks.length) {
         loadAudioTrack(state.audioTrackIndex + 1, true, true);
       }
@@ -1696,6 +2647,7 @@
         els.audioEl.currentTime = state.attempt.audioTime;
       }
       els.audioTime.textContent = `${formatSec(els.audioEl.currentTime)} / ${formatSec(els.audioEl.duration || 0)}`;
+      syncCbtAudioUi();
     });
 
     els.audioEl.addEventListener('timeupdate', () => {
@@ -1704,6 +2656,11 @@
       els.audioTime.textContent = `${formatSec(cur)} / ${formatSec(dur)}`;
       if (dur > 0) {
         els.audioSeek.value = String((cur / dur) * 100);
+      }
+      if (state.uiMode === 'cbt') {
+        const clockText = `${formatSec(cur)} / ${formatSec(dur)}`;
+        if (els.cbtLcClock) els.cbtLcClock.textContent = clockText;
+        if (els.cbtAudioMiniClock) els.cbtAudioMiniClock.textContent = clockText;
       }
       const now = Date.now();
       if (state.attempt && now - state.lastAudioSave > 1500) {
@@ -1765,6 +2722,7 @@
     if (prefs) {
       state.activeBook = prefs.activeBook || 'all';
       state.mode = prefs.mode || 'official';
+      state.uiMode = prefs.uiMode === 'cbt' ? 'cbt' : 'study';
       state.showScript = Boolean(prefs.showScript);
       state.blindListening = Boolean(prefs.blindListening);
       els.modeSelect.value = state.mode;
@@ -1772,7 +2730,8 @@
       els.blindToggle.checked = state.blindListening;
       const savedKey = normalizeTestKey(prefs.activeTestKey || prefs.activeTestId);
       if (savedKey) {
-        await openTest(savedKey, prefs.activePart || 1);
+        const savedCbtIdx = Number.isFinite(prefs.cbtScreenIndex) ? prefs.cbtScreenIndex : null;
+        await openTest(savedKey, prefs.activePart || 1, state.uiMode, savedCbtIdx);
         catalogReady = true;
         attachCloudSync();
         return;
@@ -1797,7 +2756,8 @@
       updateAnsweredBadge();
       updateTimerDisplay();
       renderPalette();
-      renderActivePart();
+      if (state.uiMode === 'cbt') renderCbtScreen(false);
+      else renderActivePart();
       return;
     }
     const prefs = readJsonStorage(STORAGE.active, null);
