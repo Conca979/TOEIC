@@ -1968,12 +1968,16 @@
       state.uiMode = targetUiMode;
       state.attempt = readJsonStorage(STORAGE.attempt(meta), defaultAttempt(targetUiMode === 'cbt'));
       if (
-        targetUiMode !== 'cbt' &&
-        state.attempt.listeningSeconds === 45 * 60 &&
         !state.attempt.submitted &&
         Object.keys(state.attempt.answers || {}).length === 0
       ) {
-        state.attempt.listeningSeconds = LISTENING_TOTAL_SEC;
+        if (targetUiMode === 'cbt' && state.attempt.listeningSeconds === LISTENING_TOTAL_SEC) {
+          state.attempt.listeningSeconds = CBT_LISTENING_TOTAL_SEC;
+          state.attempt.listeningBudgetSec = CBT_LISTENING_TOTAL_SEC;
+        } else if (targetUiMode !== 'cbt' && state.attempt.listeningSeconds === CBT_LISTENING_TOTAL_SEC) {
+          state.attempt.listeningSeconds = LISTENING_TOTAL_SEC;
+          state.attempt.listeningBudgetSec = LISTENING_TOTAL_SEC;
+        }
       }
       state.attempt.eliminated = state.attempt.eliminated || {};
       state.audioTrackIndex = Number.isFinite(state.attempt.audioTrackIndex) ? state.attempt.audioTrackIndex : 0;
@@ -2483,7 +2487,7 @@
       const choice = els.resetDialog.returnValue;
       els.resetDialog.returnValue = '';
       if (choice === 'confirm' && state.activeTestKey) {
-        state.attempt = defaultAttempt();
+        state.attempt = defaultAttempt(state.uiMode === 'cbt');
         state.audioTrackIndex = 0;
         state.reviewMode = false;
         state.openExplanations.clear();
